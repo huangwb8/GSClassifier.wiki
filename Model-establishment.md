@@ -183,7 +183,7 @@ probability matrix):
           Model = bst
         )
 
-Finaly, Save the whole model
+Finaly, save the whole model
 
     l.train = list()
 
@@ -203,7 +203,7 @@ Finaly, Save the whole model
     saveRDS(l.train,'<Your path>/train.rds')
 
 For details, you can take a look at the `PAD.train_20200110` model
-(PADi):
+(`PADi`):
 
     l.train <- readRDS(system.file("extdata", "PAD.train_20200110.rds", package = "GSClassifier"))
     names(l.train)
