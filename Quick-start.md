@@ -25,39 +25,26 @@ data.
 Explore the `testData`:
 
     names(testData)
-    
+
     ## [1] "Kim2018_3"              "PanSTAD_phenotype_part" "PanSTAD_expr_part"
 
 ## PAD
 
 ### Preparation of the test data :
 
-    library(dplyr)
-    
-    ## 
-    ## Attaching package: 'dplyr'
-    
-    ## The following objects are masked from 'package:stats':
-    ## 
-    ##     filter, lag
-    
-    ## The following objects are masked from 'package:base':
-    ## 
-    ##     intersect, setdiff, setequal, union
-    
     design <- testData$PanSTAD_phenotype_part
     table(design$Dataset)
-    
+
     ## 
     ##  GSE13861  GSE13911  GSE15459  GSE22377  GSE26899  GSE26901  GSE29272  GSE51105 
     ##        65        39       192        43        96       108       134        94 
     ##  GSE54129  GSE57303  GSE62254  GSE65801  GSE84437 TCGA-STAD 
     ##       111        70       300        32       433       372
-    
+
     target_ID <- design$ID[design$Dataset %in% 'GSE54129']
     expr <- testData$PanSTAD_expr_part[,target_ID]
     head(expr[,1:10])
-    
+
     ##                 GSM1308413 GSM1308414 GSM1308420 GSM1308423 GSM1308424
     ## ENSG00000122122   7.888349   7.623663   8.334037   7.583756   7.405307
     ## ENSG00000117091   7.051760   6.217445   6.617520   6.417768   6.283274
@@ -83,12 +70,12 @@ Explore the `testData`:
       subtype = "PAD.train_20200110",
       verbose = T
     )
-    
+
     ## Use default PIAM... 
     ## Use default PIDG... 
     ## Gene match: 100%.
 
-![](Quick-start_files/figure-markdown_strict/unnamed-chunk-4-1.png)
+![](Quick-start_files/figure-markdown_strict/unnamed-chunk-5-1.png)
 
     ## Done!
 
@@ -115,7 +102,7 @@ personalized PAD subtypes calling.
 
      X <- testData$Kim2018_3
      head(X)
-    
+
     ##                   PB-16-002   PB-16-003   PB-16-004
     ## ENSG00000121410  0.07075272 -2.08976724 -1.43569557
     ## ENSG00000148584 -1.49631022 -0.23917056  0.94827471
@@ -127,25 +114,25 @@ personalized PAD subtypes calling.
 ### Method 1: use a specific function called ‘PADi’
 
     res_padi <- PADi(X = X, verbose = F)
-    
+
     ##  Use PAD.train_20200110 classifier...
-    
+
     ##  **************************************
-    
+
     ##      Gene Match Error Report
-    
+
     ## 
-    
+
     ##    percent missing genes: 0
-    
+
     ## 
-    
+
     ##  **************************************
-    
+
     ##  All done!
-    
+
     head(res_padi)
-    
+
     ##   SampleIDs BestCall BestCall_Max           1          2          3         4
     ## 1 PB-16-002        4            4 0.023372779 0.02631794 0.04864784 0.3336484
     ## 2 PB-16-003        4            4 0.007271698 0.08650742 0.01974812 0.9530730
@@ -166,25 +153,27 @@ Actually, `PADi` is exactly based on a general function called
         subtype = "PAD.train_20200110",
         verbose = F
       )
-    
+
     ##  Use PAD.train_20200110 classifier...
-    
+
     ##  **************************************
-    
+
     ##      Gene Match Error Report
-    
+
     ## 
-    
+
     ##    percent missing genes: 0
-    
+
     ## 
-    
+
     ##  **************************************
-    
+
     ##  All done!
-    
+
+Check results:
+
     head(res_padi)
-    
+
     ##   SampleIDs BestCall BestCall_Max           1          2          3         4
     ## 1 PB-16-002        4            4 0.023372779 0.02631794 0.04864784 0.3336484
     ## 2 PB-16-003        4            4 0.007271698 0.08650742 0.01974812 0.9530730
@@ -203,10 +192,10 @@ Actually, `PADi` is exactly based on a general function called
 <!-- -->
 
     # No run for the tiny test data. With errors.
-    
+
     # Method 1:
     # res_padi <- PADi(X = X, verbose = F, numCores = 4)
-    
+
     # Method 2: 
     # res_padi <- parCallEnsemble(
     #   X = X,
@@ -229,7 +218,7 @@ We produce the data of an individual
 
     X_ind <- X[,1]; names(X_ind) <- rownames(X)
     head(X_ind)
-    
+
     ## ENSG00000121410 ENSG00000148584 ENSG00000175899 ENSG00000166535 ENSG00000256069 
     ##      0.07075272     -1.49631022     -0.77315329     -0.28860715     -0.25034243 
     ## ENSG00000184389 
@@ -238,27 +227,29 @@ We produce the data of an individual
 Similar to multiples sample calling, just:
 
     res_padi <- PADi(X = X_ind, verbose = F)
-    
+
     ##  **************************************
-    
+
     ##      Gene Match Error Report
-    
+
     ## 
-    
+
     ##    percent missing genes: 0
-    
+
     ## 
-    
+
     ##  **************************************
-    
+
     ##  All done!
-    
+
+check results:
+
     head(res_padi)
-    
+
     ##   SampleIDs BestCall BestCall_Max          1          2          3         4
     ## 1    target        4            4 0.02337278 0.02631794 0.04864784 0.3336484
 
-or just:
+Alternative choice:
 
     res_padi <- callEnsemble(
         X = X_ind,
@@ -270,23 +261,25 @@ or just:
         subtype = "PAD.train_20200110",
         verbose = F
       )
-    
+
     ##  **************************************
-    
+
     ##      Gene Match Error Report
-    
+
     ## 
-    
+
     ##    percent missing genes: 0
-    
+
     ## 
-    
+
     ##  **************************************
-    
+
     ##  All done!
-    
+
+Check the results
+
     head(res_padi)
-    
+
     ##   SampleIDs BestCall BestCall_Max          1          2          3         4
     ## 1    target        4            4 0.02337278 0.02631794 0.04864784 0.3336484
 
