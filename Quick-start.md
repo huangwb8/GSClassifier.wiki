@@ -100,7 +100,7 @@ load target sample IDs in a dataset from `GSE54129`:
 
 ## PADi
 
--   In `GSClassifier`, `PADi` is a pre-trained Out-of-th-box model for
+-   In `GSClassifier`, `PADi` is a pre-trained out-of-the-box model for
     GC personalized PAD subtypes calling.
 
 -   During the sutype calling, the gene rank relations based on
@@ -241,6 +241,19 @@ We produce the data of an individual
     ##      0.07075272     -1.49631022     -0.77315329     -0.28860715     -0.25034243 
     ## ENSG00000184389 
     ##      0.08215945
+
+It can also be another format:
+
+    X_ind <- as.matrix(X[,1]); rownames(X_ind) <- rownames(X)
+    head(X_ind)
+
+    ##                        [,1]
+    ## ENSG00000121410  0.07075272
+    ## ENSG00000148584 -1.49631022
+    ## ENSG00000175899 -0.77315329
+    ## ENSG00000166535 -0.28860715
+    ## ENSG00000256069 -0.25034243
+    ## ENSG00000184389  0.08215945
 
 Similar to multiples sample calling, just:
 
