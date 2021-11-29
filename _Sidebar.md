@@ -1,14 +1,24 @@
-## Introduction
+# [Introduction](https://github.com/huangwb8/GSClassifier/wiki/Introduction)
 
-+ [Basic information](https://github.com/huangwb8/GSClassifier/wiki/Introduction#Basic-information)
-+ [Reference](https://github.com/huangwb8/GSClassifier/wiki/Introduction#Reference)
+## [Basic information](https://github.com/huangwb8/GSClassifier/wiki/Introduction#Basic-information)
 
-## Installation
+## [Reference](https://github.com/huangwb8/GSClassifier/wiki/Introduction#Reference)
 
-## Quick start
+# [Installation](https://github.com/huangwb8/GSClassifier/wiki/Installation)
 
-## Advanced usage
+# [Quick start](https://github.com/huangwb8/GSClassifier/wiki/Quick-start)
 
-## For developers
+## [About](https://github.com/huangwb8/GSClassifier/wiki/Quick-start#About)
 
-## Plans in the future
+## [Data](https://github.com/huangwb8/GSClassifier/wiki/Quick-start#Data)
+
+## [PAD](https://github.com/huangwb8/GSClassifier/wiki/Quick-start#PAD)
+
+## [PADi](https://github.com/huangwb8/GSClassifier/wiki/Quick-start#PADi)
+
+
+# Advanced usage
+
+# For developers
+
+# Plans in the future

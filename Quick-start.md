@@ -1,4 +1,4 @@
-# About
+## About
 
 -   Although the potential of pan-disease analysis,
     [GSClassifier](https://github.com/huangwb8/GSClassifier) was
@@ -14,7 +14,7 @@
     package. If you use their jobs, please cite their jobs (see
     [references](https://github.com/huangwb8/GSClassifier/wiki/Introduction#Reference)).
 
-# Data
+## Data
 
 To lower the learning cost of `GSClassifier`, we provides some test
 data.
@@ -25,39 +25,39 @@ data.
 Explore the `testData`:
 
     names(testData)
-
+    
     ## [1] "Kim2018_3"              "PanSTAD_phenotype_part" "PanSTAD_expr_part"
 
-# PAD
+## PAD
 
-## Preparation of the test data :
+### Preparation of the test data :
 
     library(dplyr)
-
+    
     ## 
     ## Attaching package: 'dplyr'
-
+    
     ## The following objects are masked from 'package:stats':
     ## 
     ##     filter, lag
-
+    
     ## The following objects are masked from 'package:base':
     ## 
     ##     intersect, setdiff, setequal, union
-
+    
     design <- testData$PanSTAD_phenotype_part
     table(design$Dataset)
-
+    
     ## 
     ##  GSE13861  GSE13911  GSE15459  GSE22377  GSE26899  GSE26901  GSE29272  GSE51105 
     ##        65        39       192        43        96       108       134        94 
     ##  GSE54129  GSE57303  GSE62254  GSE65801  GSE84437 TCGA-STAD 
     ##       111        70       300        32       433       372
-
+    
     target_ID <- design$ID[design$Dataset %in% 'GSE54129']
     expr <- testData$PanSTAD_expr_part[,target_ID]
     head(expr[,1:10])
-
+    
     ##                 GSM1308413 GSM1308414 GSM1308420 GSM1308423 GSM1308424
     ## ENSG00000122122   7.888349   7.623663   8.334037   7.583756   7.405307
     ## ENSG00000117091   7.051760   6.217445   6.617520   6.417768   6.283274
@@ -73,7 +73,7 @@ Explore the `testData`:
     ## ENSG00000005844   6.633554   6.760080   7.170302   6.350226   6.627745
     ## ENSG00000123338   7.049000   7.472114   7.162380   6.948979   6.892098
 
-## Unsupervised clustering
+### Unsupervised clustering
 
     res_pad <- PAD(
       expr = expr,
@@ -83,7 +83,7 @@ Explore the `testData`:
       subtype = "PAD.train_20200110",
       verbose = T
     )
-
+    
     ## Use default PIAM... 
     ## Use default PIDG... 
     ## Gene match: 100%.
@@ -92,7 +92,7 @@ Explore the `testData`:
 
     ## Done!
 
-## Of note
+### Of note
 
 -   Although some methods to convert gene IDs, it’s strongly recommanded
     that the gene type of `expr` should be alway the same, such as
@@ -106,16 +106,16 @@ Explore the `testData`:
 -   You could try random forest classification based on the
     `randomForest` package or other methods in `stats::hclust`.
 
-# PADi
+## PADi
 
 In `GSClassifier`, `PADi` is a pre-trained Out-of-th-box model for GC
 personalized PAD subtypes calling.
 
-## Preparation of the test data :
+### Preparation of the test data :
 
      X <- testData$Kim2018_3
      head(X)
-
+    
     ##                   PB-16-002   PB-16-003   PB-16-004
     ## ENSG00000121410  0.07075272 -2.08976724 -1.43569557
     ## ENSG00000148584 -1.49631022 -0.23917056  0.94827471
@@ -124,28 +124,28 @@ personalized PAD subtypes calling.
     ## ENSG00000256069 -0.25034243  0.06863867  0.14429081
     ## ENSG00000184389  0.08215945 -0.05966481  0.04937924
 
-## Method 1: use a specific function called ‘PADi’
+### Method 1: use a specific function called ‘PADi’
 
     res_padi <- PADi(X = X, verbose = F)
-
+    
     ##  Use PAD.train_20200110 classifier...
-
+    
     ##  **************************************
-
+    
     ##      Gene Match Error Report
-
+    
     ## 
-
+    
     ##    percent missing genes: 0
-
+    
     ## 
-
+    
     ##  **************************************
-
+    
     ##  All done!
-
+    
     head(res_padi)
-
+    
     ##   SampleIDs BestCall BestCall_Max           1          2          3         4
     ## 1 PB-16-002        4            4 0.023372779 0.02631794 0.04864784 0.3336484
     ## 2 PB-16-003        4            4 0.007271698 0.08650742 0.01974812 0.9530730
@@ -154,7 +154,7 @@ personalized PAD subtypes calling.
 Actually, `PADi` is exactly based on a general function called
 `callEnsemble`.
 
-## Method 2: use `callEnsemble`
+### Method 2: use `callEnsemble`
 
     res_padi <- callEnsemble(
         X = X,
@@ -166,31 +166,31 @@ Actually, `PADi` is exactly based on a general function called
         subtype = "PAD.train_20200110",
         verbose = F
       )
-
+    
     ##  Use PAD.train_20200110 classifier...
-
+    
     ##  **************************************
-
+    
     ##      Gene Match Error Report
-
+    
     ## 
-
+    
     ##    percent missing genes: 0
-
+    
     ## 
-
+    
     ##  **************************************
-
+    
     ##  All done!
-
+    
     head(res_padi)
-
+    
     ##   SampleIDs BestCall BestCall_Max           1          2          3         4
     ## 1 PB-16-002        4            4 0.023372779 0.02631794 0.04864784 0.3336484
     ## 2 PB-16-003        4            4 0.007271698 0.08650742 0.01974812 0.9530730
     ## 3 PB-16-004        4            4 0.011559768 0.02922151 0.09018894 0.8649045
 
-## Method 3: Parallel strategy for PADi
+### Method 3: Parallel strategy for PADi
 
 -   Sometimes, the number of patients could be huge (hundreds or even
     tens of thousands). Thus, the parallel computing (Windows or Linux
@@ -203,10 +203,10 @@ Actually, `PADi` is exactly based on a general function called
 <!-- -->
 
     # No run for the tiny test data. With errors.
-
+    
     # Method 1:
     # res_padi <- PADi(X = X, verbose = F, numCores = 4)
-
+    
     # Method 2: 
     # res_padi <- parCallEnsemble(
     #   X = X,
@@ -219,7 +219,7 @@ Actually, `PADi` is exactly based on a general function called
     #   verbose = T,
     #   numCores = 4)
 
-## Method 4: single sample subtype calling
+### Method 4: single sample subtype calling
 
 In clinical practice, the single sample subtype calling might be one of
 the most common application scenarios, which is also supported by the
@@ -229,7 +229,7 @@ We produce the data of an individual
 
     X_ind <- X[,1]; names(X_ind) <- rownames(X)
     head(X_ind)
-
+    
     ## ENSG00000121410 ENSG00000148584 ENSG00000175899 ENSG00000166535 ENSG00000256069 
     ##      0.07075272     -1.49631022     -0.77315329     -0.28860715     -0.25034243 
     ## ENSG00000184389 
@@ -238,23 +238,23 @@ We produce the data of an individual
 Similar to multiples sample calling, just:
 
     res_padi <- PADi(X = X_ind, verbose = F)
-
+    
     ##  **************************************
-
+    
     ##      Gene Match Error Report
-
+    
     ## 
-
+    
     ##    percent missing genes: 0
-
+    
     ## 
-
+    
     ##  **************************************
-
+    
     ##  All done!
-
+    
     head(res_padi)
-
+    
     ##   SampleIDs BestCall BestCall_Max          1          2          3         4
     ## 1    target        4            4 0.02337278 0.02631794 0.04864784 0.3336484
 
@@ -270,27 +270,27 @@ or just:
         subtype = "PAD.train_20200110",
         verbose = F
       )
-
+    
     ##  **************************************
-
+    
     ##      Gene Match Error Report
-
+    
     ## 
-
+    
     ##    percent missing genes: 0
-
+    
     ## 
-
+    
     ##  **************************************
-
+    
     ##  All done!
-
+    
     head(res_padi)
-
+    
     ##   SampleIDs BestCall BestCall_Max          1          2          3         4
     ## 1    target        4            4 0.02337278 0.02631794 0.04864784 0.3336484
 
-## Of note
+### Of note
 
 -   In the results of `PADi`, two types of subtypes (`BestCall` and
     `BestCall_Max`) were integrated. `BestCall` was predicted based on a
