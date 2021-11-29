@@ -88,11 +88,11 @@ Other parameteres for modeling:
     # A vector for gene rank estimation
     breakVec=c(0, 0.25, 0.5, 0.75, 1.0)
       
-    # The 80% most variable gene & gene-pairs
+    # Use 80% most variable gene & gene-pairs for modeling
     ptail=0.8/2
 
     # No. of CPU for parallel computing. The optimized value depends on your CPU and RAM
-    numCores = 6
+    numCores = 20
 
     # parameters for xGboost
     params=list(max_depth = 5,
@@ -100,6 +100,8 @@ Other parameteres for modeling:
                 nrounds = 100,
                 nthread = 10,
                 nfold=5)
+
+    # Caret. β version. Not used
     caret.seed = 105
 
 ## Fitting models
