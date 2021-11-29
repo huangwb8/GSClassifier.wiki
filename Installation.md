@@ -4,7 +4,7 @@
 
 `RStudio` is one of the best Integrated Development Environments (IDE) in R programming. If you're struggle in R-GUI, it is recommanded to turn to [RStudio](https://www.rstudio.com/).
 
-### :notes: Install `GSClassifier`
+### :+1: Install `GSClassifier`
 
 For installation, please run these commands in an R environment: 
 
