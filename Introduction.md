@@ -11,7 +11,7 @@
   + More optimizations in the parallel computing
   + New useful functions as supplements
 
-# Useful `Rmd`
+# Useful `RMarkdown` files
 
 + [Quick start](https://github.com/huangwb8/GSClassifier/wiki/Quick-start.Rmd)
 
