@@ -32,3 +32,5 @@
 ### [Plans in the future](https://github.com/huangwb8/GSClassifier/wiki/plan)
 
 ### [Backers & Sponsors](https://github.com/huangwb8/GSClassifier/wiki/Backers-&-Sponsors)
+
+### [Change log](https://github.com/huangwb8/GSClassifier/wiki/Change-log)
