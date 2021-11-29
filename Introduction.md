@@ -11,6 +11,12 @@
   + More optimizations in the parallel computing
   + New useful functions as supplements
 
+# Useful `Rmd`
+
++ [Quick start](https://github.com/huangwb8/GSClassifier/wiki/Quick-start.Rmd)
+
++ [Model establishment](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment.Rmd)
+
 # License
 
 **GSClassifier** is released under the Apache-2.0 license. See [LICENSE](https://github.com/huangwb8/GSClassifier/blob/master/license.txt) for details.
