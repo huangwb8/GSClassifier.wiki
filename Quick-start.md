@@ -6,7 +6,8 @@
     cancer (GC). Currently, only the so-called `PAD` subtypes and `PADi`
     for GC were supported.
 -   We would try to support more cancer types in the future as possible.
-    More details in [Plan in the future]() section.
+    More details in [Plans in the
+    future](https://github.com/huangwb8/GSClassifier/wiki/plan) section.
 -   Gibbs' six PanCancer immune subtypes based on five gene signatures
     (485 genes) could also be called in `GSClassifier`, with a
     pre-trained model from the
@@ -200,19 +201,19 @@ Check results:
     # No run for the tiny test data. With errors.
 
     # Method 1:
-    # res_padi <- PADi(X = X, verbose = F, numCores = 4)
+    res_padi <- PADi(X = X, verbose = F, numCores = 4)
 
     # Method 2: 
-    # res_padi <- parCallEnsemble(
-    #   X = X,
-    #   ens = NULL,
-    #   geneAnnotation = NULL,
-    #   geneSet = NULL,
-    #   scaller = NULL,
-    #   geneids = 'ensembl',
-    #   subtype = 'PAD.train_20200110',
-    #   verbose = T,
-    #   numCores = 4)
+    res_padi <- parCallEnsemble(
+      X = X,
+      ens = NULL,
+      geneAnnotation = NULL,
+      geneSet = NULL,
+      scaller = NULL,
+      geneids = 'ensembl',
+      subtype = 'PAD.train_20200110',
+      verbose = T,
+      numCores = 4)
 
 ### Method 4: single sample subtype calling
 
