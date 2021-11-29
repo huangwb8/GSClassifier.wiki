@@ -1,7 +1,9 @@
 ## About
 
-In this section, we would show how to build a GSClassifier model (like
-`PADi`)
+Sometimes, researchers might have their own gene signatures and know how
+many subtypes they want to call (based on some knowledge). Gratifyingly,
+comprehensive functions were also provided in `GSClassifier`. In this
+section, we would show how to build a GSClassifier model (like `PADi`).
 
 ## Data preparation
 
