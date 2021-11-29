@@ -23,8 +23,17 @@
 + [PADi](https://github.com/huangwb8/GSClassifier/wiki/Quick-start#PADi)
 
 
-## [Advanced usage](https://github.com/huangwb8/GSClassifier/wiki/Advance-usage)
+## [Model establishment](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment)
+
++ [About](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment#About)
+
++ [Data preparation](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment#Data-preparation)
+
++ [Fitting models](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment#Fitting-models)
+
++ [Calling subtypes](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment#Calling-subtypes)
 
 ## [For developers](https://github.com/huangwb8/GSClassifier/wiki/For-developers)
+
 
 ## [Plans in the future](https://github.com/huangwb8/GSClassifier/wiki/plan)
