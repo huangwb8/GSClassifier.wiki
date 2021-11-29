@@ -32,6 +32,8 @@ Explore the `testData`:
 
 ### Preparation of the test data :
 
+load phenotype data
+
     design <- testData$PanSTAD_phenotype_part
     table(design$Dataset)
 
@@ -40,6 +42,8 @@ Explore the `testData`:
     ##        65        39       192        43        96       108       134        94 
     ##  GSE54129  GSE57303  GSE62254  GSE65801  GSE84437 TCGA-STAD 
     ##       111        70       300        32       433       372
+
+load target sample IDs in a dataset from `GSE54129`:
 
     target_ID <- design$ID[design$Dataset %in% 'GSE54129']
     expr <- testData$PanSTAD_expr_part[,target_ID]
