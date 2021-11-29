@@ -1,12 +1,12 @@
-## [Introduction](https://github.com/huangwb8/GSClassifier/wiki/Introduction)
+### [Introduction](https://github.com/huangwb8/GSClassifier/wiki/Introduction)
 
 + [Basic information](https://github.com/huangwb8/GSClassifier/wiki/Introduction#Basic-information)
 
 + [Reference](https://github.com/huangwb8/GSClassifier/wiki/Introduction#Reference)
 
-## [Installation](https://github.com/huangwb8/GSClassifier/wiki/Installation)
+### [Installation](https://github.com/huangwb8/GSClassifier/wiki/Installation)
 
-## [Quick start](https://github.com/huangwb8/GSClassifier/wiki/Quick-start)
+### [Quick start](https://github.com/huangwb8/GSClassifier/wiki/Quick-start)
 
 + [About](https://github.com/huangwb8/GSClassifier/wiki/Quick-start#About)
 
@@ -17,7 +17,7 @@
 + [PADi](https://github.com/huangwb8/GSClassifier/wiki/Quick-start#PADi)
 
 
-## [Model establishment](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment)
+### [Model establishment](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment)
 
 + [About](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment#About)
 
@@ -27,8 +27,8 @@
 
 + [Calling subtypes](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment#Calling-subtypes)
 
+### [For developers](https://github.com/huangwb8/GSClassifier/wiki/For-developers)
 
-## [For developers](https://github.com/huangwb8/GSClassifier/wiki/For-developers)
+### [Plans in the future](https://github.com/huangwb8/GSClassifier/wiki/plan)
 
-
-## [Plans in the future](https://github.com/huangwb8/GSClassifier/wiki/plan)
+### [Backers & Sponsors](https://github.com/huangwb8/GSClassifier/wiki/Backers-&-Sponsors)
