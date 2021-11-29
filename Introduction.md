@@ -1,6 +1,6 @@
 # Basic information
 
-+ [**GSClassifier**](https://github.com/huangwb8/GSClassifier) is a R-based Comprehensive Classification Tool for immune subtypes modeling and personalized  calling.
++ [**GSClassifier**](https://github.com/huangwb8/GSClassifier) is a R-based Comprehensive Classification Tool for category subtypes modeling and personalized  calling based on pure transcriptomics.
 + **GSClassifier** originates from [ImmuneSubtypeClassifier](https://github.com/CRI-iAtlas/ImmuneSubtypeClassifier), an R package for classification of PanCancer immune subtypes based on the work of Thorsson et al. 1 Although core source codes are still retained, the frameworks of the them had changed for engineering destination.
 + As an optimized derivative, there are lots of surprising features in **GSClassifier** as following: 
   + Available for modeling and calling of brand-new `gene expression profiles (GEP)-based subtypes` in any diseases (cancers)
