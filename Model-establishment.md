@@ -5,6 +5,8 @@ In this section, we would show how to build a GSClassifier model (like
 
 ## Data preparation
 
+> Note: The test data is only for the demonstration of the modeling
+
 Needed packages:
 
     library(GSClassifier)
