@@ -13,7 +13,7 @@
 
 # RMarkdown
 
-With `XXX.Rmd` files here, users could easily to customize its code for practices and applications of  the `GSClassifier` package.
+With `XXX.Rmd` files here, users could easily customize its code for practices and applications of  the `GSClassifier` package.
 
 + [Quick start](https://github.com/huangwb8/GSClassifier/wiki/Quick-start.Rmd)
 
