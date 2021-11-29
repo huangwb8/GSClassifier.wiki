@@ -1,8 +1,12 @@
 ---
-title: "Quick-start"
+title: "Subtype calling via GSClassifier"
 author: "Weibin Huang"
 date: "`r Sys.Date()`"
-output: md_document
+output:
+  prettydoc::html_pretty:
+    theme: architect
+    highlight: github
+    math: katex
 ---
 
 ```{r setup, include=FALSE}
@@ -96,7 +100,7 @@ In this section, we would showed how to use `PADi` series: `PADi`, `callEnsemble
 
 ```
 
-### 2. Method 1-Use a specific function called `PADi`
+### 2. Use a specific function called `PADi`
 
 ```{r, warning=FALSE}
 res_padi <- PADi(X = X, verbose = F)
@@ -112,7 +116,7 @@ head(res_padi)
 Actually, `PADi` is exactly based on a general function called `callEnsemble`.
 
 
-### 3. Method 2-Use `callEnsemble`
+### 3. Use `callEnsemble`
 
 
 ```{r, warning=FALSE}
@@ -137,7 +141,7 @@ head(res_padi)
 
 
 
-### 4. Method 3-Parallel strategy for PADi
+### 4. Parallel strategy for PADi
 
 + Sometimes, the number of patients could be huge (hundreds or even tens of thousands). Thus, the parallel computing (Windows or Linux pass; not tested in Mac or other OS) was also developed in the current version.
 
@@ -163,7 +167,7 @@ res_padi <- parCallEnsemble(
 ```
 
 
-### 5. Method 4-Single sample subtype calling
+### 5. Single sample subtype calling
 
 In clinical practice, the single sample subtype calling might be one of the most common application scenarios, which is also supported by the `PADi` and `callEnsemble` function.
 

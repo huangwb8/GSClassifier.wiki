@@ -1,8 +1,12 @@
 ---
-title: "Model-establishment"
+title: "Model establishment via GSClassifier"
 author: "Weibin Huang"
 date: "`r Sys.Date()`"
-output: md_document
+output:
+  prettydoc::html_pretty:
+    theme: architect
+    highlight: github
+    math: katex
 ---
 
 ```{r setup, include=FALSE}
@@ -258,5 +262,3 @@ res_i = callEnsemble(
 
 ```
 The usage of `parCallEnsemble` (for huge amount of samples) is similar.
-
-The end!
