@@ -17,8 +17,8 @@
 + [PADi](https://github.com/huangwb8/GSClassifier/wiki/Quick-start#PADi)
 
 
-## Advanced usage
+## [Advanced usage](https://github.com/huangwb8/GSClassifier/wiki/Advance-usage)
 
-## For developers
+## [For developers](https://github.com/huangwb8/GSClassifier/wiki/For-developers)
 
-## Plans in the future
+## [Plans in the future](https://github.com/huangwb8/GSClassifier/wiki/plan)

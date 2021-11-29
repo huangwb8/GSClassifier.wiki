@@ -115,7 +115,7 @@ personalized PAD subtypes calling.
     ## ENSG00000256069 -0.25034243  0.06863867  0.14429081
     ## ENSG00000184389  0.08215945 -0.05966481  0.04937924
 
-### Method 1: use a specific function called ‘PADi’
+### Method 1: use a specific function called `PADi`
 
     res_padi <- PADi(X = X, verbose = F)
 
@@ -134,6 +134,8 @@ personalized PAD subtypes calling.
     ##  **************************************
 
     ##  All done!
+
+Check results:
 
     head(res_padi)
 
