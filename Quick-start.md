@@ -100,8 +100,19 @@ load target sample IDs in a dataset from `GSE54129`:
 
 ## PADi
 
-In `GSClassifier`, `PADi` is a pre-trained Out-of-th-box model for GC
-personalized PAD subtypes calling.
+-   In `GSClassifier`, `PADi` is a pre-trained Out-of-th-box model for
+    GC personalized PAD subtypes calling.
+
+-   During the sutype calling, the gene rank relations based on
+    individuals instead of the relative values across samples would be
+    used. Thus, you don’t have to do batch normalization even though the
+    data (the `X` input) come from multiple cohorts or platform.
+
+-   More limitations were discussed in our paper that you had better
+    know.
+
+In this section, we would showed how to use `PADi` series: `PADi`,
+`callEnsemble`, and `parCallEnsemble` functions.
 
 ### Preparation of the test data :
 
