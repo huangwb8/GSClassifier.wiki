@@ -106,6 +106,11 @@ Other parameteres for modeling:
 
 ## Fitting models
 
+First, select expression data based on <Your gene sets>
+
+    tGene = as.character(unlist(<Your gene sets>))
+    Xs = Xs[tGene,]
+
 Here is the basic configuration of my linux server:
 
     Linux 5.4.0-050400-generic #201911242031 SMP Mon Nov 25 01:35:10 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
@@ -133,14 +138,18 @@ is usually time-consuming:
 
     saveRDS(res,'<your path>/Result of fitEnsembleModel-train_STAD.rds')
 
-The Scaller for the training cohort (for `BestCall` based on the
-probability matrix):
+Next, The Scaller for the training cohort (for `BestCall` based on the
+`probability matrix`). Here, `scaller=NULL` would cause an `NA` value of
+`BestCall` col. It’s not a big deal, because the `probability matrix` is
+the information we need.
+
+
 
     resTrain <- parCallEnsemble(X = Xs,
                                 ens = res$Model,
                                 geneAnnotation = l$geneAnnotation,
-                                geneSet = l$geneSet,
-                                scaller = l$scaller$Model,
+                                geneSet = <Your gene sets>,
+                                scaller = NULL,
                                 geneids = "ensembl",
                                 subtype = NULL,
                                 numCores = numCores)
@@ -170,6 +179,7 @@ probability matrix):
     Ys_pred <- predict(bst, as.matrix(resTrain[4:7])) + 1
     mean(Ys_pred == Ys) # Prediction rates
 
+    # Ensemble results
     scaller.train <- list(
           Repeat = list(
             data = dtrain,
@@ -183,7 +193,7 @@ probability matrix):
           Model = bst
         )
 
-Finaly, save the whole model
+Finaly, save the whole model:
 
     l.train = list()
 
@@ -202,15 +212,13 @@ Finaly, save the whole model
     # Save it for downstream analysis
     saveRDS(l.train,'<Your path>/train.rds')
 
-For details, you can take a look at the `PAD.train_20200110` model
-(`PADi`):
+You can take a look at the `PAD.train_20200110` model (`PADi`). You have
+to make your model similar to the `PAD.train_20200110` model.
 
     l.train <- readRDS(system.file("extdata", "PAD.train_20200110.rds", package = "GSClassifier"))
     names(l.train)
 
     ## [1] "ens"            "scaller"        "geneAnnotation" "geneSet"
-
-You have to make your model similar to the `PAD.train_20200110` model.
 
 ## Calling subtypes
 
