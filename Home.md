@@ -1,6 +1,5 @@
 
-
-![](https://github.com/huangwb8/test_file/blob/master/GSClassifier/cat.gif?raw=true)
+<img src="https://github.com/huangwb8/test_file/blob/master/GSClassifier/logo%20for%20GSClassifier.jpg?raw=true" height="150"/>
 
 > #### A comprehensive  classification tool  based on pure transcriptomics
 
