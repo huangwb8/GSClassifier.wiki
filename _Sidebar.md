@@ -12,6 +12,8 @@
 
 + [PADi](https://github.com/huangwb8/GSClassifier/wiki/Quick-start#PADi)
 
++ [PanCancer immune subtypes](https://github.com/huangwb8/GSClassifier/wiki/Quick-start#PanCancer-immune-subtypes)
+
 
 ### [Model establishment](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment)
 
