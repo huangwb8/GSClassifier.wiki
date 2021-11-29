@@ -1,8 +1,6 @@
 
 <img src="https://github.com/huangwb8/test_file/blob/master/GSClassifier/logo%20for%20GSClassifier.jpg?raw=true" height="150"/>
 
-> ### A comprehensive  classification tool  based on pure transcriptomics
-
 ### [Introduction](https://github.com/huangwb8/GSClassifier/wiki/Introduction)
 
 + [Basic information](https://github.com/huangwb8/GSClassifier/wiki/Introduction#Basic-information)
