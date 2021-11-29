@@ -4,10 +4,10 @@
     [GSClassifier](https://github.com/huangwb8/GSClassifier) was
     primarily developed for clinical-level immune subtypes of gastric
     cancer (GC). Currently, only the so-called `PAD` subtypes and `PADi`
-    for GC were supported.
--   We would try to support more cancer types in the future as possible.
-    More details in [Plans in the
-    future](https://github.com/huangwb8/GSClassifier/wiki/plan) section.
+    for GC were supported. We would try to support more cancer types in
+    the future as possible. More details in [Plans in the
+    future](https://github.com/huangwb8/GSClassifier/wiki/Plans-in-the-future)
+    section.
 -   Gibbs' six `PanCancer immune subtypes` based on five gene signatures
     (485 genes) could also be called in `GSClassifier`, with a
     pre-trained model from the
@@ -33,9 +33,9 @@ Explore the `testData`:
 
 ## PAD
 
-### Preparation of the test data :
+### 1. Preparation of the test data
 
-load phenotype data
+load phenotype data:
 
     design <- testData$PanSTAD_phenotype_part
     table(design$Dataset)
@@ -67,7 +67,7 @@ load target sample IDs in a dataset from `GSE54129`:
     ## ENSG00000005844   6.633554   6.760080   7.170302   6.350226   6.627745
     ## ENSG00000123338   7.049000   7.472114   7.162380   6.948979   6.892098
 
-### Unsupervised clustering
+### 2. Unsupervised clustering
 
     res_pad <- PAD(
       expr = expr,
@@ -86,7 +86,7 @@ load target sample IDs in a dataset from `GSE54129`:
 
     ## Done!
 
-### Of note
+### 3. Of note
 
 -   Although some methods to convert gene IDs, it’s strongly recommanded
     that the gene type of `expr` should be alway the same, such as
@@ -116,7 +116,7 @@ load target sample IDs in a dataset from `GSE54129`:
 In this section, we would showed how to use `PADi` series: `PADi`,
 `callEnsemble`, and `parCallEnsemble` functions.
 
-### Preparation of the test data :
+### 1. Preparation of the test data
 
      X <- testData$Kim2018_3
      head(X)
@@ -129,7 +129,7 @@ In this section, we would showed how to use `PADi` series: `PADi`,
     ## ENSG00000256069 -0.25034243  0.06863867  0.14429081
     ## ENSG00000184389  0.08215945 -0.05966481  0.04937924
 
-### Method 1: use a specific function called `PADi`
+### 2. Method 1-Use a specific function called `PADi`
 
     res_padi <- PADi(X = X, verbose = F)
 
@@ -161,7 +161,7 @@ Check results:
 Actually, `PADi` is exactly based on a general function called
 `callEnsemble`.
 
-### Method 2: use `callEnsemble`
+### 3. Method 2-Use `callEnsemble`
 
     res_padi <- callEnsemble(
         X = X,
@@ -199,7 +199,7 @@ Check results:
     ## 2 PB-16-003        4            4 0.007271698 0.08650742 0.01974812 0.9530730
     ## 3 PB-16-004        4            4 0.011559768 0.02922151 0.09018894 0.8649045
 
-### Method 3: Parallel strategy for PADi
+### 4. Method 3-Parallel strategy for PADi
 
 -   Sometimes, the number of patients could be huge (hundreds or even
     tens of thousands). Thus, the parallel computing (Windows or Linux
@@ -228,13 +228,13 @@ Check results:
       verbose = T,
       numCores = 4)
 
-### Method 4: single sample subtype calling
+### 5. Method 4-Single sample subtype calling
 
 In clinical practice, the single sample subtype calling might be one of
 the most common application scenarios, which is also supported by the
 `PADi` and `callEnsemble` function.
 
-We produce the data of an individual
+We produce the data of an individual:
 
     X_ind <- X[,1]; names(X_ind) <- rownames(X)
     head(X_ind)
@@ -309,14 +309,14 @@ Alternative choice:
 
     ##  All done!
 
-Check the results
+Check the results:
 
     head(res_padi)
 
     ##   SampleIDs BestCall BestCall_Max          1          2          3         4
     ## 1    target        4            4 0.02337278 0.02631794 0.04864784 0.3336484
 
-### Of note
+### 6. Of note
 
 -   In the results of `PADi`, two types of subtypes (`BestCall` and
     `BestCall_Max`) were integrated. `BestCall` was predicted based on a
