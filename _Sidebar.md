@@ -1,12 +1,12 @@
-# [Introduction](https://github.com/huangwb8/GSClassifier/wiki/Introduction)
+## [Introduction](https://github.com/huangwb8/GSClassifier/wiki/Introduction)
 
 + [Basic information](https://github.com/huangwb8/GSClassifier/wiki/Introduction#Basic-information)
 
 + [Reference](https://github.com/huangwb8/GSClassifier/wiki/Introduction#Reference)
 
-# [Installation](https://github.com/huangwb8/GSClassifier/wiki/Installation)
+## [Installation](https://github.com/huangwb8/GSClassifier/wiki/Installation)
 
-# [Quick start](https://github.com/huangwb8/GSClassifier/wiki/Quick-start)
+## [Quick start](https://github.com/huangwb8/GSClassifier/wiki/Quick-start)
 
 + [About](https://github.com/huangwb8/GSClassifier/wiki/Quick-start#About)
 
@@ -17,8 +17,8 @@
 + [PADi](https://github.com/huangwb8/GSClassifier/wiki/Quick-start#PADi)
 
 
-# Advanced usage
+## Advanced usage
 
-# For developers
+## For developers
 
-# Plans in the future
+## Plans in the future
