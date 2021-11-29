@@ -12,7 +12,7 @@ knitr::opts_chunk$set(echo = TRUE)
 
 ## About
 
-+ Although with bright prospect in Pan-disease analysis, [GSClassifier](https://github.com/huangwb8/GSClassifier) was primarily developed for clinical-level immune subtypes of gastric cancer (GC). Currently, only the so-called `PAD` subtypes and `PADi` for GC were supported. We would try to support more cancer types in the future as possible. More details in [Plans in the future](https://github.com/huangwb8/GSClassifier/wiki/Plans-in-the-future) section.
++ Although with bright prospects in Pan-disease analysis, [GSClassifier](https://github.com/huangwb8/GSClassifier) was primarily developed for clinical-level immune subtypes of gastric cancer (GC). Currently, only the so-called `PAD` subtypes and `PADi` for GC were supported. We would try to support more cancer types in the future as possible. More details in [Plans in the future](https://github.com/huangwb8/GSClassifier/wiki/Plans-in-the-future) section.
 + Gibbs\' six `PanCancer immune subtypes` based on five gene signatures (485 genes) could also be called in `GSClassifier`, with a pre-trained model from the [ImmuneSubtypeClassifier](https://github.com/CRI-iAtlas/ImmuneSubtypeClassifier) package. If you use their jobs, please cite their jobs (see [references](https://github.com/huangwb8/GSClassifier/wiki/Introduction#Reference)).
 + For cancer research, All normal tissues should be eliminated before subtypes calling.
 

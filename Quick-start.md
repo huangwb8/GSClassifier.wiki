@@ -1,6 +1,6 @@
 ## About
 
--   Although with bright prospect in Pan-disease analysis,
+-   Although with bright prospects in Pan-disease analysis,
     [GSClassifier](https://github.com/huangwb8/GSClassifier) was
     primarily developed for clinical-level immune subtypes of gastric
     cancer (GC). Currently, only the so-called `PAD` subtypes and `PADi`
