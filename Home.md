@@ -29,7 +29,7 @@
 
 ### [For developers](https://github.com/huangwb8/GSClassifier/wiki/For-developers)
 
-### [Plans in the future](https://github.com/huangwb8/GSClassifier/wiki/plan)
+### [Plans in the future](https://github.com/huangwb8/GSClassifier/wiki/Plans-in-the-future)
 
 ### [Backers & Sponsors](https://github.com/huangwb8/GSClassifier/wiki/Backers-&-Sponsors)
 
