@@ -9,8 +9,13 @@
 For installation, please run these commands in an R environment: 
 
 ```R
+# Install "devtools" package
 if (!requireNamespace("devtools", quietly = TRUE))
     install.packages("devtools")
+
+# Install "luckyBase" package with useful tiny R functions
+devtools::install_github("huangwb8/luckyBase")
+
+# Install the "GSClassifier" package
 devtools::install_github("huangwb8/GSClassifier")
 ```
-

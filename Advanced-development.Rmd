@@ -138,12 +138,13 @@ head(geneAnnotation)
 
 This `geneAnnotation` could be the `model[['geneAnnotation']]`.
 
-Also, we provide a function called `convert` to do gene ID convertion.
+Also, we use a function called `convert` to do gene ID convertion.
 
 ```{r}
-GSClassifier::convert(c('GAPDH','TP53'), 'SYMBOL', 'ENSEMBL', hg38)
+luckyBase::convert(c('GAPDH','TP53'), 'SYMBOL', 'ENSEMBL', hg38)
 ```
 
+Note: the `luckyBase` package integrates lots of useful tiny functions, you could explore it sometimes.
 
 :cupid: Welcome your contributions!
 
