@@ -1,4 +1,4 @@
-# Basic information
+### :sweat_drops: Basic information
 
 + [**GSClassifier**](https://github.com/huangwb8/GSClassifier) is an R-based comprehensive classification tool for subtypes modeling and personalized calling based on pure transcriptomics. It could be used for precision medicine, such as cancer diagnosis.
 + **GSClassifier** originates from [ImmuneSubtypeClassifier](https://github.com/CRI-iAtlas/ImmuneSubtypeClassifier), an R package for classification of PanCancer immune subtypes based on the work of Thorsson et al. [1,2] Although core source codes are still retained in `GSClassifier`, the frameworks of them had been changed for engineering optimization.
@@ -11,7 +11,7 @@
   + More optimizations in the parallel computing
   + New useful functions as supplements
 
-# RMarkdown
+###  :runner: RMarkdown
 
 With `XXX.Rmd` files here, users could easily customize its code for practices and applications of  the `GSClassifier` package.
 
@@ -19,7 +19,7 @@ With `XXX.Rmd` files here, users could easily customize its code for practices a
 
 + [Model establishment](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment.Rmd)
 
-# Prettydoc
+### :fire: Prettydoc
 
 Beautiful `html` webs for visulization of tutorial codes.
 
@@ -27,11 +27,11 @@ Beautiful `html` webs for visulization of tutorial codes.
 
 + [Model establishment](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/huangwb8/GSClassifier/Model-establishment.html)
 
-# License
+### :cd: License
 
 **GSClassifier** is released under the Apache-2.0 license. See [LICENSE](https://github.com/huangwb8/GSClassifier/blob/master/license.txt) for details.
 
-# Reference
+### :star: Reference
 
 1. Thorsson V, Gibbs D L, Brown S D, et al. The Immune Landscape of Cancer[J]. Immunity, 2018, 48(4): 812-830 e814.
 2. Gibbs D L J B. Robust classification of Immune Subtypes in Cancer[J]. 2020
