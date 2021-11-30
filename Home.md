@@ -1,31 +1,32 @@
-
 <img src="https://github.com/huangwb8/test_file/blob/master/GSClassifier/logo%20for%20GSClassifier.jpg?raw=true" height="150"/>
+
+**A comprehensive  classification tool  based on pure transcriptomics for precision medicine**
 
 ### [Introduction](https://github.com/huangwb8/GSClassifier/wiki/Introduction)
 
 ### [Installation](https://github.com/huangwb8/GSClassifier/wiki/Installation)
 
-### [Quick start](https://github.com/huangwb8/GSClassifier/wiki/Quick-start.html)
+### [Quick start](https://github.com/huangwb8/GSClassifier/wiki/Quick-start)
 
-+ [About](https://github.com/huangwb8/GSClassifier/wiki/Quick-start.html#About)
++ [About](https://github.com/huangwb8/GSClassifier/wiki/Quick-start#About)
 
-+ [Data](https://github.com/huangwb8/GSClassifier/wiki/Quick-start.html#Data)
++ [Data](https://github.com/huangwb8/GSClassifier/wiki/Quick-start#Data)
 
-+ [PAD](https://github.com/huangwb8/GSClassifier/wiki/Quick-start.html#PAD)
++ [PAD](https://github.com/huangwb8/GSClassifier/wiki/Quick-start#PAD)
 
-+ [PADi](https://github.com/huangwb8/GSClassifier/wiki/Quick-start.html#PADi)
++ [PADi](https://github.com/huangwb8/GSClassifier/wiki/Quick-start#PADi)
 
-+ [PanCancer immune subtypes](https://github.com/huangwb8/GSClassifier/wiki/Quick-start.html#PanCancer-immune-subtypes)
++ [PanCancer immune subtypes](https://github.com/huangwb8/GSClassifier/wiki/Quick-start#PanCancer-immune-subtypes)
 
-### [Model establishment](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment.html)
+### [Model establishment](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment)
 
-+ [About](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment.html#About)
++ [About](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment#About)
 
-+ [Data preparation](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment.html#Data-preparation)
++ [Data preparation](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment#Data-preparation)
 
-+ [Fitting models](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment.html#Fitting-models)
++ [Fitting models](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment#Fitting-models)
 
-+ [Calling subtypes](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment.html#Calling-subtypes)
++ [Calling subtypes](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment#Calling-subtypes)
 
 ### [For developers](https://github.com/huangwb8/GSClassifier/wiki/For-developers)
 
