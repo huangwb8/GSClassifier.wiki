@@ -1,17 +1,3 @@
----
-title: "Subtype calling via GSClassifier"
-author: "Weibin Huang"
-date: "2021-11-30"
-output:
-  prettydoc::html_pretty:
-    theme: architect
-    highlight: github
-    math: katex
-    keep_md: yes
----
-
-
-
 
 ## About
 
