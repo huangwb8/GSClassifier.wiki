@@ -1,11 +1,22 @@
-# About Book `R packages`
+---
+title: "Suggestions for GSClassifier model developers"
+author: "Weibin Huang"
+date: "2021-11-30"
+output:
+  prettydoc::html_pretty:
+    theme: architect
+    highlight: github
+    math: katex
+    keep_md: true
+---
 
-The book `R packages` is a straightaway and useful reference book for R developers. The free-access website of `R packages` is [https://r-pkgs.org/](https://r-pkgs.org/). As a developer of R, if you haven't hear about it, it's strongly recommanded to just read it. Hadley Wickham, the main author of the book, is an active R developer and have led some master works like `ggplot2` and `plyr`.
 
 
 # About
 
-With `GSClassifier` package, it could be easy for users to build their models, only with certain gene sets and transcriptomics data. If you are interesting in model sharing, `GSClassifier` also provide a simple plaform for this vision. Let's see how to achieve it!
++ The book `R packages` is a straightaway and useful reference book for R developers. The free-access website of `R packages` is [https://r-pkgs.org/](https://r-pkgs.org/). As a developer of R, if you haven't hear about it, it's strongly recommanded to just read it. Hadley Wickham, the main author of the book, is an active R developer and have led some master works like `ggplot2` and `plyr`.
+
++ With `GSClassifier` package, it could be easy for users to build their models, only with certain gene sets and transcriptomics data. If you are interesting in model sharing, `GSClassifier` also provide a simple plaform for this vision. Let's see how to achieve it!
 
 # `GSClassifier_Data()` function
 
