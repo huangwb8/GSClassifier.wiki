@@ -137,20 +137,21 @@ Linux 5.4.0-050400-generic #201911242031 SMP Mon Nov 25 01:35:10 UTC 2019 x86_64
 ```
 In the practice of `PADi`, Setting `numCores=20` could have a satisfied speed of modeling. 
 
-Next, modeling via the `fitEnsembleModel` function. This step is usually time-consuming: 
+Next, modeling via the `fitEnsembleModel` function, which is always with parallel computing. This step is usually time-consuming: 
 
 ```
 system.time(
   res <- fitEnsembleModel(Xs,
-                        Ys,
-                        n = n,
-                        sampSize = sampSize,
-                        sampSeed = sampSeed ,
-                        breakVec = breakVec,
-                        params = params,
-                        ptail = ptail,
-                        caret.seed =  caret.seed,
-                        numCores = numCores)
+                          Ys,
+                          geneSet = <Your gene sets>,
+                          n = n,
+                          sampSize = sampSize,
+                          sampSeed = sampSeed ,
+                          breakVec = breakVec,
+                          params = params,
+                          ptail = ptail,
+                          caret.seed =  caret.seed,
+                          numCores = numCores)
 )
 
 # You should save it for convenience
