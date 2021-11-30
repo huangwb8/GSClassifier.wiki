@@ -1,17 +1,3 @@
----
-title: "Suggestions for GSClassifier model developers"
-author: "Weibin Huang"
-date: "2021-11-30"
-output:
-  prettydoc::html_pretty:
-    theme: architect
-    highlight: github
-    math: katex
-    keep_md: true
----
-
-
-
 # About
 
 + The book `R packages` is a straightaway and useful reference book for R developers. The free-access website of `R packages` is [https://r-pkgs.org/](https://r-pkgs.org/). As a developer of R, if you haven't hear about it, it's strongly recommanded to just read it. Hadley Wickham, the main author of the book, is an active R developer and have led some master works like `ggplot2` and `plyr`.
