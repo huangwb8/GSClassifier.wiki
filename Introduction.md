@@ -19,13 +19,15 @@ With `XXX.Rmd` files here, users could easily customize its code for practices a
 
 + [Model establishment](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment.Rmd)
 
++ [For developers](https://github.com/huangwb8/GSClassifier/wiki/For-developers.Rmd)
+
 ## :fire: Prettydoc
 
 Beautiful `html` webs for visulization of tutorial codes.
 
 + [Quick start](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/huangwb8/GSClassifier/Quick-start.html)
-
 + [Model establishment](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/huangwb8/GSClassifier/Model-establishment.html)
++ [For developers](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/huangwb8/GSClassifier/For-developers.html)
 
 ## :cd: License
 
