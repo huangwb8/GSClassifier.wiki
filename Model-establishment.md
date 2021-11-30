@@ -157,9 +157,18 @@ Linux 5.4.0-050400-generic #201911242031 SMP Mon Nov 25 01:35:10 UTC 2019 x86_64
 48 cores  Intel(R) Xeon(R) CPU E5-2678 v3 @ 2.50GHz
 
 ```
+
 In the practice of `PADi`, Setting `numCores=20` could have a satisfied speed of modeling. 
 
-Next, modeling via the `fitEnsembleModel` function, which is always with parallel computing. This step is usually time-consuming: 
+
+```
+user   system  elapsed 
+1.273  0.849   163.963
+
+```
+
+
+Next, modeling via the `fitEnsembleModel` function, which is always with parallel computing. This step is usually time-consuming and with lots of modeling information in the console: 
 
 ```
 system.time(
@@ -185,8 +194,7 @@ Next, The Scaller for the training cohort (for `BestCall` based on the `probabil
 
 
 ```
-
-
+# Time-consuming modeling
 resTrain <- parCallEnsemble(X = Xs,
                             ens = res$Model,
                             geneAnnotation = l$geneAnnotation,
