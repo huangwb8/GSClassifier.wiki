@@ -76,10 +76,10 @@ You could assemble your model like:
 model <- list()
 
 # bootstrap models based on the training cohort
-model[['ens']] <- res 
+model[['ens']] <- <Your model for subtypes calling>
 
 # Scaller model
-model[['scaller']] <- scaller.train 
+model[['scaller']] <- <Your scaller for BestCall calling>
 
 # a data frame contarining gene annotation for IDs convertion
 model[['geneAnnotation']] <- <Your gene annotation>
@@ -96,7 +96,6 @@ More information of model establishment, please go to [here](https://github.com/
 If you want to summit it to `GSClassifier`, you could become a contributor of the project.
 
 The quality control of the model (used field, prediction capacity, et al) should be carefully considered, although without some strict rules. Some basic information have better being integrated when summiting a new model. For users, they have to noticed that `GSClassifier` just provide more choices for them, not some gold standards.
-
 
 
 # Gene ID convertion
@@ -135,7 +134,6 @@ Also, we provide a function called `convert` to do gene ID convertion.
 ```{r}
 GSClassifier::convert(c('GAPDH','TP53'), 'SYMBOL', 'ENSEMBL', hg38)
 ```
-
 
 
 :cupid: Welcome your contributions!
