@@ -19,7 +19,6 @@ GSClassifier_Data()
 ```
 
 ```
-##   general-gene-annotation.rds 
 ##   ImmuneSubtype.rds 
 ##   PAD.train_20200110.rds
 ```
