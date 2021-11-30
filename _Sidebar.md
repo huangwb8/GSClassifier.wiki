@@ -25,7 +25,7 @@
 
 + [Calling subtypes](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment#Calling-subtypes)
 
-### [For developers](https://github.com/huangwb8/GSClassifier/wiki/For-developers)
+### [Dear developers](https://github.com/huangwb8/GSClassifier/wiki/For-developers)
 
 ### [Plans in the future](https://github.com/huangwb8/GSClassifier/wiki/Plans-in-the-future)
 
