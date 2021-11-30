@@ -90,7 +90,7 @@ saveRDS(model, 'your-model.rds')
 
 More information of model establishment, please go to [here](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment) or [here](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/huangwb8/GSClassifier/Model-establishment.html).
 
-If you want to summit it to `GSClassifier`, you could become a contributor of the project.
+If you want to summit it to `GSClassifier`, you would become a contributor of the project. Then, just put the model (`.rds`) in the `inst/extdata` path of `GSClassifier`. After audit, your model would be available for the users.
 
 The quality control of the model (used field, prediction capacity, et al) should be carefully considered, although without some strict rules. Some basic information have better being integrated when summiting a new model. For users, they have to noticed that `GSClassifier` just provide more choices for them, not some gold standards.
 
