@@ -239,7 +239,7 @@ scaller.train <- list(
 Finaly, save the whole model:
 
 
-> For more information of `geneAnnotation`, you could see [For developers_Gene ID convertion](https://github.com/huangwb8/GSClassifier/wiki/For-developers#Gene-ID-convertion) section for assistance.
+> For more information of `geneAnnotation`, you could see [For developers_Gene ID convertion](https://github.com/huangwb8/GSClassifier/wiki/Advanced-development#Gene-ID-convertion) section for assistance.
 
 ```
 l.train <- list()
