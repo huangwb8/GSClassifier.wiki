@@ -56,13 +56,13 @@ head(modelInfo$Data$Train)
 ```
 
 ```
-##                    ID  Dataset PAD_subtype platform
-## GSM1606509 GSM1606509 GSE65801       PAD-I GPL14550
-## GSM1606517 GSM1606517 GSE65801       PAD-I GPL14550
-## GSM1606503 GSM1606503 GSE65801       PAD-I GPL14550
-## GSM1606525 GSM1606525 GSE65801       PAD-I GPL14550
-## GSM1606511 GSM1606511 GSE65801       PAD-I GPL14550
-## GSM1606527 GSM1606527 GSE65801       PAD-I GPL14550
+##                    ID  Dataset PAD_subtype PIAM_subtype PIDG_subtype platform
+## GSM1606509 GSM1606509 GSE65801       PAD-I         high         high GPL14550
+## GSM1606517 GSM1606517 GSE65801       PAD-I         high         high GPL14550
+## GSM1606503 GSM1606503 GSE65801       PAD-I         high         high GPL14550
+## GSM1606525 GSM1606525 GSE65801       PAD-I         high         high GPL14550
+## GSM1606511 GSM1606511 GSE65801       PAD-I         high         high GPL14550
+## GSM1606527 GSM1606527 GSE65801       PAD-I         high         high GPL14550
 ```
 
 ```r
@@ -70,13 +70,13 @@ head(modelInfo$Data$Valid)
 ```
 
 ```
-##                    ID  Dataset PAD_subtype platform
-## GSM2235558 GSM2235558 GSE84437       PAD-I  GPL6947
-## GSM2235622 GSM2235622 GSE84437       PAD-I  GPL6947
-## GSM2235948 GSM2235948 GSE84437       PAD-I  GPL6947
-## GSM2236008 GSM2236008 GSE84437       PAD-I  GPL6947
-## GSM2235561 GSM2235561 GSE84437      PAD-II  GPL6947
-## GSM2235572 GSM2235572 GSE84437      PAD-II  GPL6947
+##                    ID  Dataset PAD_subtype PIAM_subtype PIDG_subtype platform
+## GSM2235558 GSM2235558 GSE84437       PAD-I         high         high  GPL6947
+## GSM2235561 GSM2235561 GSE84437      PAD-II         high          low  GPL6947
+## GSM2235562 GSM2235562 GSE84437      PAD-IV          low          low  GPL6947
+## GSM2235563 GSM2235563 GSE84437      PAD-IV          low          low  GPL6947
+## GSM2235564 GSM2235564 GSE84437      PAD-IV          low          low  GPL6947
+## GSM2235567 GSM2235567 GSE84437      PAD-IV          low          low  GPL6947
 ```
 
 Get training data `Xs` and `Ys`: 
@@ -159,20 +159,21 @@ Linux 5.4.0-050400-generic #201911242031 SMP Mon Nov 25 01:35:10 UTC 2019 x86_64
 ```
 In the practice of `PADi`, Setting `numCores=20` could have a satisfied speed of modeling. 
 
-Next, modeling via the `fitEnsembleModel` function. This step is usually time-consuming: 
+Next, modeling via the `fitEnsembleModel` function, which is always with parallel computing. This step is usually time-consuming: 
 
 ```
 system.time(
   res <- fitEnsembleModel(Xs,
-                        Ys,
-                        n = n,
-                        sampSize = sampSize,
-                        sampSeed = sampSeed ,
-                        breakVec = breakVec,
-                        params = params,
-                        ptail = ptail,
-                        caret.seed =  caret.seed,
-                        numCores = numCores)
+                          Ys,
+                          geneSet = <Your gene sets>,
+                          n = n,
+                          sampSize = sampSize,
+                          sampSeed = sampSeed ,
+                          breakVec = breakVec,
+                          params = params,
+                          ptail = ptail,
+                          caret.seed =  caret.seed,
+                          numCores = numCores)
 )
 
 # You should save it for convenience

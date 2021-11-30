@@ -186,21 +186,21 @@ a.sourceLine {
 <div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(modelInfo)</span></code></pre></div>
 <pre><code>## [1] &quot;Repeat&quot; &quot;Data&quot;</code></pre>
 <div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(modelInfo<span class="sc">$</span>Data<span class="sc">$</span>Train)</span></code></pre></div>
-<pre><code>##                    ID  Dataset PAD_subtype platform
-## GSM1606509 GSM1606509 GSE65801       PAD-I GPL14550
-## GSM1606517 GSM1606517 GSE65801       PAD-I GPL14550
-## GSM1606503 GSM1606503 GSE65801       PAD-I GPL14550
-## GSM1606525 GSM1606525 GSE65801       PAD-I GPL14550
-## GSM1606511 GSM1606511 GSE65801       PAD-I GPL14550
-## GSM1606527 GSM1606527 GSE65801       PAD-I GPL14550</code></pre>
+<pre><code>##                    ID  Dataset PAD_subtype PIAM_subtype PIDG_subtype platform
+## GSM1606509 GSM1606509 GSE65801       PAD-I         high         high GPL14550
+## GSM1606517 GSM1606517 GSE65801       PAD-I         high         high GPL14550
+## GSM1606503 GSM1606503 GSE65801       PAD-I         high         high GPL14550
+## GSM1606525 GSM1606525 GSE65801       PAD-I         high         high GPL14550
+## GSM1606511 GSM1606511 GSE65801       PAD-I         high         high GPL14550
+## GSM1606527 GSM1606527 GSE65801       PAD-I         high         high GPL14550</code></pre>
 <div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(modelInfo<span class="sc">$</span>Data<span class="sc">$</span>Valid)</span></code></pre></div>
-<pre><code>##                    ID  Dataset PAD_subtype platform
-## GSM2235558 GSM2235558 GSE84437       PAD-I  GPL6947
-## GSM2235622 GSM2235622 GSE84437       PAD-I  GPL6947
-## GSM2235948 GSM2235948 GSE84437       PAD-I  GPL6947
-## GSM2236008 GSM2236008 GSE84437       PAD-I  GPL6947
-## GSM2235561 GSM2235561 GSE84437      PAD-II  GPL6947
-## GSM2235572 GSM2235572 GSE84437      PAD-II  GPL6947</code></pre>
+<pre><code>##                    ID  Dataset PAD_subtype PIAM_subtype PIDG_subtype platform
+## GSM2235558 GSM2235558 GSE84437       PAD-I         high         high  GPL6947
+## GSM2235561 GSM2235561 GSE84437      PAD-II         high          low  GPL6947
+## GSM2235562 GSM2235562 GSE84437      PAD-IV          low          low  GPL6947
+## GSM2235563 GSM2235563 GSE84437      PAD-IV          low          low  GPL6947
+## GSM2235564 GSM2235564 GSE84437      PAD-IV          low          low  GPL6947
+## GSM2235567 GSM2235567 GSE84437      PAD-IV          low          low  GPL6947</code></pre>
 <p>Get training data <code>Xs</code> and <code>Ys</code>:</p>
 <div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>Xs <span class="ot">&lt;-</span> expr[,modelInfo<span class="sc">$</span>Data<span class="sc">$</span>Train<span class="sc">$</span>ID]</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> modelInfo<span class="sc">$</span>Data<span class="sc">$</span>Train</span>
@@ -254,18 +254,19 @@ Xs = Xs[tGene,]
 48 cores  Intel(R) Xeon(R) CPU E5-2678 v3 @ 2.50GHz
 </code></pre>
 <p>In the practice of <code>PADi</code>, Setting <code>numCores=20</code> could have a satisfied speed of modeling.</p>
-<p>Next, modeling via the <code>fitEnsembleModel</code> function. This step is usually time-consuming:</p>
+<p>Next, modeling via the <code>fitEnsembleModel</code> function, which is always with parallel computing. This step is usually time-consuming:</p>
 <pre><code>system.time(
   res &lt;- fitEnsembleModel(Xs,
-                        Ys,
-                        n = n,
-                        sampSize = sampSize,
-                        sampSeed = sampSeed ,
-                        breakVec = breakVec,
-                        params = params,
-                        ptail = ptail,
-                        caret.seed =  caret.seed,
-                        numCores = numCores)
+                          Ys,
+                          geneSet = &lt;Your gene sets&gt;,
+                          n = n,
+                          sampSize = sampSize,
+                          sampSeed = sampSeed ,
+                          breakVec = breakVec,
+                          params = params,
+                          ptail = ptail,
+                          caret.seed =  caret.seed,
+                          numCores = numCores)
 )
 
 # You should save it for convenience
