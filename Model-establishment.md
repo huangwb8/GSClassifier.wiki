@@ -1,14 +1,14 @@
 
 ## About
 
-Sometimes, researchers might have their own gene signatures and know how many subtypes they want to call (based on some knowledge). Gratifyingly, comprehensive functions were also provided in `GSClassifier`. In this section, we would show how to build a GSClassifier model (like `PADi`).
+Sometimes, researchers might have their own gene signatures and know how many subtypes they want to call before (based on some knowledges). Gratifyingly, comprehensive functions were also provided in `GSClassifier`. In this section, we would show how to build a `GSClassifier` model like `PADi`.
 
 
 ## Data preparation
 
 > Note: The test data is only for the demonstration of the modeling
 
-Needed packages: 
+Load packages: 
 
 
 ```r
@@ -27,7 +27,7 @@ design <- testData$PanSTAD_phenotype_part
 design$platform[is.na(design$platform)] <- 'RNA-Seq' # For TCGA-STAD
 ```
 
-Select training and testing cohorts across different platforms and PAD subtypes (from `PAD` function):
+Select training and testing cohorts across different platforms and `PAD subtypes` from `PAD` function:
 
 
 ```r
@@ -131,7 +131,7 @@ params=list(max_depth = 5,
             nthread = 10,
             nfold=5)
 
-# Caret. β version. Not used
+# Caret process for automatic optimized parameter selection. Beta version and not used in the current package
 caret.seed = 105
 ```
 
@@ -139,7 +139,7 @@ caret.seed = 105
 ## Fitting models
 
 
-First, select expression data based on <Your gene sets>
+First, select expression data based on \<Your gene sets\>: 
 
 ```
 tGene = as.character(unlist(<Your gene sets>))
@@ -157,7 +157,9 @@ Linux 5.4.0-050400-generic #201911242031 SMP Mon Nov 25 01:35:10 UTC 2019 x86_64
 48 cores  Intel(R) Xeon(R) CPU E5-2678 v3 @ 2.50GHz
 
 ```
-In practice, Setting `numCores=20` could have a satisfied speed of modeling. Next, modeling via the `fitEnsembleModel` function. This step is usually time-consuming: 
+In the practice of `PADi`, Setting `numCores=20` could have a satisfied speed of modeling. 
+
+Next, modeling via the `fitEnsembleModel` function. This step is usually time-consuming: 
 
 ```
 system.time(
@@ -173,7 +175,8 @@ system.time(
                         numCores = numCores)
 )
 
-saveRDS(res,'<your path>/Result of fitEnsembleModel-train_STAD.rds')
+# You should save it for convenience
+saveRDS(res,'<your path>/train_ens.rds')
 
 ```
 
@@ -236,8 +239,10 @@ scaller.train <- list(
 Finaly, save the whole model:
 
 
+> For more information of `geneAnnotation`, you could see [For developers_Gene ID convertion](https://github.com/huangwb8/GSClassifier/wiki/For-developers#Gene-ID-convertion) section for assistance.
+
 ```
-l.train = list()
+l.train <- list()
 
 # bootstrap models based on the training cohort
 l.train[['ens']] <- res 
@@ -255,7 +260,7 @@ l.train[['geneSet']] <- <Your gene sets>
 saveRDS(l.train,'<Your path>/train.rds')
 ```
 
-You can take a look at the `PAD.train_20200110` model (`PADi`). You have to make your model similar to the `PAD.train_20200110` model.
+You can take a look at the `PAD.train_20200110` model (`PADi`). You have to make your model frame similar to the `PAD.train_20200110` model.
 
 
 ```r
@@ -270,7 +275,10 @@ names(l.train)
 
 ## Calling subtypes
 
-Supposed that you had got a model from steps above, next you want to use it for personalized subtype calling:
+Supposed that you had got a `GSClassifier` model, next you want to use it for personalized subtype calling.
+
+Just:
+
 
 ```
 # Load your model
@@ -283,10 +291,16 @@ res_i = callEnsemble(
   geneAnnotation = l$geneAnnotation,
   geneSet = l$geneSet,
   scaller = l$scaller$Model,
-  geneid = "ensembl",
+  geneid = <ID type of your training data>,
   subtype = NULL,
   verbose = T
 )
 
 ```
+
 The usage of `parCallEnsemble` (for huge amount of samples) is similar.
+
+
+
+
+

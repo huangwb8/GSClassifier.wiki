@@ -18,21 +18,26 @@ knitr::opts_chunk$set(echo = TRUE)
 
 + The book `R packages` is a straightaway and useful reference book for R developers. The free-access website of `R packages` is [https://r-pkgs.org/](https://r-pkgs.org/). As a developer of R, if you haven't hear about it, it's strongly recommanded to just read it. Hadley Wickham, the main author of the book, is an active R developer and have led some master works like `ggplot2` and `plyr`.
 
-+ With `GSClassifier` package, it could be easy for users to build their models, only with certain gene sets and transcriptomics data. If you are interesting in model sharing, `GSClassifier` also provide a simple plaform for this vision. Let's see how to achieve it!
++ With `GSClassifier` package, it could be easy for users to build a model only with certain gene sets and transcriptomics data. If you are interesting in sharing your model, `GSClassifier` is also provided as a simple methodology for this vision. In this section, let's see how to achieve it!
+
+First, load the package
+
+```{r}
+library(GSClassifier)
+```
 
 # `GSClassifier_Data()` function
 
 With `GSClassifier_Data()`, all models supported in the current `GSClassifier` package would showed.
 
 ```{r}
-library(GSClassifier)
 GSClassifier_Data()
 ```
 
-For more advanced usage of `GSClassifier_Data`, just:
+For more details of `GSClassifier_Data()`, just:
 
 ```
-?GSClassifier_Data
+?GSClassifier_Data()
 ```
 
 Set `model=F`, all `.rds` data would be showed:
@@ -45,29 +50,29 @@ GSClassifier_Data(model = F)
 
 # Submit a GSClassifier model
 
-Currently, the models and related product environment had been integrated into a `list` object. Let's take `PAD.train_20210110`(also called `PADi`) as an example.
+Currently, a GSClassifier model and related product environments is designed as a `list` object. Let's take `PAD.train_20210110`(also called `PADi`) as an example.
 
 ```{r}
 PADi <- readRDS(system.file("extdata", "PAD.train_20200110.rds", package = "GSClassifier")) 
 ```
 
 
-This picture shows the sub-objects of `PADi`:
+This picture shows the components of `PADi`:
 
 ![](https://raw.githubusercontent.com/wiki/huangwb8/GSClassifier/GSClassifier-model.jpg)
 
-As shown, a typical `GSClassifier` model is consist of several parts (with different colors in the picture):
+As shown, a typical `GSClassifier` model is consist of four parts (with different colors in the picture):
 
-+ `ens`: 
++ `1. ens`: 
   + `Repeat`: productive parameters of `GSClassifier` models
   + `Model`: `GSClassifier` models. Here, `PADi` had 20 models from different subs of the training cohorts
-+ `scaller`: 
++ `2. scaller`: 
   + `Repeat`: productive parameters of the `scaller` model, which was used for `BestCall` calling
   + `Model`: the `scaller` model
-+ `geneAnnotation`: a data frame containing gene annotation information
-+ `geneSet`: a list contains several gene sets
++ `3. geneAnnotation`: a data frame containing gene annotation information
++ `4. geneSet`: a list contains several gene sets
 
-You could assemble your model like:
+Thus, you can assemble your model like:
 
 ```
 model <- list()
@@ -94,16 +99,21 @@ If you want to summit it to `GSClassifier`, you would become a contributor of th
 
 The quality control of the model (used field, prediction capacity, et al) should be carefully considered, although without some strict rules. Some basic information have better being integrated when summiting a new model. For users, they have to noticed that `GSClassifier` just provide more choices for them, not some gold standards.
 
+Of note, R generics like S3 or S4 Class are not temporarily considered for the design of `GSClassifier`, which means that your model could be tampered during usage. I promise that **it would not be done by me or other contributors**. If you mind it, please DO NOT share your model in `GSClassifier`.
+
 
 # Gene ID convertion
 
-For convenience, we provided a general gene annotation for different genomics:
+For convenience, we provided a general gene annotation dataset for different genomics:
 
 ```{r}
 gga <- readRDS(system.file("extdata", "general-gene-annotation.rds", package = "GSClassifier"))
 names(gga)
 ```
-Have a look of `hg38`:
+
+I believe they're enough for routine studies.
+
+Here, take a look at `hg38`:
 
 ```{r}
 hg38 <- gga$hg38
@@ -125,6 +135,8 @@ Have a check:
 ```{r}
 head(geneAnnotation)
 ```
+
+This `geneAnnotation` could be the `model[['geneAnnotation']]`.
 
 Also, we provide a function called `convert` to do gene ID convertion.
 

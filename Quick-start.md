@@ -1,13 +1,13 @@
 
 ## About
 
-+ Although with bright prospects in Pan-disease analysis, [GSClassifier](https://github.com/huangwb8/GSClassifier) was primarily developed for clinical-level immune subtypes of gastric cancer (GC). Currently, only the so-called `PAD` subtypes and `PADi` for GC were supported. We would try to support more cancer types in the future as possible. More details in [Plans in the future](https://github.com/huangwb8/GSClassifier/wiki/Plans-in-the-future) section.
-+ Gibbs\' six `PanCancer immune subtypes` based on five gene signatures (485 genes) could also be called in `GSClassifier`, with a pre-trained model from the [ImmuneSubtypeClassifier](https://github.com/CRI-iAtlas/ImmuneSubtypeClassifier) package. If you use their jobs, please cite their jobs (see [references](https://github.com/huangwb8/GSClassifier/wiki/Introduction#Reference)).
-+ For cancer research, All normal tissues should be eliminated before subtypes calling.
++ Although with bright prospects in Pan-disease analysis, [GSClassifier](https://github.com/huangwb8/GSClassifier) was primarily developed for clinic-friendly immune subtypes of gastric cancer (GC). Currently, only `PAD` subtypes and `PADi` for GC were supported. We would try to support more cancer types in the future as possible. More details in [Plans in the future](https://github.com/huangwb8/GSClassifier/wiki/Plans-in-the-future) section.
++ Gibbs\' `PanCancer immune subtypes` based on five gene signatures (485 genes) could also be called in `GSClassifier`, with a pre-trained model from the [ImmuneSubtypeClassifier](https://github.com/CRI-iAtlas/ImmuneSubtypeClassifier) package. If you use their jobs, please cite: [references](https://github.com/huangwb8/GSClassifier/wiki/Introduction#Reference).
++ Particularly, all normal tissues should be eliminated before subtypes calling for cancer research.
 
 ## Data
 
-To lower the learning cost of `GSClassifier`, we provides some test data. 
+To lower the learning cost of `GSClassifier`, we provides some test data: 
 
 
 ```r
@@ -47,7 +47,7 @@ table(design$Dataset)
 ##       111        70       300        32       433       372
 ```
 
-load target sample IDs in a dataset from `GSE54129`:
+load target sample IDs in `GSE54129` cohort:
 
 
 ```r
@@ -103,19 +103,17 @@ res_pad <- PAD(
 
 ### 3. Of note
 
-+ Although some methods to convert gene IDs, it's strongly recommanded that the gene type of `expr` should be alway the same, such as ENSEMBL genes (ENSG00000111640 for GAPDH, for examples).
++ It's strongly recommanded that the gene type of `expr` should be alway the same, such as ENSEMBL genes (ENSG00000111640 for GAPDH, for examples).
 
-+ `PAD` function is only for datasets with lots of samples for its classification process depends on unsupervised clusting.
++ `PAD` function is only for datasets with lots of samples for its classification depends on population-based unsupervised clusting. `PAD` is population-dependent and non-personalized.
 
-+ `PAD` is population-dependent and non-personalized.
-
-+ You could try random forest classification based on the `randomForest` package or other methods in `stats::hclust`.
++ Beta characteristics: You could try random forest classification based on the `randomForest` package or methods in `stats::hclust`. 
 
 ## PADi
 
 + In `GSClassifier`, `PADi` is a pre-trained out-of-the-box model for GC personalized PAD subtypes calling.
 
-+ During the sutype calling, the gene rank relations based on individuals instead of the relative values across samples would be used. Thus, you don't have to do batch normalization even though the data (the `X` input) come from multiple cohorts or platform.
++ During the sutype calling, the gene rank relations based on individuals instead of the relative values across samples would be used. Thus, **you don't have to do batch normalization** even though the data (the `X` input) come from multiple cohorts or platform.
 
 + More limitations were discussed in our paper that you had better know.
 
@@ -141,6 +139,8 @@ In this section, we would showed how to use `PADi` series: `PADi`, `callEnsemble
 
 ### 2. Use a specific function called `PADi`
 
+Very simple, just:
+
 
 ```r
 res_padi <- PADi(X = X, verbose = F)
@@ -151,34 +151,14 @@ res_padi <- PADi(X = X, verbose = F)
 ```
 
 ```
-##  **************************************
-```
-
-```
-##      Gene Match Error Report
-```
-
-```
-## 
-```
-
-```
-##    percent missing genes: 0
-```
-
-```
-## 
-```
-
-```
-##  **************************************
+##  Percent missing genes: 0%.
 ```
 
 ```
 ##  All done!
 ```
 
-Check results:
+Check the result:
 
 
 ```r
@@ -196,7 +176,9 @@ head(res_padi)
 Actually, `PADi` is exactly based on a general function called `callEnsemble`.
 
 
-### 3. Use `callEnsemble`
+### 3. Use the `callEnsemble` function
+
+Also simple, just:
 
 
 
@@ -218,34 +200,14 @@ res_padi <- callEnsemble(
 ```
 
 ```
-##  **************************************
-```
-
-```
-##      Gene Match Error Report
-```
-
-```
-## 
-```
-
-```
-##    percent missing genes: 0
-```
-
-```
-## 
-```
-
-```
-##  **************************************
+##  Percent missing genes: 0%.
 ```
 
 ```
 ##  All done!
 ```
 
-Check results:
+Check the result:
 
 
 ```r
@@ -260,12 +222,11 @@ head(res_padi)
 ```
 
 
-
 ### 4. Parallel strategy for PADi
 
-+ Sometimes, the number of patients could be huge (hundreds or even tens of thousands). Thus, the parallel computing (Windows or Linux pass; not tested in Mac or other OS) was also developed in the current version.
++ Sometimes, the number of patients for subtype callings could be huge (hundreds or even tens of thousands). Thus, the parallel computing (Windows or Linux pass; not tested in Mac or other OS) was also developed in the current version of `GSClassifier` package.
 
-+ the parameter `numCores` was used to control the No. of CPU for computing (depends on your CPU parameters).
++ The parameter `numCores` was used to control the No. of CPU for computing (which depends on your CPU capacity).
 
 ```
 # No run for the tiny test data. With errors.
@@ -289,9 +250,9 @@ res_padi <- parCallEnsemble(
 
 ### 5. Single sample subtype calling
 
-In clinical practice, the single sample subtype calling might be one of the most common application scenarios, which is also supported by the `PADi` and `callEnsemble` function.
+In clinical practice, the single sample subtype calling might be one of the most common scenarios and is also supported by functions of `PADi` series.
 
-We produce the data of an individual:
+Supposed that there is a GC patient, its information should be:
 
 
 ```r
@@ -306,7 +267,7 @@ head(X_ind)
 ##      0.08215945
 ```
 
-It can also be another format:
+Or it can also be another format:
 
 
 ```r
@@ -333,34 +294,14 @@ res_padi <- PADi(X = X_ind, verbose = F)
 ```
 
 ```
-##  **************************************
-```
-
-```
-##      Gene Match Error Report
-```
-
-```
-## 
-```
-
-```
-##    percent missing genes: 0
-```
-
-```
-## 
-```
-
-```
-##  **************************************
+##  Percent missing genes: 0%.
 ```
 
 ```
 ##  All done!
 ```
 
-check results:
+check the result:
 
 
 ```r
@@ -372,7 +313,7 @@ head(res_padi)
 ## 1    target        4            4 0.02337278 0.02631794 0.04864784 0.3336484
 ```
 
-Alternative choice:
+Similarly, there is alternative choice:
 
 
 ```r
@@ -389,34 +330,14 @@ res_padi <- callEnsemble(
 ```
 
 ```
-##  **************************************
-```
-
-```
-##      Gene Match Error Report
-```
-
-```
-## 
-```
-
-```
-##    percent missing genes: 0
-```
-
-```
-## 
-```
-
-```
-##  **************************************
+##  Percent missing genes: 0%.
 ```
 
 ```
 ##  All done!
 ```
 
-Check the results:
+Check the result:
 
 
 ```r
@@ -433,12 +354,12 @@ head(res_padi)
 
 + In the results of `PADi`, two types of subtypes (`BestCall` and `BestCall_Max`) were integrated. `BestCall` was predicted based on a xgboost-trained model based on prior knowlege of `PAD` subtypes and the possibility matrix (columns 4 to 7 of four-subtype calling, for example), while `BestCall_Max` was predicted via maximum strategy. You should use THE SAME ONE in a specific practice no matter which one you use.
 
-+ `PADi` is individual-dependent and personalized, which means that the result of subtype calling doesn't depend on the data of others.
++ `PADi` is individual-dependent and personalized, which means that the result of subtype calling would not be influenced by the data of others.
 
 
 ## PanCancer immune subtypes
 
-`GSClassifier` could also call `PanCancer immune subtypes`. 
+`GSClassifier` could also call the `PanCancer immune subtypes` of Gibbs'.
 
 First, see data available in current `GSClassifier`:
 
@@ -453,8 +374,7 @@ GSClassifier_Data()
 
 ```
 ##   ImmuneSubtype.rds 
-##   PAD.train_20200110.rds 
-##   testData.rds
+##   PAD.train_20200110.rds
 ```
 
 ```
@@ -466,11 +386,11 @@ GSClassifier_Data()
 ##   ImmuneSubtype <- readRDS(system.file("extdata", "ImmuneSubtype.rds", package = "GSClassifier"))
 ```
 
-Model calling: 
+Subtype callings for your samples: 
 
 ```
 res_padi <- callEnsemble(
-    X = <Your expression matrix>,
+    X = <Your expression matrix with SYMBOL IDs>,
     ens = NULL,
     geneAnnotation = NULL,
     geneSet = NULL,
@@ -481,7 +401,7 @@ res_padi <- callEnsemble(
   )
 ```
 
-Also, we could output the model of `PanCancer immune subtypes` for observation
+Here, we can take a look at `PanCancer immune subtypes` model:
 
 
 ```r
@@ -493,7 +413,7 @@ names(ImmuneSubtype)
 ## [1] "ens"            "scaller"        "geneAnnotation" "geneSet"
 ```
 
-its gene annotation:
+Its gene annotation:
 
 
 ```r
@@ -510,7 +430,7 @@ head(ImmuneSubtype$geneAnnotation)
 ## 479   AIMP2     7965 ENSG00000106305
 ```
 
-its gene sets:
+Its gene sets:
 
 
 ```r

@@ -158,14 +158,14 @@ a.sourceLine {
     <section id="main-content">
 <div id="about" class="section level2">
 <h2>About</h2>
-<p>Sometimes, researchers might have their own gene signatures and know how many subtypes they want to call (based on some knowledge). Gratifyingly, comprehensive functions were also provided in <code>GSClassifier</code>. In this section, we would show how to build a GSClassifier model (like <code>PADi</code>).</p>
+<p>Sometimes, researchers might have their own gene signatures and know how many subtypes they want to call before (based on some knowledges). Gratifyingly, comprehensive functions were also provided in <code>GSClassifier</code>. In this section, we would show how to build a <code>GSClassifier</code> model like <code>PADi</code>.</p>
 </div>
 <div id="data-preparation" class="section level2">
 <h2>Data preparation</h2>
 <blockquote>
 <p>Note: The test data is only for the demonstration of the modeling</p>
 </blockquote>
-<p>Needed packages:</p>
+<p>Load packages:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(GSClassifier)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plyr)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span></code></pre></div>
@@ -174,7 +174,7 @@ a.sourceLine {
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>expr <span class="ot">&lt;-</span> testData<span class="sc">$</span>PanSTAD_expr_part</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>design <span class="ot">&lt;-</span> testData<span class="sc">$</span>PanSTAD_phenotype_part</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>design<span class="sc">$</span>platform[<span class="fu">is.na</span>(design<span class="sc">$</span>platform)] <span class="ot">&lt;-</span> <span class="st">&#39;RNA-Seq&#39;</span> <span class="co"># For TCGA-STAD</span></span></code></pre></div>
-<p>Select training and testing cohorts across different platforms and PAD subtypes (from <code>PAD</code> function):</p>
+<p>Select training and testing cohorts across different platforms and <code>PAD subtypes</code> from <code>PAD</code> function:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>modelInfo <span class="ot">&lt;-</span> <span class="fu">modelData</span>(</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    design,</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">id.col =</span> <span class="st">&quot;ID&quot;</span>,</span>
@@ -237,12 +237,12 @@ a.sourceLine {
 <span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>            <span class="at">nthread =</span> <span class="dv">10</span>,</span>
 <span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>            <span class="at">nfold=</span><span class="dv">5</span>)</span>
 <span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Caret. β version. Not used</span></span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Caret process for automatic optimized parameter selection. Beta version and not used in the current package</span></span>
 <span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>caret.seed <span class="ot">=</span> <span class="dv">105</span></span></code></pre></div>
 </div>
 <div id="fitting-models" class="section level2">
 <h2>Fitting models</h2>
-<p>First, select expression data based on <Your gene sets></p>
+<p>First, select expression data based on &lt;Your gene sets&gt;:</p>
 <pre><code>tGene = as.character(unlist(&lt;Your gene sets&gt;))
 Xs = Xs[tGene,]
 </code></pre>
@@ -253,7 +253,8 @@ Xs = Xs[tGene,]
 
 48 cores  Intel(R) Xeon(R) CPU E5-2678 v3 @ 2.50GHz
 </code></pre>
-<p>In practice, Setting <code>numCores=20</code> could have a satisfied speed of modeling. Next, modeling via the <code>fitEnsembleModel</code> function. This step is usually time-consuming:</p>
+<p>In the practice of <code>PADi</code>, Setting <code>numCores=20</code> could have a satisfied speed of modeling.</p>
+<p>Next, modeling via the <code>fitEnsembleModel</code> function. This step is usually time-consuming:</p>
 <pre><code>system.time(
   res &lt;- fitEnsembleModel(Xs,
                         Ys,
@@ -267,7 +268,8 @@ Xs = Xs[tGene,]
                         numCores = numCores)
 )
 
-saveRDS(res,&#39;&lt;your path&gt;/Result of fitEnsembleModel-train_STAD.rds&#39;)
+# You should save it for convenience
+saveRDS(res,&#39;&lt;your path&gt;/train_ens.rds&#39;)
 </code></pre>
 <p>Next, The Scaller for the training cohort (for <code>BestCall</code> based on the <code>probability matrix</code>). Here, <code>scaller=NULL</code> would cause an <code>NA</code> value of <code>BestCall</code> col. It’s not a big deal, because the <code>probability matrix</code> is the information we need.</p>
 <pre><code>
@@ -321,7 +323,10 @@ scaller.train &lt;- list(
     )
 </code></pre>
 <p>Finaly, save the whole model:</p>
-<pre><code>l.train = list()
+<blockquote>
+<p>For more information of <code>geneAnnotation</code>, you could see <a href="https://github.com/huangwb8/GSClassifier/wiki/For-developers#Gene-ID-convertion">For developers_Gene ID convertion</a> section for assistance.</p>
+</blockquote>
+<pre><code>l.train &lt;- list()
 
 # bootstrap models based on the training cohort
 l.train[[&#39;ens&#39;]] &lt;- res 
@@ -337,14 +342,15 @@ l.train[[&#39;geneSet&#39;]] &lt;- &lt;Your gene sets&gt;
 
 # Save it for downstream analysis
 saveRDS(l.train,&#39;&lt;Your path&gt;/train.rds&#39;)</code></pre>
-<p>You can take a look at the <code>PAD.train_20200110</code> model (<code>PADi</code>). You have to make your model similar to the <code>PAD.train_20200110</code> model.</p>
+<p>You can take a look at the <code>PAD.train_20200110</code> model (<code>PADi</code>). You have to make your model frame similar to the <code>PAD.train_20200110</code> model.</p>
 <div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>l.train <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="fu">system.file</span>(<span class="st">&quot;extdata&quot;</span>, <span class="st">&quot;PAD.train_20200110.rds&quot;</span>, <span class="at">package =</span> <span class="st">&quot;GSClassifier&quot;</span>))</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(l.train)</span></code></pre></div>
 <pre><code>## [1] &quot;ens&quot;            &quot;scaller&quot;        &quot;geneAnnotation&quot; &quot;geneSet&quot;</code></pre>
 </div>
 <div id="calling-subtypes" class="section level2">
 <h2>Calling subtypes</h2>
-<p>Supposed that you had got a model from steps above, next you want to use it for personalized subtype calling:</p>
+<p>Supposed that you had got a <code>GSClassifier</code> model, next you want to use it for personalized subtype calling.</p>
+<p>Just:</p>
 <pre><code># Load your model
 l &lt;- readRDS(&#39;&lt;Your path&gt;/train.rds&#39;)
 
@@ -355,7 +361,7 @@ res_i = callEnsemble(
   geneAnnotation = l$geneAnnotation,
   geneSet = l$geneSet,
   scaller = l$scaller$Model,
-  geneid = &quot;ensembl&quot;,
+  geneid = &lt;ID type of your training data&gt;,
   subtype = NULL,
   verbose = T
 )
