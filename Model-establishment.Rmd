@@ -7,6 +7,7 @@ output:
     theme: architect
     highlight: github
     math: katex
+    keep_md
 ---
 
 ```{r setup, include=FALSE}
