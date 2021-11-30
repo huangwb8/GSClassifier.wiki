@@ -195,3 +195,7 @@ GSClassifier::convert(c('GAPDH','TP53'), 'SYMBOL', 'ENSEMBL', hg38)
 
 
 :cupid: Welcome your contributions!
+
+<p align="center">
+<a href="https://github.com/huangwb8/GSClassifier"><img src="https://github.com/huangwb8/test_file/blob/master/GSClassifier/backgroud_for_GS_2.jpg?raw=true" width="900"> </a>
+</p>
