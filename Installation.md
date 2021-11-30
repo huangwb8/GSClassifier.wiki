@@ -14,8 +14,10 @@ if (!requireNamespace("devtools", quietly = TRUE))
     install.packages("devtools")
 
 # Install "luckyBase" package with useful tiny R functions
-devtools::install_github("huangwb8/luckyBase")
+if (!requireNamespace("luckyBase", quietly = TRUE))
+    devtools::install_github("huangwb8/luckyBase")
 
 # Install the "GSClassifier" package
-devtools::install_github("huangwb8/GSClassifier")
+if (!requireNamespace("GSClassifier", quietly = TRUE))
+    devtools::install_github("huangwb8/GSClassifier")
 ```
