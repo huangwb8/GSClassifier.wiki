@@ -1,0 +1,72 @@
+---
+title: "Suggestions for GSClassifier model developers"
+author: "Weibin Huang"
+date: "`r Sys.Date()`"
+output:
+  prettydoc::html_pretty:
+    theme: architect
+    highlight: github
+    math: katex
+    keep_md: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# About Book `R packages`
+
+The book `R packages` is a straightaway and useful reference book for R developers. The free-access website of `R packages` is [https://r-pkgs.org/](https://r-pkgs.org/). As a developer of R, if you haven't hear about it, it's strongly recommanded to just read it. Hadley Wickham, the main author of the book, is an active R developer and have led some master works like `ggplot2` and `plyr`.
+
+
+# About
+
+With `GSClassifier` package, it could be easy for users to build their models, only with certain gene sets and transcriptomics data. If you are interesting in model sharing, `GSClassifier` also provide a simple plaform for this vision. Let's see how to achieve it!
+
+# `GSClassifier_Data()` function
+
+With `GSClassifier_Data()`, all models supported in the current `GSClassifier` package would showed.
+
+```{r}
+GSClassifier_Data()
+```
+
+For more advanced usage of `GSClassifier_Data`, just:
+
+```
+?GSClassifier_Data
+```
+
+Set `model=F`, all `.rds` data would be showed:
+
+```{r}
+GSClassifier_Data(model = F)
+```
+
+# GSClassifier models
+
+Currently, the models and related product environment had been integrated into a `list` object. Let's take `PAD.train_20210110`(also called `PADi`) as an example.
+
+```{r}
+PADi <- readRDS(system.file("extdata", "PAD.train_20200110.rds", package = "GSClassifier")) 
+```
+
+
+The sub-objects of `PADi` are:
+
+![]()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
