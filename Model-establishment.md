@@ -106,7 +106,7 @@ Other parameteres for modeling:
 
 
 ```r
-# build 20 models
+# Build 20 models
 n=20 
 
 # In every model, 70% samples in the training cohort would be selected. 
@@ -121,47 +121,59 @@ breakVec=c(0, 0.25, 0.5, 0.75, 1.0)
 # Use 80% most variable gene & gene-pairs for modeling
 ptail=0.8/2
 
+# Automatical selection of parameters for xGboost
+auto = F
+
+if(auto){
+  # self-defined params. Fast.
+  params = list(max_depth = 5,
+                eta = 0.5,
+                nrounds = 100,
+                nthread = 10,
+                nfold=5)
+  caret.seed = NULL
+} else {
+  # caret::train strategy by GSClassifier:::cvFitOneModel2. Time consuming
+  params = NULL
+  caret.seed = 105
+  
+  # Self-defined. For this example, there are 2×1×1×3×2×1×2=24. If your CPU source is abundant, the time would be 24 folds of the alternative.
+  grid = expand.grid(
+    nrounds = c(100, 200),
+    colsample_bytree = 1,
+    min_child_weight = 1,
+    eta = c(0.01, 0.1, 0.3),
+    gamma = c(0.5, 0.3),
+    subsample = 0.7,
+    max_depth = c(5,8)
+  )
+}
+
 # No. of CPU for parallel computing. The optimized value depends on your CPU and RAM
-numCores = 20
-
-# parameters for xGboost
-params=list(max_depth = 5,
-            eta = 0.5,
-            nrounds = 100,
-            nthread = 10,
-            nfold=5)
-
-# Caret process for automatic optimized parameter selection. Beta version and not used in the current package
-caret.seed = 105
+numCores = 4
 ```
 
 
 ## Fitting models
 
 
+### 1. GSClassifier model training
+
 First, select expression data based on \<Your gene sets\>: 
 
 ```
+# Model Xs
 tGene = as.character(unlist(<Your gene sets>))
 Xs = Xs[tGene,]
 
 ```
-
-Here is the basic configuration of my linux server: 
-
-```
-Linux 5.4.0-050400-generic #201911242031 SMP Mon Nov 25 01:35:10 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
-
-64G ECC RAM
-
-48 cores  Intel(R) Xeon(R) CPU E5-2678 v3 @ 2.50GHz
+Then, fit the model:
 
 ```
-
-Next, modeling via the `fitEnsembleModel` function, which is always with parallel computing. This step is usually time-consuming and with lots of modeling information in the console: 
-
-```
-system.time(
+if(auto){
+  
+  # Self-defined
+  system.time(
   res <- fitEnsembleModel(Xs,
                           Ys,
                           geneSet = <Your gene sets>,
@@ -171,23 +183,47 @@ system.time(
                           breakVec = breakVec,
                           params = params,
                           ptail = ptail,
+                          caret.grid = NULL,
+                          caret.seed =  caret.seed,
+                          numCores = numCores)
+)
+  # user   system  elapsed
+  # 0.08s  0.18s 92.70s
+  
+} else {
+
+  # caret::train-defined
+  system.time(
+  res <- fitEnsembleModel(Xs,
+                          Ys,
+                          geneSet = <Your gene sets>,
+                          n = n,
+                          sampSize = sampSize,
+                          sampSeed = sampSeed ,
+                          breakVec = breakVec,
+                          params = NULL,  # This must be NULL
+                          ptail = ptail,
+                          caret.grid = grid,
                           caret.seed =  caret.seed,
                           numCores = numCores)
 )
 
-# You should save it for convenience
+}
+
+# user   system  elapsed
+# 2.48   2.38   592.17
+
+mymusic() # Remind me with a music when the process completed
+
+```
+
+You should save it for convenience:
+
+```
 saveRDS(res,'<your path>/train_ens.rds')
-
 ```
 
-In the practice of `PADi`, Setting `numCores=20` could have a satisfied speed of modeling. 
-
-
-```
-user   system  elapsed 
-1.273  0.849   163.963
-
-```
+### 2. Scaller for the best call
 
 Next, The Scaller for the training cohort (for `BestCall` based on the `probability matrix`). Here, `scaller=NULL` would cause an `NA` value of `BestCall` col. It's not a big deal, because the `probability matrix` is the information we need.
 
@@ -244,10 +280,10 @@ scaller.train <- list(
 
 ```
 
-Finaly, save the whole model:
-
+### 3. Assemble your model
 
 > For more information of `geneAnnotation`, you could see [For developers_Gene ID convertion](https://github.com/huangwb8/GSClassifier/wiki/Advanced-development#Gene-ID-convertion) section for assistance.
+
 
 ```
 l.train <- list()
@@ -268,6 +304,8 @@ l.train[['geneSet']] <- <Your gene sets>
 saveRDS(l.train,'<Your path>/train.rds')
 ```
 
+### 4. Of note
+
 You can take a look at the `PAD.train_20200110` model (`PADi`). You have to make your model frame similar to the `PAD.train_20200110` model.
 
 
@@ -280,13 +318,14 @@ names(l.train)
 ## [1] "ens"            "scaller"        "geneAnnotation" "geneSet"
 ```
 
+The time of `GSClassifier` modeling depends on the number of individual models (controlled by `n`)/called subtypes/gene signatures, automatic parameter selection, and your CPU capacity.
+
 
 ## Calling subtypes
 
 Supposed that you had got a `GSClassifier` model, next you want to use it for personalized subtype calling.
 
 Just:
-
 
 ```
 # Load your model
@@ -307,8 +346,4 @@ res_i = callEnsemble(
 ```
 
 The usage of `parCallEnsemble` (for huge amount of samples) is similar.
-
-
-
-
 
