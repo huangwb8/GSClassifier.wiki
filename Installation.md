@@ -13,7 +13,7 @@ For installation, please run these commands in an R environment:
 if (!requireNamespace("devtools", quietly = TRUE))
     install.packages("devtools")
 
-# Install "luckyBase" package with useful tiny R functions
+# Install depend "luckyBase" package
 if (!requireNamespace("luckyBase", quietly = TRUE))
     devtools::install_github("huangwb8/luckyBase")
 
