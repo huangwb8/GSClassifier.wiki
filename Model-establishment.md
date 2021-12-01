@@ -137,7 +137,7 @@ if(auto){
   params = NULL
   caret.seed = 105
   
-  # Self-defined. For this example, there are 2×1×1×3×2×1×2=24. If your CPU source is abundant, the time would be 24 folds of the alternative.
+  # Self-defined. For this exmaple training grid, there are 2×1×1×3×2×1×2=24 grids. Make sure that youhave a computer with a powerfull CPU.
   grid = expand.grid(
     nrounds = c(100, 200),
     colsample_bytree = 1,
@@ -216,6 +216,9 @@ if(auto){
 mymusic() # Remind me with a music when the process completed
 
 ```
+
+During the model training, a multi-thread strategy always to be used. It depends on the number of individual models (here, `n=20`) .
+
 
 You should save it for convenience:
 

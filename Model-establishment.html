@@ -243,7 +243,7 @@ a.sourceLine {
 <span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a>  params <span class="ot">=</span> <span class="cn">NULL</span></span>
 <span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a>  caret.seed <span class="ot">=</span> <span class="dv">105</span></span>
 <span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Self-defined. For this example, there are 2×1×1×3×2×1×2=24. If your CPU source is abundant, the time would be 24 folds of the alternative.</span></span>
+<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Self-defined. For this exmaple training grid, there are 2×1×1×3×2×1×2=24 grids. Make sure that youhave a computer with a powerfull CPU.</span></span>
 <span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a>  grid <span class="ot">=</span> <span class="fu">expand.grid</span>(</span>
 <span id="cb13-34"><a href="#cb13-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">nrounds =</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">200</span>),</span>
 <span id="cb13-35"><a href="#cb13-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">colsample_bytree =</span> <span class="dv">1</span>,</span>
@@ -313,6 +313,7 @@ Xs = Xs[tGene,]
 
 mymusic() # Remind me with a music when the process completed
 </code></pre>
+<p>During the model training, a multi-thread strategy always to be used. It depends on the number of individual models (here, <code>n=20</code>) .</p>
 <p>You should save it for convenience:</p>
 <pre><code>saveRDS(res,&#39;&lt;your path&gt;/train_ens.rds&#39;)</code></pre>
 </div>
