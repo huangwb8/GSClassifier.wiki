@@ -22,6 +22,9 @@ if (!requireNamespace("GSClassifier", quietly = TRUE))
     devtools::install_github("huangwb8/GSClassifier")
 ```
 
+In the future, a stable `GSClassifier` version might be sent to [`CRAN`](https://cran.r-project.org/). Still beta.
+
+
 ## :eyes: [Mirror](https://gitee.com/huangwb8/GSClassifier)
 
 For some special countries or regions, users could also try:
