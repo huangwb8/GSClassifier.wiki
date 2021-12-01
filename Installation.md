@@ -21,3 +21,13 @@ if (!requireNamespace("luckyBase", quietly = TRUE))
 if (!requireNamespace("GSClassifier", quietly = TRUE))
     devtools::install_github("huangwb8/GSClassifier")
 ```
+
+For some special countries or regions, users could try:
+
+```R
+# Install dependencies
+install.packages("https://gitee.com/huangwb8/luckyBase/repository/archive/Primary?format=tar.gz", repos=NULL, method="libcurl")
+
+# Install the "GSClassifier" package
+install.packages("https://gitee.com/huangwb8/GSClassifier/repository/archive/Primary?format=tar.gz", repos=NULL, method="libcurl")
+```
