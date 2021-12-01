@@ -248,7 +248,7 @@ res_padi <- callEnsemble(
     geneAnnotation = NULL,
     geneSet = NULL,
     scaller = NULL,
-    geneid = "ensembl",
+    geneid = "symbol",
     subtype = "ImmuneSubtype",
     verbose = F
   )

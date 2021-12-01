@@ -12,7 +12,7 @@
 
 <meta name="author" content="Weibin Huang" />
 
-<meta name="date" content="2021-11-30" />
+<meta name="date" content="2021-12-01" />
 
 <title>Subtype calling via GSClassifier</title>
 
@@ -147,7 +147,7 @@ a.sourceLine {
 <div class="inner">
 <h1 class="title toc-ignore">Subtype calling via GSClassifier</h1>
 <h3 class="author">Weibin Huang</h3>
-<h3 class="date">2021-11-30</h3>
+<h3 class="date">2021-12-01</h3>
 </div>
 </header>
 
@@ -167,10 +167,11 @@ a.sourceLine {
 <div id="data" class="section level2">
 <h2>Data</h2>
 <p>To lower the learning cost of <code>GSClassifier</code>, we provides some test data:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(GSClassifier)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>testData <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="fu">system.file</span>(<span class="st">&quot;extdata&quot;</span>, <span class="st">&quot;testData.rds&quot;</span>, <span class="at">package =</span> <span class="st">&quot;GSClassifier&quot;</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(GSClassifier)</span></code></pre></div>
+<pre><code>## Loading required package: luckyBase</code></pre>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>testData <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="fu">system.file</span>(<span class="st">&quot;extdata&quot;</span>, <span class="st">&quot;testData.rds&quot;</span>, <span class="at">package =</span> <span class="st">&quot;GSClassifier&quot;</span>))</span></code></pre></div>
 <p>Explore the <code>testData</code>:</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(testData)</span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(testData)</span></code></pre></div>
 <pre><code>## [1] &quot;Kim2018_3&quot;              &quot;PanSTAD_phenotype_part&quot; &quot;PanSTAD_expr_part&quot;</code></pre>
 </div>
 <div id="pad" class="section level2">
@@ -178,42 +179,42 @@ a.sourceLine {
 <div id="preparation-of-the-test-data" class="section level3">
 <h3>1. Preparation of the test data</h3>
 <p>load phenotype data:</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>design <span class="ot">&lt;-</span> testData<span class="sc">$</span>PanSTAD_phenotype_part</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(design<span class="sc">$</span>Dataset)</span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>design <span class="ot">&lt;-</span> testData<span class="sc">$</span>PanSTAD_phenotype_part</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(design<span class="sc">$</span>Dataset)</span></code></pre></div>
 <pre><code>## 
 ##  GSE13861  GSE13911  GSE15459  GSE22377  GSE26899  GSE26901  GSE29272  GSE51105 
 ##        65        39       192        43        96       108       134        94 
 ##  GSE54129  GSE57303  GSE62254  GSE65801  GSE84437 TCGA-STAD 
 ##       111        70       300        32       433       372</code></pre>
 <p>load target sample IDs in <code>GSE54129</code> cohort:</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>target_ID <span class="ot">&lt;-</span> design<span class="sc">$</span>ID[design<span class="sc">$</span>Dataset <span class="sc">%in%</span> <span class="st">&#39;GSE54129&#39;</span>]</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>expr <span class="ot">&lt;-</span> testData<span class="sc">$</span>PanSTAD_expr_part[,target_ID]</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(expr[,<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>])</span></code></pre></div>
-<pre><code>##                 GSM1308413 GSM1308414 GSM1308420 GSM1308423 GSM1308424
-## ENSG00000122122   7.888349   7.623663   8.334037   7.583756   7.405307
-## ENSG00000117091   7.051760   6.217445   6.617520   6.417768   6.283274
-## ENSG00000163219   6.056472   5.681844   5.975842   5.758633   5.596009
-## ENSG00000136167   9.322191   8.765794   9.118517   8.922665   9.108516
-## ENSG00000005844   7.119594   6.023631   7.331588   6.131785   6.417568
-## ENSG00000123338   7.204051   6.925328   7.050288   6.991061   6.919277
-##                 GSM1308428 GSM1308430 GSM1308436 GSM1308443 GSM1308445
-## ENSG00000122122   8.231221   7.854973   7.948815   7.252104   7.333047
-## ENSG00000117091   5.748114   6.357693   6.853681   6.275581   5.945160
-## ENSG00000163219   5.615433   5.876358   5.988309   5.687177   5.919989
-## ENSG00000136167   7.793852   9.384929   9.165664   8.738851   8.946330
-## ENSG00000005844   6.633554   6.760080   7.170302   6.350226   6.627745
-## ENSG00000123338   7.049000   7.472114   7.162380   6.948979   6.892098</code></pre>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>target_ID <span class="ot">&lt;-</span> design<span class="sc">$</span>ID[design<span class="sc">$</span>Dataset <span class="sc">%in%</span> <span class="st">&#39;GSE54129&#39;</span>]</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>expr <span class="ot">&lt;-</span> testData<span class="sc">$</span>PanSTAD_expr_part[,target_ID]</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(expr[,<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>])</span></code></pre></div>
+<pre><code>##                 GSM1308413 GSM1308414 GSM1308415 GSM1308416 GSM1308417
+## ENSG00000122122   7.888349   7.623663   6.873493   6.961102   7.150572
+## ENSG00000117091   7.051760   6.217445   5.651839   5.830996   5.908532
+## ENSG00000163219   6.056472   5.681844   5.411533   5.652684   5.555147
+## ENSG00000136167   9.322191   8.765794   8.502315   8.838166   8.845952
+## ENSG00000005844   7.119594   6.023631   5.400999   6.172863   6.059838
+## ENSG00000123338   7.204051   6.925328   6.259809   6.610681   6.595882
+##                 GSM1308418 GSM1308419 GSM1308420 GSM1308421 GSM1308422
+## ENSG00000122122   7.871423   6.953329   8.334037   6.764335   6.522554
+## ENSG00000117091   6.526917   5.646446   6.617520   5.637693   5.742848
+## ENSG00000163219   5.962885   5.361763   5.975842   5.330428   5.172705
+## ENSG00000136167   9.366074   8.675718   9.118517   8.614068   8.114096
+## ENSG00000005844   6.523530   6.129181   7.331588   5.547059   5.867118
+## ENSG00000123338   6.699790   6.935390   7.050288   6.536710   6.200269</code></pre>
 </div>
 <div id="unsupervised-clustering" class="section level3">
 <h3>2. Unsupervised clustering</h3>
-<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>res_pad <span class="ot">&lt;-</span> <span class="fu">PAD</span>(</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">expr =</span> expr,</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">cluster.method =</span> <span class="st">&quot;ward.D2&quot;</span>,</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">extra.annot =</span> <span class="cn">NULL</span>,</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">plot.title =</span> <span class="st">&#39;PAD test&#39;</span>,</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtype =</span> <span class="st">&quot;PAD.train_20200110&quot;</span>,</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">verbose =</span> T</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>res_pad <span class="ot">&lt;-</span> <span class="fu">PAD</span>(</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">expr =</span> expr,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">cluster.method =</span> <span class="st">&quot;ward.D2&quot;</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">extra.annot =</span> <span class="cn">NULL</span>,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">plot.title =</span> <span class="st">&#39;PAD test&#39;</span>,</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtype =</span> <span class="st">&quot;PAD.train_20200110&quot;</span>,</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">verbose =</span> T</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
 <pre><code>## Use default PIAM... 
 ## Use default PIDG... 
 ## Gene match: 100%.</code></pre>
@@ -239,8 +240,8 @@ a.sourceLine {
 <p>In this section, we would showed how to use <code>PADi</code> series: <code>PADi</code>, <code>callEnsemble</code>, and <code>parCallEnsemble</code> functions.</p>
 <div id="preparation-of-the-test-data-1" class="section level3">
 <h3>1. Preparation of the test data</h3>
-<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a> X <span class="ot">&lt;-</span> testData<span class="sc">$</span>Kim2018_3</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a> <span class="fu">head</span>(X)</span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a> X <span class="ot">&lt;-</span> testData<span class="sc">$</span>Kim2018_3</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a> <span class="fu">head</span>(X)</span></code></pre></div>
 <pre><code>##                   PB-16-002   PB-16-003   PB-16-004
 ## ENSG00000121410  0.07075272 -2.08976724 -1.43569557
 ## ENSG00000148584 -1.49631022 -0.23917056  0.94827471
@@ -252,12 +253,12 @@ a.sourceLine {
 <div id="use-a-specific-function-called-padi" class="section level3">
 <h3>2. Use a specific function called <code>PADi</code></h3>
 <p>Very simple, just:</p>
-<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>res_padi <span class="ot">&lt;-</span> <span class="fu">PADi</span>(<span class="at">X =</span> X, <span class="at">verbose =</span> F)</span></code></pre></div>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>res_padi <span class="ot">&lt;-</span> <span class="fu">PADi</span>(<span class="at">X =</span> X, <span class="at">verbose =</span> F)</span></code></pre></div>
 <pre><code>##  Use PAD.train_20200110 classifier...</code></pre>
 <pre><code>##  Percent missing genes: 0%.</code></pre>
 <pre><code>##  All done!</code></pre>
 <p>Check the result:</p>
-<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(res_padi)</span></code></pre></div>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(res_padi)</span></code></pre></div>
 <pre><code>##   SampleIDs BestCall BestCall_Max           1          2          3         4
 ## 1 PB-16-002        4            4 0.023372779 0.02631794 0.04864784 0.3336484
 ## 2 PB-16-003        4            4 0.007271698 0.08650742 0.01974812 0.9530730
@@ -267,21 +268,21 @@ a.sourceLine {
 <div id="use-the-callensemble-function" class="section level3">
 <h3>3. Use the <code>callEnsemble</code> function</h3>
 <p>Also simple, just:</p>
-<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>res_padi <span class="ot">&lt;-</span> <span class="fu">callEnsemble</span>(</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">X =</span> X,</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">ens =</span> <span class="cn">NULL</span>,</span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">geneAnnotation =</span> <span class="cn">NULL</span>,</span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">geneSet =</span> <span class="cn">NULL</span>,</span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">scaller =</span> <span class="cn">NULL</span>,</span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">geneid =</span> <span class="st">&quot;ensembl&quot;</span>,</span>
-<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtype =</span> <span class="st">&quot;PAD.train_20200110&quot;</span>,</span>
-<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">verbose =</span> F</span>
-<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div>
+<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>res_padi <span class="ot">&lt;-</span> <span class="fu">callEnsemble</span>(</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">X =</span> X,</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">ens =</span> <span class="cn">NULL</span>,</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">geneAnnotation =</span> <span class="cn">NULL</span>,</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">geneSet =</span> <span class="cn">NULL</span>,</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">scaller =</span> <span class="cn">NULL</span>,</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">geneid =</span> <span class="st">&quot;ensembl&quot;</span>,</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtype =</span> <span class="st">&quot;PAD.train_20200110&quot;</span>,</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">verbose =</span> F</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div>
 <pre><code>##  Use PAD.train_20200110 classifier...</code></pre>
 <pre><code>##  Percent missing genes: 0%.</code></pre>
 <pre><code>##  All done!</code></pre>
 <p>Check the result:</p>
-<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(res_padi)</span></code></pre></div>
+<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(res_padi)</span></code></pre></div>
 <pre><code>##   SampleIDs BestCall BestCall_Max           1          2          3         4
 ## 1 PB-16-002        4            4 0.023372779 0.02631794 0.04864784 0.3336484
 ## 2 PB-16-003        4            4 0.007271698 0.08650742 0.01974812 0.9530730
@@ -314,15 +315,15 @@ res_padi &lt;- parCallEnsemble(
 <h3>5. Single sample subtype calling</h3>
 <p>In clinical practice, the single sample subtype calling might be one of the most common scenarios and is also supported by functions of <code>PADi</code> series.</p>
 <p>Supposed that there is a GC patient, its information should be:</p>
-<div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>X_ind <span class="ot">&lt;-</span> X[,<span class="dv">1</span>]; <span class="fu">names</span>(X_ind) <span class="ot">&lt;-</span> <span class="fu">rownames</span>(X)</span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(X_ind)</span></code></pre></div>
+<div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>X_ind <span class="ot">&lt;-</span> X[,<span class="dv">1</span>]; <span class="fu">names</span>(X_ind) <span class="ot">&lt;-</span> <span class="fu">rownames</span>(X)</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(X_ind)</span></code></pre></div>
 <pre><code>## ENSG00000121410 ENSG00000148584 ENSG00000175899 ENSG00000166535 ENSG00000256069 
 ##      0.07075272     -1.49631022     -0.77315329     -0.28860715     -0.25034243 
 ## ENSG00000184389 
 ##      0.08215945</code></pre>
 <p>Or it can also be another format:</p>
-<div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>X_ind <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(X[,<span class="dv">1</span>]); <span class="fu">rownames</span>(X_ind) <span class="ot">&lt;-</span> <span class="fu">rownames</span>(X)</span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(X_ind)</span></code></pre></div>
+<div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>X_ind <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(X[,<span class="dv">1</span>]); <span class="fu">rownames</span>(X_ind) <span class="ot">&lt;-</span> <span class="fu">rownames</span>(X)</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(X_ind)</span></code></pre></div>
 <pre><code>##                        [,1]
 ## ENSG00000121410  0.07075272
 ## ENSG00000148584 -1.49631022
@@ -331,28 +332,28 @@ res_padi &lt;- parCallEnsemble(
 ## ENSG00000256069 -0.25034243
 ## ENSG00000184389  0.08215945</code></pre>
 <p>Similar to multiples sample calling, just:</p>
-<div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>res_padi <span class="ot">&lt;-</span> <span class="fu">PADi</span>(<span class="at">X =</span> X_ind, <span class="at">verbose =</span> F)</span></code></pre></div>
+<div class="sourceCode" id="cb32"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>res_padi <span class="ot">&lt;-</span> <span class="fu">PADi</span>(<span class="at">X =</span> X_ind, <span class="at">verbose =</span> F)</span></code></pre></div>
 <pre><code>##  Percent missing genes: 0%.</code></pre>
 <pre><code>##  All done!</code></pre>
 <p>check the result:</p>
-<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(res_padi)</span></code></pre></div>
+<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(res_padi)</span></code></pre></div>
 <pre><code>##   SampleIDs BestCall BestCall_Max          1          2          3         4
 ## 1    target        4            4 0.02337278 0.02631794 0.04864784 0.3336484</code></pre>
 <p>Similarly, there is alternative choice:</p>
-<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>res_padi <span class="ot">&lt;-</span> <span class="fu">callEnsemble</span>(</span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">X =</span> X_ind,</span>
-<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">ens =</span> <span class="cn">NULL</span>,</span>
-<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">geneAnnotation =</span> <span class="cn">NULL</span>,</span>
-<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">geneSet =</span> <span class="cn">NULL</span>,</span>
-<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">scaller =</span> <span class="cn">NULL</span>,</span>
-<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">geneid =</span> <span class="st">&quot;ensembl&quot;</span>,</span>
-<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtype =</span> <span class="st">&quot;PAD.train_20200110&quot;</span>,</span>
-<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">verbose =</span> F</span>
-<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div>
+<div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>res_padi <span class="ot">&lt;-</span> <span class="fu">callEnsemble</span>(</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">X =</span> X_ind,</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">ens =</span> <span class="cn">NULL</span>,</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">geneAnnotation =</span> <span class="cn">NULL</span>,</span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">geneSet =</span> <span class="cn">NULL</span>,</span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">scaller =</span> <span class="cn">NULL</span>,</span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">geneid =</span> <span class="st">&quot;ensembl&quot;</span>,</span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtype =</span> <span class="st">&quot;PAD.train_20200110&quot;</span>,</span>
+<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">verbose =</span> F</span>
+<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div>
 <pre><code>##  Percent missing genes: 0%.</code></pre>
 <pre><code>##  All done!</code></pre>
 <p>Check the result:</p>
-<div class="sourceCode" id="cb38"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(res_padi)</span></code></pre></div>
+<div class="sourceCode" id="cb40"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(res_padi)</span></code></pre></div>
 <pre><code>##   SampleIDs BestCall BestCall_Max          1          2          3         4
 ## 1    target        4            4 0.02337278 0.02631794 0.04864784 0.3336484</code></pre>
 </div>
@@ -368,7 +369,7 @@ res_padi &lt;- parCallEnsemble(
 <h2>PanCancer immune subtypes</h2>
 <p><code>GSClassifier</code> could also call the <code>PanCancer immune subtypes</code> of Gibbs’.</p>
 <p>First, see data available in current <code>GSClassifier</code>:</p>
-<div class="sourceCode" id="cb40"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">GSClassifier_Data</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb42"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">GSClassifier_Data</span>()</span></code></pre></div>
 <pre><code>## Available data:</code></pre>
 <pre><code>##   ImmuneSubtype.rds 
 ##   PAD.train_20200110.rds</code></pre>
@@ -382,16 +383,16 @@ res_padi &lt;- parCallEnsemble(
     geneAnnotation = NULL,
     geneSet = NULL,
     scaller = NULL,
-    geneid = &quot;ensembl&quot;,
+    geneid = &quot;symbol&quot;,
     subtype = &quot;ImmuneSubtype&quot;,
     verbose = F
   )</code></pre>
 <p>Here, we can take a look at <code>PanCancer immune subtypes</code> model:</p>
-<div class="sourceCode" id="cb46"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>ImmuneSubtype <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="fu">system.file</span>(<span class="st">&quot;extdata&quot;</span>, <span class="st">&quot;ImmuneSubtype.rds&quot;</span>, <span class="at">package =</span> <span class="st">&quot;GSClassifier&quot;</span>))</span>
-<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(ImmuneSubtype)</span></code></pre></div>
+<div class="sourceCode" id="cb48"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>ImmuneSubtype <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="fu">system.file</span>(<span class="st">&quot;extdata&quot;</span>, <span class="st">&quot;ImmuneSubtype.rds&quot;</span>, <span class="at">package =</span> <span class="st">&quot;GSClassifier&quot;</span>))</span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(ImmuneSubtype)</span></code></pre></div>
 <pre><code>## [1] &quot;ens&quot;            &quot;scaller&quot;        &quot;geneAnnotation&quot; &quot;geneSet&quot;</code></pre>
 <p>Its gene annotation:</p>
-<div class="sourceCode" id="cb48"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(ImmuneSubtype<span class="sc">$</span>geneAnnotation)</span></code></pre></div>
+<div class="sourceCode" id="cb50"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(ImmuneSubtype<span class="sc">$</span>geneAnnotation)</span></code></pre></div>
 <pre><code>##      SYMBOL ENTREZID         ENSEMBL
 ## 235  ACTL6A       86 ENSG00000136518
 ## 294   ADAM9     8754 ENSG00000168615
@@ -400,7 +401,7 @@ res_padi &lt;- parCallEnsemble(
 ## 340   ADCY7      113 ENSG00000121281
 ## 479   AIMP2     7965 ENSG00000106305</code></pre>
 <p>Its gene sets:</p>
-<div class="sourceCode" id="cb50"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>ImmuneSubtype<span class="sc">$</span>geneSet</span></code></pre></div>
+<div class="sourceCode" id="cb52"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>ImmuneSubtype<span class="sc">$</span>geneSet</span></code></pre></div>
 <pre><code>## $LIexpression_score
 ##  [1] &quot;CCL5&quot;  &quot;CD19&quot;  &quot;CD37&quot;  &quot;CD3D&quot;  &quot;CD3E&quot;  &quot;CD3G&quot;  &quot;CD3Z&quot;  &quot;CD79A&quot; &quot;CD79B&quot;
 ## [10] &quot;CD8A&quot;  &quot;CD8B1&quot; &quot;IGHG3&quot; &quot;IGJ&quot;   &quot;IGLC1&quot; &quot;CD14&quot;  &quot;LCK&quot;   &quot;LTB&quot;   &quot;MS4A1&quot;
