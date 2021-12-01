@@ -10,6 +10,7 @@
   + More compatibilities in input formats (optimized for one sample)
   + More optimizations in the parallel computing
   + New useful functions as supplements
++ **ATTENTION!** In the future, there might be third-party contributors in `GSClassifier` platform, with some useful models for specific usages. If you use models provided by these people, **you had better know more details as possible**, including **designs, data sources, destinations, training scripts and limitations** of models, expecially those from studies under peer-review.
 
 ##  :runner: RMarkdown
 

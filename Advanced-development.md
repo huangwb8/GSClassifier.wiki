@@ -11,6 +11,10 @@ First, load the package
 library(GSClassifier)
 ```
 
+```
+## Loading required package: luckyBase
+```
+
 # `GSClassifier_Data()` function
 
 With `GSClassifier_Data()`, all models supported in the current `GSClassifier` package would showed.
@@ -85,7 +89,7 @@ PADi <- readRDS(system.file("extdata", "PAD.train_20200110.rds", package = "GSCl
 
 This picture shows the components of `PADi`:
 
-![](https://raw.githubusercontent.com/wiki/huangwb8/GSClassifier/GSClassifier-model.jpg)
+![model_type](https://github.com/huangwb8/test_file/blob/master/GSClassifier/GSClassifier-model.jpg?raw=true)
 
 As shown, a typical `GSClassifier` model is consist of four parts (with different colors in the picture):
 
@@ -119,13 +123,20 @@ saveRDS(model, 'your-model.rds')
 
 ```
 
-More information of model establishment, please go to [here](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment) or [here](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/huangwb8/GSClassifier/Model-establishment.html).
+More tutorials for model establishment, please go to [markdown tutorial](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment) or [html tutorial](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/huangwb8/GSClassifier/Model-establishment.html).
 
-If you want to summit it to `GSClassifier`, you would become a contributor of the project. Then, just put the model (`.rds`) in the `inst/extdata` path of `GSClassifier`. After audit, your model would be available for the users.
++ Of note
 
-The quality control of the model (used field, prediction capacity, et al) should be carefully considered, although without some strict rules. Some basic information have better being integrated when summiting a new model. For users, they have to noticed that `GSClassifier` just provide more choices for them, not some gold standards.
+  + If you want to summit your model to `GSClassifier`, you should apply for a contributor of `GSClassifier` first. Then, just send the model (`.rds`) into the `inst/extdata` path of `GSClassifier`. After audit, your branch would be accepted and available for the users. The recommended names of your model is like:
 
-Of note, R generics like S3 or S4 Class are not temporarily considered for the design of `GSClassifier`, which means that your model could be tampered during usage. I promise that **it would not be done by me or other contributors**. If you mind it, please DO NOT share your model in `GSClassifier`.
+```
+# <project, upper camel case recommended>_<creator>_v<yyyymmdd>
+PanCanImmuneSubtype_hwb_v20211201.rds
+```
+
+  + The quality control of the model (used field, prediction capacity, et al) should be carefully considered, although without some strict rules. **Some basic information have better being integrated when summiting a new model**. 
+
+  + R generics like S3 or S4 Class are not temporarily considered for the design of `GSClassifier`, which means that your model could be tampered during usage. I promise that **it would not be done by me or other contributors**. If you mind it, please DO NOT share your model in `GSClassifier`.
 
 
 # Gene ID convertion
@@ -208,6 +219,7 @@ luckyBase::convert(c('GAPDH','TP53'), 'SYMBOL', 'ENSEMBL', hg38)
 Note: the `luckyBase` package integrates lots of useful tiny functions, you could explore it sometimes.
 
 :cupid: Welcome your contributions!
+
 
 <p align="center">
 <a href="https://github.com/huangwb8/GSClassifier"><img src="https://github.com/huangwb8/test_file/blob/master/GSClassifier/backgroud_for_GS_2.jpg?raw=true" width="900"> </a>
