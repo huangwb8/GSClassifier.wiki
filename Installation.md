@@ -22,7 +22,9 @@ if (!requireNamespace("GSClassifier", quietly = TRUE))
     devtools::install_github("huangwb8/GSClassifier")
 ```
 
-For some special countries or regions, users could try:
+## :eyes: [Mirror](https://gitee.com/huangwb8/GSClassifier)
+
+For some special countries or regions, users could also try:
 
 ```R
 # Install dependencies
