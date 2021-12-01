@@ -95,18 +95,18 @@ saveRDS(model, 'your-model.rds')
 
 More tutorials for model establishment, please go to [markdown tutorial](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment) or [html tutorial](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/huangwb8/GSClassifier/Model-establishment.html).
 
-+ Of note
+## Of note
 
-  + If you want to summit your model to `GSClassifier`, you should apply for a contributor of `GSClassifier` first. Then, just send the model (`.rds`) into the `inst/extdata` path of `GSClassifier`. After audit, your branch would be accepted and available for the users. The recommended names of your model is like:
+1. If you want to summit your model to `GSClassifier`, you should apply for a contributor of `GSClassifier` first. Then, just send the model (`.rds`) into the `inst/extdata` path of `GSClassifier`. After audit, your branch would be accepted and available for the users. The recommended names of your model is like:
 
 ```
 # <project, upper camel case recommended>_<creator>_v<yyyymmdd>
 PanCanImmuneSubtype_hwb_v20211201.rds
 ```
 
-  + The quality control of the model (used field, prediction capacity, et al) should be carefully considered, although without some strict rules. **Some basic information have better being integrated when summiting a new model**. 
+2. The quality control of the model (used field, prediction capacity, et al) should be carefully considered, although without some strict rules. **Some basic information have better being integrated when summiting a new model**. 
 
-  + R generics like S3 or S4 Class are not temporarily considered for the design of `GSClassifier`, which means that your model could be tampered during usage. I promise that **it would not be done by me or other contributors**. If you mind it, please DO NOT share your model in `GSClassifier`.
+3. R generics like S3 or S4 Class are not temporarily considered for the design of `GSClassifier`, which means that your model could be tampered during usage. I promise that **it would not be done by me or other contributors**. If you mind it, please DO NOT share your model in `GSClassifier`.
 
 
 # Gene ID convertion
