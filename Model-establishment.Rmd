@@ -136,16 +136,6 @@ Linux 5.4.0-050400-generic #201911242031 SMP Mon Nov 25 01:35:10 UTC 2019 x86_64
 
 ```
 
-In the practice of `PADi`, Setting `numCores=20` could have a satisfied speed of modeling. 
-
-
-```
-user   system  elapsed 
-1.273  0.849   163.963
-
-```
-
-
 Next, modeling via the `fitEnsembleModel` function, which is always with parallel computing. This step is usually time-consuming and with lots of modeling information in the console: 
 
 ```
@@ -165,6 +155,15 @@ system.time(
 
 # You should save it for convenience
 saveRDS(res,'<your path>/train_ens.rds')
+
+```
+
+In the practice of `PADi`, Setting `numCores=20` could have a satisfied speed of modeling. 
+
+
+```
+user   system  elapsed 
+1.273  0.849   163.963
 
 ```
 

@@ -12,7 +12,7 @@
 
 <meta name="author" content="Weibin Huang" />
 
-<meta name="date" content="2021-11-30" />
+<meta name="date" content="2021-12-01" />
 
 <title>Model establishment via GSClassifier</title>
 
@@ -147,7 +147,7 @@ a.sourceLine {
 <div class="inner">
 <h1 class="title toc-ignore">Model establishment via GSClassifier</h1>
 <h3 class="author">Weibin Huang</h3>
-<h3 class="date">2021-11-30</h3>
+<h3 class="date">2021-12-01</h3>
 </div>
 </header>
 
@@ -253,10 +253,6 @@ Xs = Xs[tGene,]
 
 48 cores  Intel(R) Xeon(R) CPU E5-2678 v3 @ 2.50GHz
 </code></pre>
-<p>In the practice of <code>PADi</code>, Setting <code>numCores=20</code> could have a satisfied speed of modeling.</p>
-<pre><code>user   system  elapsed 
-1.273  0.849   163.963
-</code></pre>
 <p>Next, modeling via the <code>fitEnsembleModel</code> function, which is always with parallel computing. This step is usually time-consuming and with lots of modeling information in the console:</p>
 <pre><code>system.time(
   res &lt;- fitEnsembleModel(Xs,
@@ -274,6 +270,10 @@ Xs = Xs[tGene,]
 
 # You should save it for convenience
 saveRDS(res,&#39;&lt;your path&gt;/train_ens.rds&#39;)
+</code></pre>
+<p>In the practice of <code>PADi</code>, Setting <code>numCores=20</code> could have a satisfied speed of modeling.</p>
+<pre><code>user   system  elapsed 
+1.273  0.849   163.963
 </code></pre>
 <p>Next, The Scaller for the training cohort (for <code>BestCall</code> based on the <code>probability matrix</code>). Here, <code>scaller=NULL</code> would cause an <code>NA</code> value of <code>BestCall</code> col. It’s not a big deal, because the <code>probability matrix</code> is the information we need.</p>
 <pre><code># Time-consuming modeling
