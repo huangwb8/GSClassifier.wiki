@@ -264,7 +264,8 @@ a.sourceLine {
 <h3>1. GSClassifier model training</h3>
 <p>First, select expression data based on &lt;Your gene sets&gt;:</p>
 <pre><code># Model Xs
-tGene = as.character(unlist(&lt;Your gene sets&gt;))
+geneSet = &lt;Your gene sets&gt;
+tGene = as.character(unlist(geneSet))
 Xs = Xs[tGene,]
 </code></pre>
 <p>Then, fit the model:</p>
@@ -274,7 +275,7 @@ Xs = Xs[tGene,]
   system.time(
   res &lt;- fitEnsembleModel(Xs,
                           Ys,
-                          geneSet = &lt;Your gene sets&gt;,
+                          geneSet = geneSet,
                           n = n,
                           sampSize = sampSize,
                           sampSeed = sampSeed ,
@@ -294,7 +295,7 @@ Xs = Xs[tGene,]
   system.time(
   res &lt;- fitEnsembleModel(Xs,
                           Ys,
-                          geneSet = &lt;Your gene sets&gt;,
+                          geneSet = geneSet,
                           n = n,
                           sampSize = sampSize,
                           sampSeed = sampSeed ,

@@ -163,7 +163,8 @@ First, select expression data based on \<Your gene sets\>:
 
 ```
 # Model Xs
-tGene = as.character(unlist(<Your gene sets>))
+geneSet = <Your gene sets>
+tGene = as.character(unlist(geneSet))
 Xs = Xs[tGene,]
 
 ```
@@ -176,7 +177,7 @@ if(auto){
   system.time(
   res <- fitEnsembleModel(Xs,
                           Ys,
-                          geneSet = <Your gene sets>,
+                          geneSet = geneSet,
                           n = n,
                           sampSize = sampSize,
                           sampSeed = sampSeed ,
@@ -196,7 +197,7 @@ if(auto){
   system.time(
   res <- fitEnsembleModel(Xs,
                           Ys,
-                          geneSet = <Your gene sets>,
+                          geneSet = geneSet,
                           n = n,
                           sampSize = sampSize,
                           sampSeed = sampSeed ,
