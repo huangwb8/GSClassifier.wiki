@@ -48,7 +48,7 @@ GSClassifier_Data(model = F)
 
 
 
-# Submit a GSClassifier model
+# Check a GSClassifier model
 
 Currently, a GSClassifier model and related product environments is designed as a `list` object. Let's take `PAD.train_20210110`(also called `PADi`) as an example.
 
@@ -59,7 +59,7 @@ PADi <- readRDS(system.file("extdata", "PAD.train_20200110.rds", package = "GSCl
 
 This picture shows the components of `PADi`:
 
-![model_type](https://github.com/huangwb8/test_file/blob/master/GSClassifier/GSClassifier-model.jpg?raw=true)
+![](http://chevereto2.hwb0307.top:8711/images/2021/12/02/GSClassifier-model.jpg)
 
 As shown, a typical `GSClassifier` model is consist of four parts (with different colors in the picture):
 
@@ -95,21 +95,42 @@ saveRDS(model, 'your-model.rds')
 
 More tutorials for model establishment, please go to [markdown tutorial](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment) or [html tutorial](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/huangwb8/GSClassifier/Model-establishment.html).
 
-## Of note
+# Submit your model to the `luckyModel` package 
 
-1. If you want to summit your model to `GSClassifier`, you should apply for a contributor of `GSClassifier` first. Then, just send the model (`.rds`) into the `inst/extdata` path of `GSClassifier`. After audit, your branch would be accepted and available for the users. The recommended names of your model is like:
+Considering most users of `GSClassifier` might have no need for lots of models, We divided the model storage feature into an new ensembl package called [`luckyModel`](https://github.com/huangwb8/luckyModel). Don't worry, the usage is very easy!
+
+If you want to summit your model, you should apply for a contributor of `luckyModel` first. Then, just send the model (`.rds`) into the `inst/extdata/<project>` path of `luckyModel`. After audit, your branch would be accepted and available for the users. 
+
+The recommended names of your model is like:
 
 ```
-# <project, upper camel case recommended>_<creator>_v<yyyymmdd>
-PanCanImmuneSubtype_hwb_v20211201.rds
+# <creator>_<project>_v<yyyymmdd>:
+HWB_PAD_v20211201.rds
 ```
 
-2. The quality control of the model (used field, prediction capacity, et al) should be carefully considered, although without some strict rules. **Some basic information have better being integrated when summiting a new model**. 
+## Repeatablility of your model
 
-3. R generics like S3 or S4 Class are not temporarily considered for the design of `GSClassifier`, which means that your model could be tampered during usage. I promise that **it would not be done by me or other contributors**. If you mind it, please DO NOT share your model in `GSClassifier`.
+For repeatablility, you had better submit a `.zip` or `.tar.gz` file that containing the information of your model. Here are some suggestions:  
 
++ `<creator>_<project>_v<yyyymmdd>.md`
 
-# Gene ID convertion
+  + **Destinations**: Why you develop the model
+
+  + **Design**: The evidence for gene sigatures, et al
+
+  + **Data sources**: The data for model training and validating, et al
+
+  + **Applications**: Where to use your model
+
+  + **Limintations**: Limitation or improvement direction of your model
+
++ `<creator>_<project>_v<yyyymmdd>.R`: The code you used for model training and validating. 
+
++ `Data-of-<creator>_<project>_v<yyyymmdd>.rds` (Optional): Due to huge size of omics data, it's OK for you not to submit the raw data.
+
+:cupid: Welcome your contributions!
+
+# Bonus: Gene Annotation
 
 For convenience, we provided a general gene annotation dataset for different genomics:
 
@@ -118,7 +139,7 @@ gga <- readRDS(system.file("extdata", "general-gene-annotation.rds", package = "
 names(gga)
 ```
 
-I believe they're enough for routine studies.
+I believe they're enough for routine medicine studies.
 
 Here, take a look at `hg38`:
 
@@ -153,6 +174,5 @@ luckyBase::convert(c('GAPDH','TP53'), 'SYMBOL', 'ENSEMBL', hg38)
 
 Note: the `luckyBase` package integrates lots of useful tiny functions, you could explore it sometimes.
 
-:cupid: Welcome your contributions!
 
 

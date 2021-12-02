@@ -83,10 +83,33 @@ Get training data `Xs` and `Ys`:
 
 
 ```r
-Xs <- expr[,modelInfo$Data$Train$ID]
-y <- modelInfo$Data$Train
-y <- y[colnames(Xs),]
-Ys <- ifelse(y$PAD_subtype == 'PAD-I',1,ifelse(y$PAD_subtype == 'PAD-II',2,ifelse(y$PAD_subtype == 'PAD-III',3,ifelse(y$PAD_subtype == 'PAD-IV',4,NA))))
+ # Training data
+  Xs <- expr[,modelInfo$Data$Train$ID]
+  y <- modelInfo$Data$Train
+  y <- y[colnames(Xs),]
+  Ys <- ifelse(y$PAD_subtype == 'PAD-I',1,ifelse(y$PAD_subtype == 'PAD-II',2,ifelse(y$PAD_subtype == 'PAD-III',3,ifelse(y$PAD_subtype == 'PAD-IV',4,NA)))); table(Ys)/length(Ys)
+```
+
+```
+## Ys
+##         1         2         3         4 
+## 0.1010169 0.2474576 0.1694915 0.4820339
+```
+
+```r
+  nSubtype <- length(unique(Ys))
+
+  # Validating data
+  Xs_valid <- expr[,modelInfo$Data$Valid$ID]
+  y <- modelInfo$Data$Valid
+  y <- y[colnames(Xs_valid),]
+  Ys_valid <- ifelse(y$PAD_subtype == 'PAD-I',1,ifelse(y$PAD_subtype == 'PAD-II',2,ifelse(y$PAD_subtype == 'PAD-III',3,ifelse(y$PAD_subtype == 'PAD-IV',4,NA)))); table(Ys_valid)/length(Ys_valid)
+```
+
+```
+## Ys_valid
+##          1          2          3          4 
+## 0.09609121 0.24592834 0.16612378 0.49185668
 ```
 
 Have a check:
@@ -124,33 +147,39 @@ ptail=0.8/2
 # Automatical selection of parameters for xGboost
 auto = F
 
-if(auto){
-  # self-defined params. Fast.
-  params = list(max_depth = 5,
-                eta = 0.5,
-                nrounds = 100,
-                nthread = 10,
-                nfold=5)
-  caret.seed = NULL
-} else {
-  # caret::train strategy by GSClassifier:::cvFitOneModel2. Time consuming
-  params = NULL
-  caret.seed = 105
-  
-  # Self-defined. For this exmaple training grid, there are 2×1×1×3×2×1×2=24 grids. Make sure that youhave a computer with a powerfull CPU.
-  grid = expand.grid(
-    nrounds = c(100, 200),
-    colsample_bytree = 1,
-    min_child_weight = 1,
-    eta = c(0.01, 0.1, 0.3),
-    gamma = c(0.5, 0.3),
-    subsample = 0.7,
-    max_depth = c(5,8)
-  )
-}
-
-# No. of CPU for parallel computing. The optimized value depends on your CPU and RAM
-numCores = 4
+if(!auto){
+      
+      # Self-defined params. Fast.
+      params = list(max_depth = 5,
+                    eta = 0.5,
+                    nrounds = 100,
+                    nthread = 10,
+                    nfold=5)
+      caret.seed = NULL
+      
+      # No. of CPU for parallel computing. The optimized value depends on your CPU and RAM
+      numCores = 20
+      
+    } else {
+      
+      # caret::train strategy by GSClassifier:::cvFitOneModel2. Time consuming
+      params = NULL
+      caret.seed = 105
+      
+      # Self-defined. For this exmaple training grid, there are 2×1×1×3×2×1×2=24 grids. Make sure that you have a computer with a powerfull CPU.
+      grid = expand.grid(
+        nrounds = c(100, 200),
+        colsample_bytree = 1,
+        min_child_weight = 1,
+        eta = c(0.01, 0.1, 0.3),
+        gamma = c(0.5, 0.3),
+        subsample = 0.7,
+        max_depth = c(5,8)
+      )
+      
+      # If you don't know how to set, just use the same number of your subtypes
+      numCores = 4 
+    }
 ```
 
 
@@ -171,55 +200,55 @@ Xs = Xs[tGene,]
 Then, fit the model:
 
 ```
-if(auto){
+
+if(!auto){
   
   # Self-defined
+  
   system.time(
-  res <- fitEnsembleModel(Xs,
-                          Ys,
-                          geneSet = geneSet,
-                          n = n,
-                          sampSize = sampSize,
-                          sampSeed = sampSeed ,
-                          breakVec = breakVec,
-                          params = params,
-                          ptail = ptail,
-                          caret.grid = NULL,
-                          caret.seed =  caret.seed,
-                          numCores = numCores)
-)
+    res <- fitEnsembleModel(Xs,
+                            Ys,
+                            geneSet = geneSet,
+                            n = n,
+                            sampSize = sampSize,
+                            sampSeed = sampSeed ,
+                            breakVec = breakVec,
+                            params = params,
+                            ptail = ptail,
+                            caret.grid = NULL,
+                            caret.seed =  caret.seed,
+                            verbose = verbose,
+                            numCores = numCores)
+  )
   # user   system  elapsed
-  # 0.08s  0.18s 92.70s
+  # 0.08s  0.18s   92.70s
   
 } else {
-
-  # caret::train-defined
+  
+  # caret::train-defined and time-consuming
   system.time(
-  res <- fitEnsembleModel(Xs,
-                          Ys,
-                          geneSet = geneSet,
-                          n = n,
-                          sampSize = sampSize,
-                          sampSeed = sampSeed ,
-                          breakVec = breakVec,
-                          params = NULL,  # This must be NULL
-                          ptail = ptail,
-                          caret.grid = grid,
-                          caret.seed =  caret.seed,
-                          numCores = numCores)
-)
-
+    res <- fitEnsembleModel(Xs,
+                            Ys,
+                            geneSet = geneSet,
+                            n = n,
+                            sampSize = sampSize,
+                            sampSeed = sampSeed ,
+                            breakVec = breakVec,
+                            params = NULL,  # This must be NULL
+                            ptail = ptail,
+                            caret.grid = grid,
+                            caret.seed =  caret.seed,
+                            verbose = verbose,
+                            numCores = numCores)
+  )
+  
+  # user   system   elapsed
+  # 1.10s  2.60s    2311.55s
 }
-
-# user   system  elapsed
-# 2.48   2.38   592.17
 
 mymusic() # Remind me with a music when the process completed
 
 ```
-
-During the model training, a multi-thread strategy always to be used. It depends on the number of individual models (here, `n=20`) .
-
 
 You should save it for convenience:
 
@@ -227,17 +256,19 @@ You should save it for convenience:
 saveRDS(res,'<your path>/train_ens.rds')
 ```
 
+Although a `auto-parameter strategy` was provided in`GSClassifier`, it's unknown for this method to improve your model performance to what extent. You can just try. It's not a prior recommendation. In generall, setting `auto=F` could be more cost-effective.
+
+
 ### 2. Scaller for the best call
 
 Next, The Scaller for the training cohort (for `BestCall` based on the `probability matrix`). Here, `scaller=NULL` would cause an `NA` value of `BestCall` col. It's not a big deal, because the `probability matrix` is the information we need.
-
 
 ```
 # Time-consuming modeling
 resTrain <- parCallEnsemble(X = Xs,
                             ens = res$Model,
                             geneAnnotation = l$geneAnnotation,
-                            geneSet = <Your gene sets>,
+                            geneSet = geneSet,
                             scaller = NULL,
                             geneids = "ensembl",
                             subtype = NULL,
@@ -245,7 +276,7 @@ resTrain <- parCallEnsemble(X = Xs,
 
 # xgboost via best interation
 library(xgboost)
-dtrain <- xgb.DMatrix(as.matrix(resTrain[4:7]), label = Ys-1)
+xgb.DMatrix(as.matrix(resTrain[4:(3 + nSubtype)]), label = Ys-1)
 
 cvRes <- xgb.cv(data = dtrain,
                 nrounds=100,
@@ -284,10 +315,12 @@ scaller.train <- list(
 
 ```
 
+
 ### 3. Assemble your model
 
-> For more information of `geneAnnotation`, you could see [For developers_Gene ID convertion](https://github.com/huangwb8/GSClassifier/wiki/Advanced-development#Gene-ID-convertion) section for assistance.
+> For more information of `geneAnnotation`, you could see [Advanced development_Gene ID convertion](https://github.com/huangwb8/GSClassifier/wiki/Advanced-development#Gene-ID-convertion) section for assistance.
 
+Here we give an example: 
 
 ```
 l.train <- list()
@@ -304,9 +337,16 @@ l.train[['geneAnnotation']] <- <Your gene annotation>
 # Your gene sets
 l.train[['geneSet']] <- <Your gene sets>
 
-# Save it for downstream analysis
-saveRDS(l.train,'<Your path>/train.rds')
 ```
+
+Finally, save it for downstream analysis
+
+```
+saveRDS(l.train,'<Your path>/train.rds')
+
+```
+
+About model constributions, you can go `Advanced development` in  [here](https://github.com/huangwb8/GSClassifier/wiki/Advanced-development) or [here](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/huangwb8/GSClassifier/Advanced-development.html) for more information.
 
 ### 4. Of note
 
