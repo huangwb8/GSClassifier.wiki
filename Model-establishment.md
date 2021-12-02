@@ -83,7 +83,7 @@ Get training data `Xs` and `Ys`:
 
 
 ```r
- # Training data
+  # Training data
   Xs <- expr[,modelInfo$Data$Train$ID]
   y <- modelInfo$Data$Train
   y <- y[colnames(Xs),]
@@ -97,8 +97,16 @@ Get training data `Xs` and `Ys`:
 ```
 
 ```r
+  # No. of subtypes
   nSubtype <- length(unique(Ys))
+  print(nSubtype)
+```
 
+```
+## [1] 4
+```
+
+```r
   # Validating data
   Xs_valid <- expr[,modelInfo$Data$Valid$ID]
   y <- modelInfo$Data$Valid

@@ -67,14 +67,16 @@ head(modelInfo$Data$Valid)
 Get training data `Xs` and `Ys`: 
 
 ```{r}
- # Training data
+  # Training data
   Xs <- expr[,modelInfo$Data$Train$ID]
   y <- modelInfo$Data$Train
   y <- y[colnames(Xs),]
   Ys <- ifelse(y$PAD_subtype == 'PAD-I',1,ifelse(y$PAD_subtype == 'PAD-II',2,ifelse(y$PAD_subtype == 'PAD-III',3,ifelse(y$PAD_subtype == 'PAD-IV',4,NA)))); table(Ys)/length(Ys)
   
+  # No. of subtypes
   nSubtype <- length(unique(Ys))
-
+  print(nSubtype)
+  
   # Validating data
   Xs_valid <- expr[,modelInfo$Data$Valid$ID]
   y <- modelInfo$Data$Valid
