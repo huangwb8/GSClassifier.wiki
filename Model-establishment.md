@@ -354,7 +354,7 @@ saveRDS(l.train,'<Your path>/train.rds')
 
 ```
 
-About model constributions, you can go `Advanced development` in  [here](https://github.com/huangwb8/GSClassifier/wiki/Advanced-development) or [here](https://raw.githubusercontent.com/wiki/huangwb8/GSClassifier/Advanced-development.html) for more information.
+About model constributions, you can go `Advanced development` in  [here](https://github.com/huangwb8/GSClassifier/wiki/Advanced-development) or [here](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/huangwb8/GSClassifier/Advanced-development.html) for more information.
 
 ### 4. Of note
 
