@@ -93,7 +93,7 @@ saveRDS(model, 'your-model.rds')
 
 ```
 
-More tutorials for model establishment, please go to [markdown tutorial](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment) or [html tutorial](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/huangwb8/GSClassifier/Model-establishment.html).
+More tutorials for model establishment, please go to [markdown tutorial](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment) or [html tutorial](https://raw.githubusercontent.com/wiki/huangwb8/GSClassifier/Model-establishment.html).
 
 # Submit models to luckyModel package 
 
