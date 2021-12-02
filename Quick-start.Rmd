@@ -239,11 +239,30 @@ First, see data available in current `GSClassifier`:
 GSClassifier_Data()
 ```
 
-Subtype callings for your samples: 
+Let's use our test data to do this:
+
+```{r}
+
+X <- testData$Kim2018_3
+symbol <- convert(rownames(X))
+rownames(X) <- symbol
+X <- X[!is.na(symbol),]
+dim(X)
 
 ```
-res_padi <- callEnsemble(
-    X = <Your expression matrix with SYMBOL IDs>,
+
+Have a check
+
+```{r}
+head(X)
+```
+
+
+PanCan Immune Subtype callings: 
+
+```
+res_pis <- callEnsemble(
+    X = X,
     ens = NULL,
     geneAnnotation = NULL,
     geneSet = NULL,
@@ -254,7 +273,27 @@ res_padi <- callEnsemble(
   )
 ```
 
-Here, we can take a look at `PanCancer immune subtypes` model:
+```{R, echo=TRUE, include=FALSE, results = 'hide'}
+res_pis <- callEnsemble(
+    X = X,
+    ens = NULL,
+    geneAnnotation = NULL,
+    geneSet = NULL,
+    scaller = NULL,
+    geneid = "symbol",
+    subtype = "ImmuneSubtype",
+    verbose = F
+  )
+```
+
+Check the result:
+
+```{r}
+head(res_pis)
+```
+
+
+Also, we can take a look at the `PanCancer immune subtypes` model:
 
 ```{r}
 ImmuneSubtype <- readRDS(system.file("extdata", "ImmuneSubtype.rds", package = "GSClassifier"))
@@ -272,4 +311,4 @@ Its gene sets:
 ```{r}
 ImmuneSubtype$geneSet
 ```
-
+Enjoy `GSClassifier`! 

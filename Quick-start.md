@@ -393,11 +393,44 @@ GSClassifier_Data()
 ##   ImmuneSubtype <- readRDS(system.file("extdata", "ImmuneSubtype.rds", package = "GSClassifier"))
 ```
 
-Subtype callings for your samples: 
+Let's use our test data to do this:
+
+
+```r
+X <- testData$Kim2018_3
+symbol <- convert(rownames(X))
+rownames(X) <- symbol
+X <- X[!is.na(symbol),]
+dim(X)
+```
 
 ```
-res_padi <- callEnsemble(
-    X = <Your expression matrix with SYMBOL IDs>,
+## [1] 19118     3
+```
+
+Have a check
+
+
+```r
+head(X)
+```
+
+```
+##                 PB-16-002   PB-16-003   PB-16-004
+## A1BG           0.07075272 -2.08976724 -1.43569557
+## A1CF          -1.49631022 -0.23917056  0.94827471
+## A2M           -0.77315329  0.52163146  0.91264015
+## A2ML1         -0.28860715 -0.45964255 -0.38401295
+## RP11-118B22.6 -0.25034243  0.06863867  0.14429081
+## A3GALT2        0.08215945 -0.05966481  0.04937924
+```
+
+
+PanCan Immune Subtype callings: 
+
+```
+res_pis <- callEnsemble(
+    X = X,
     ens = NULL,
     geneAnnotation = NULL,
     geneSet = NULL,
@@ -408,7 +441,28 @@ res_padi <- callEnsemble(
   )
 ```
 
-Here, we can take a look at `PanCancer immune subtypes` model:
+
+
+Check the result:
+
+
+```r
+head(res_pis)
+```
+
+```
+##   SampleIDs BestCall BestCall_Max            1           2            3
+## 1 PB-16-002        2            2 7.391901e-04 0.561300665 3.835818e-06
+## 2 PB-16-003        4            4 4.578220e-07 0.018167170 2.198595e-04
+## 3 PB-16-004        3            3 5.297856e-06 0.001126488 4.303251e-01
+##              4           5           6
+## 1 0.2238451689 0.009215117 0.006063377
+## 2 0.4242937714 0.002128245 0.001741658
+## 3 0.0001693637 0.006606377 0.005112499
+```
+
+
+Also, we can take a look at the `PanCancer immune subtypes` model:
 
 
 ```r
@@ -529,4 +583,4 @@ ImmuneSubtype$geneSet
 ## [205] "COPS6"     "DUT"       "PPIH"      "PHF19"     "TPM2"      "MCTS1"    
 ## [211] "EIF4EBP1"  "HNRNPR"
 ```
-
+Enjoy `GSClassifier`! 
