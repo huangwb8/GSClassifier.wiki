@@ -333,32 +333,107 @@ res_padi &lt;- parCallEnsemble(
 ## ENSG00000184389  0.08215945</code></pre>
 <p>Similar to multiples sample calling, just:</p>
 <div class="sourceCode" id="cb32"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>res_padi <span class="ot">&lt;-</span> <span class="fu">PADi</span>(<span class="at">X =</span> X_ind, <span class="at">verbose =</span> F)</span></code></pre></div>
+<pre><code>##  Use PAD.train_20200110 classifier...</code></pre>
 <pre><code>##  Percent missing genes: 0%.</code></pre>
 <pre><code>##  All done!</code></pre>
 <p>check the result:</p>
-<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(res_padi)</span></code></pre></div>
+<div class="sourceCode" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(res_padi)</span></code></pre></div>
 <pre><code>##   SampleIDs BestCall BestCall_Max          1          2          3         4
 ## 1    target        4            4 0.02337278 0.02631794 0.04864784 0.3336484</code></pre>
 <p>Similarly, there is alternative choice:</p>
-<div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>res_padi <span class="ot">&lt;-</span> <span class="fu">callEnsemble</span>(</span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">X =</span> X_ind,</span>
-<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">ens =</span> <span class="cn">NULL</span>,</span>
-<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">geneAnnotation =</span> <span class="cn">NULL</span>,</span>
-<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">geneSet =</span> <span class="cn">NULL</span>,</span>
-<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">scaller =</span> <span class="cn">NULL</span>,</span>
-<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">geneid =</span> <span class="st">&quot;ensembl&quot;</span>,</span>
-<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtype =</span> <span class="st">&quot;PAD.train_20200110&quot;</span>,</span>
-<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">verbose =</span> F</span>
-<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div>
+<div class="sourceCode" id="cb38"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>res_padi <span class="ot">&lt;-</span> <span class="fu">callEnsemble</span>(</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">X =</span> X_ind,</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">ens =</span> <span class="cn">NULL</span>,</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">geneAnnotation =</span> <span class="cn">NULL</span>,</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">geneSet =</span> <span class="cn">NULL</span>,</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">scaller =</span> <span class="cn">NULL</span>,</span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">geneid =</span> <span class="st">&quot;ensembl&quot;</span>,</span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtype =</span> <span class="st">&quot;PAD.train_20200110&quot;</span>,</span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">verbose =</span> F</span>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div>
+<pre><code>##  Use PAD.train_20200110 classifier...</code></pre>
 <pre><code>##  Percent missing genes: 0%.</code></pre>
 <pre><code>##  All done!</code></pre>
 <p>Check the result:</p>
-<div class="sourceCode" id="cb40"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(res_padi)</span></code></pre></div>
+<div class="sourceCode" id="cb42"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(res_padi)</span></code></pre></div>
 <pre><code>##   SampleIDs BestCall BestCall_Max          1          2          3         4
 ## 1    target        4            4 0.02337278 0.02631794 0.04864784 0.3336484</code></pre>
 </div>
+<div id="use-external-models-from-luckymodel-package" class="section level3">
+<h3>6. Use external models from luckyModel package</h3>
+<p>In the future, there might be lots of models available as a resource of <code>GSClassifier</code>, such as <a href="https://github.com/huangwb8/luckyModel">luckyModel</a>. Here we show how <code>luckyModel</code> support <code>GSClassifier</code>.</p>
+<p>First, intall and load <code>luckyModel</code>:</p>
+<div class="sourceCode" id="cb44"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Install luckyModel</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">&quot;luckyModel&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>    devtools<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;huangwb8/luckyModel&quot;</span>)</span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(luckyModel)</span></code></pre></div>
+<p>Check projects supported in current <code>luckyModel</code>:</p>
+<div class="sourceCode" id="cb45"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">list_project</span>()</span></code></pre></div>
+<pre><code>## [1] &quot;GSClassifier&quot;</code></pre>
+<p>Check available models in the project:</p>
+<div class="sourceCode" id="cb47"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">list_model</span>(<span class="at">project=</span><span class="st">&#39;GSClassifier&#39;</span>)</span></code></pre></div>
+<pre><code>## Available models in GSClassifier:</code></pre>
+<pre><code>##   *Gibbs_PanCancerImmuneSubtype_v20190731
+##   *HWB_PAD_v20200110</code></pre>
+<p>Here, <code>HWB_PAD_v20200110</code> is a standard name of <code>PADi</code>. They are exactly the same.</p>
+<p>Taking <code>PADi</code> as an example, we here show how to use an external model from <code>luckyModel</code>. First, load a model:</p>
+<div class="sourceCode" id="cb50"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">lucky_model</span>(<span class="at">project =</span> <span class="st">&#39;GSClassifier&#39;</span>,</span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>                     <span class="at">developer=</span><span class="st">&#39;HWB&#39;</span>,</span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>                     <span class="at">model =</span> <span class="st">&#39;PAD&#39;</span>,</span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a>                     <span class="at">version =</span> <span class="st">&#39;v20200110&#39;</span>)</span></code></pre></div>
+<p>Then, check the gene id type:</p>
+<div class="sourceCode" id="cb51"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>model<span class="sc">$</span>geneSet</span></code></pre></div>
+<pre><code>## $PIAM
+##  [1] &quot;ENSG00000122122&quot; &quot;ENSG00000117091&quot; &quot;ENSG00000163219&quot; &quot;ENSG00000136167&quot;
+##  [5] &quot;ENSG00000005844&quot; &quot;ENSG00000123338&quot; &quot;ENSG00000102879&quot; &quot;ENSG00000010671&quot;
+##  [9] &quot;ENSG00000185862&quot; &quot;ENSG00000104814&quot; &quot;ENSG00000134516&quot; &quot;ENSG00000100055&quot;
+## [13] &quot;ENSG00000082074&quot; &quot;ENSG00000113263&quot; &quot;ENSG00000153283&quot; &quot;ENSG00000198821&quot;
+## [17] &quot;ENSG00000185811&quot; &quot;ENSG00000117090&quot; &quot;ENSG00000171608&quot;
+## 
+## $PIDG
+##  [1] &quot;ENSG00000116667&quot; &quot;ENSG00000107771&quot; &quot;ENSG00000196782&quot; &quot;ENSG00000271447&quot;
+##  [5] &quot;ENSG00000173517&quot; &quot;ENSG00000134686&quot; &quot;ENSG00000100614&quot; &quot;ENSG00000134247&quot;
+##  [9] &quot;ENSG00000109686&quot; &quot;ENSG00000197321&quot; &quot;ENSG00000179981&quot; &quot;ENSG00000187189&quot;
+## [13] &quot;ENSG00000140836&quot;</code></pre>
+<p>The model should use <code>ensembl</code> as the value of <code>geneid</code> parameter in <code>callEnsemble</code> serise.</p>
+<p>Next, you can use the model like:</p>
+<div class="sourceCode" id="cb53"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>res_padi <span class="ot">&lt;-</span> <span class="fu">callEnsemble</span>(</span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">X =</span> X,</span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">ens =</span> model<span class="sc">$</span>ens<span class="sc">$</span>Model,</span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">geneAnnotation =</span> model<span class="sc">$</span>geneAnnotation,</span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">geneSet =</span> model<span class="sc">$</span>geneSet,</span>
+<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">scaller =</span> model<span class="sc">$</span>scaller<span class="sc">$</span>Model,</span>
+<span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">geneid =</span> <span class="st">&quot;ensembl&quot;</span>,</span>
+<span id="cb53-8"><a href="#cb53-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtype =</span> <span class="cn">NULL</span>,</span>
+<span id="cb53-9"><a href="#cb53-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">verbose =</span> F</span>
+<span id="cb53-10"><a href="#cb53-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+<pre><code>##  Use self-defined classifier...</code></pre>
+<pre><code>##  Percent missing genes: 0%.</code></pre>
+<pre><code>##  All done!</code></pre>
+<p>Or just:</p>
+<div class="sourceCode" id="cb57"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a>res_padi <span class="ot">&lt;-</span> <span class="fu">callEnsemble</span>(</span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>  X,</span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">ens =</span> <span class="cn">NULL</span>,</span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">geneAnnotation =</span> <span class="cn">NULL</span>,</span>
+<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">geneSet =</span> <span class="cn">NULL</span>,</span>
+<span id="cb57-6"><a href="#cb57-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">scaller =</span> <span class="cn">NULL</span>,</span>
+<span id="cb57-7"><a href="#cb57-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">geneid =</span> <span class="st">&quot;ensembl&quot;</span>,</span>
+<span id="cb57-8"><a href="#cb57-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtype =</span> model, </span>
+<span id="cb57-9"><a href="#cb57-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">verbose =</span> F</span>
+<span id="cb57-10"><a href="#cb57-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+<pre><code>##  Use self-defined classifier...</code></pre>
+<pre><code>##  Percent missing genes: 0%.</code></pre>
+<pre><code>##  All done!</code></pre>
+<p>They are exactly the same.</p>
+<p>Finally, check the result:</p>
+<div class="sourceCode" id="cb61"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(res_padi)</span></code></pre></div>
+<pre><code>##   SampleIDs BestCall BestCall_Max           1          2          3         4
+## 1 PB-16-002        4            4 0.023372779 0.02631794 0.04864784 0.3336484
+## 2 PB-16-003        4            4 0.007271698 0.08650742 0.01974812 0.9530730
+## 3 PB-16-004        4            4 0.011559768 0.02922151 0.09018894 0.8649045</code></pre>
+</div>
 <div id="of-note-1" class="section level3">
-<h3>6. Of note</h3>
+<h3>7. Of note</h3>
 <ul>
 <li><p>In the results of <code>PADi</code>, two types of subtypes (<code>BestCall</code> and <code>BestCall_Max</code>) were integrated. <code>BestCall</code> was predicted based on a xgboost-trained model based on prior knowlege of <code>PAD</code> subtypes and the possibility matrix (columns 4 to 7 of four-subtype calling, for example), while <code>BestCall_Max</code> was predicted via maximum strategy. You should use THE SAME ONE in a specific practice no matter which one you use.</p></li>
 <li><p><code>PADi</code> is individual-dependent and personalized, which means that the result of subtype calling would not be influenced by the data of others.</p></li>
@@ -369,7 +444,7 @@ res_padi &lt;- parCallEnsemble(
 <h2>PanCancer immune subtypes</h2>
 <p><code>GSClassifier</code> could also call the <code>PanCancer immune subtypes</code> of Gibbs’.</p>
 <p>First, see data available in current <code>GSClassifier</code>:</p>
-<div class="sourceCode" id="cb42"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">GSClassifier_Data</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb63"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="fu">GSClassifier_Data</span>()</span></code></pre></div>
 <pre><code>## Available data:</code></pre>
 <pre><code>##   ImmuneSubtype.rds 
 ##   PAD.train_20200110.rds</code></pre>
@@ -377,14 +452,14 @@ res_padi &lt;- parCallEnsemble(
 <pre><code>##   PAD &lt;- readRDS(system.file(&quot;extdata&quot;, &quot;PAD.train_20200110.rds&quot;, package = &quot;GSClassifier&quot;)) 
 ##   ImmuneSubtype &lt;- readRDS(system.file(&quot;extdata&quot;, &quot;ImmuneSubtype.rds&quot;, package = &quot;GSClassifier&quot;))</code></pre>
 <p>Let’s use our test data to do this:</p>
-<div class="sourceCode" id="cb47"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>X <span class="ot">&lt;-</span> testData<span class="sc">$</span>Kim2018_3</span>
-<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>symbol <span class="ot">&lt;-</span> <span class="fu">convert</span>(<span class="fu">rownames</span>(X))</span>
-<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(X) <span class="ot">&lt;-</span> symbol</span>
-<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>X <span class="ot">&lt;-</span> X[<span class="sc">!</span><span class="fu">is.na</span>(symbol),]</span>
-<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(X)</span></code></pre></div>
+<div class="sourceCode" id="cb68"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>X <span class="ot">&lt;-</span> testData<span class="sc">$</span>Kim2018_3</span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>symbol <span class="ot">&lt;-</span> <span class="fu">convert</span>(<span class="fu">rownames</span>(X))</span>
+<span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(X) <span class="ot">&lt;-</span> symbol</span>
+<span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a>X <span class="ot">&lt;-</span> X[<span class="sc">!</span><span class="fu">is.na</span>(symbol),]</span>
+<span id="cb68-5"><a href="#cb68-5" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(X)</span></code></pre></div>
 <pre><code>## [1] 19118     3</code></pre>
 <p>Have a check</p>
-<div class="sourceCode" id="cb49"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(X)</span></code></pre></div>
+<div class="sourceCode" id="cb70"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(X)</span></code></pre></div>
 <pre><code>##                 PB-16-002   PB-16-003   PB-16-004
 ## A1BG           0.07075272 -2.08976724 -1.43569557
 ## A1CF          -1.49631022 -0.23917056  0.94827471
@@ -404,21 +479,21 @@ res_padi &lt;- parCallEnsemble(
     verbose = F
   )</code></pre>
 <p>Check the result:</p>
-<div class="sourceCode" id="cb52"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(res_pis)</span></code></pre></div>
+<div class="sourceCode" id="cb73"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(res_pis)</span></code></pre></div>
 <pre><code>##   SampleIDs BestCall BestCall_Max            1           2            3
-## 1 PB-16-002        2            2 7.391901e-04 0.561300665 3.835818e-06
-## 2 PB-16-003        4            4 4.578220e-07 0.018167170 2.198595e-04
-## 3 PB-16-004        3            3 5.297856e-06 0.001126488 4.303251e-01
+## 1 PB-16-002        2            2 1.044190e-03 0.561300665 4.382889e-06
+## 2 PB-16-003        4            4 4.607827e-07 0.018167170 1.640046e-04
+## 3 PB-16-004        3            3 4.097620e-06 0.001126488 2.595437e-01
 ##              4           5           6
-## 1 0.2238451689 0.009215117 0.006063377
-## 2 0.4242937714 0.002128245 0.001741658
-## 3 0.0001693637 0.006606377 0.005112499</code></pre>
+## 1 0.3008170202 0.006611313 0.007155943
+## 2 0.5144595504 0.002709578 0.001578907
+## 3 0.0001454771 0.007044669 0.007886410</code></pre>
 <p>Also, we can take a look at the <code>PanCancer immune subtypes</code> model:</p>
-<div class="sourceCode" id="cb54"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>ImmuneSubtype <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="fu">system.file</span>(<span class="st">&quot;extdata&quot;</span>, <span class="st">&quot;ImmuneSubtype.rds&quot;</span>, <span class="at">package =</span> <span class="st">&quot;GSClassifier&quot;</span>))</span>
-<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(ImmuneSubtype)</span></code></pre></div>
+<div class="sourceCode" id="cb75"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a>ImmuneSubtype <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="fu">system.file</span>(<span class="st">&quot;extdata&quot;</span>, <span class="st">&quot;ImmuneSubtype.rds&quot;</span>, <span class="at">package =</span> <span class="st">&quot;GSClassifier&quot;</span>))</span>
+<span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(ImmuneSubtype)</span></code></pre></div>
 <pre><code>## [1] &quot;ens&quot;            &quot;scaller&quot;        &quot;geneAnnotation&quot; &quot;geneSet&quot;</code></pre>
 <p>Its gene annotation:</p>
-<div class="sourceCode" id="cb56"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(ImmuneSubtype<span class="sc">$</span>geneAnnotation)</span></code></pre></div>
+<div class="sourceCode" id="cb77"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(ImmuneSubtype<span class="sc">$</span>geneAnnotation)</span></code></pre></div>
 <pre><code>##      SYMBOL ENTREZID         ENSEMBL
 ## 235  ACTL6A       86 ENSG00000136518
 ## 294   ADAM9     8754 ENSG00000168615
@@ -427,7 +502,7 @@ res_padi &lt;- parCallEnsemble(
 ## 340   ADCY7      113 ENSG00000121281
 ## 479   AIMP2     7965 ENSG00000106305</code></pre>
 <p>Its gene sets:</p>
-<div class="sourceCode" id="cb58"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>ImmuneSubtype<span class="sc">$</span>geneSet</span></code></pre></div>
+<div class="sourceCode" id="cb79"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a>ImmuneSubtype<span class="sc">$</span>geneSet</span></code></pre></div>
 <pre><code>## $LIexpression_score
 ##  [1] &quot;CCL5&quot;  &quot;CD19&quot;  &quot;CD37&quot;  &quot;CD3D&quot;  &quot;CD3E&quot;  &quot;CD3G&quot;  &quot;CD3Z&quot;  &quot;CD79A&quot; &quot;CD79B&quot;
 ## [10] &quot;CD8A&quot;  &quot;CD8B1&quot; &quot;IGHG3&quot; &quot;IGJ&quot;   &quot;IGLC1&quot; &quot;CD14&quot;  &quot;LCK&quot;   &quot;LTB&quot;   &quot;MS4A1&quot;

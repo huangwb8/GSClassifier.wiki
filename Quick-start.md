@@ -301,6 +301,10 @@ res_padi <- PADi(X = X_ind, verbose = F)
 ```
 
 ```
+##  Use PAD.train_20200110 classifier...
+```
+
+```
 ##  Percent missing genes: 0%.
 ```
 
@@ -337,6 +341,10 @@ res_padi <- callEnsemble(
 ```
 
 ```
+##  Use PAD.train_20200110 classifier...
+```
+
+```
 ##  Percent missing genes: 0%.
 ```
 
@@ -357,7 +365,156 @@ head(res_padi)
 ```
 
 
-### 6. Of note
+### 6. Use external models from luckyModel package
+
+In the future, there might be lots of models available as a resource of `GSClassifier`, such as [luckyModel](https://github.com/huangwb8/luckyModel). Here we show how `luckyModel` support `GSClassifier`.
+
+First, intall and load `luckyModel`:
+
+
+```r
+# Install luckyModel
+if (!requireNamespace("luckyModel", quietly = TRUE))
+    devtools::install_github("huangwb8/luckyModel")
+library(luckyModel)
+```
+
+Check projects supported in current `luckyModel`:
+
+
+```r
+list_project()
+```
+
+```
+## [1] "GSClassifier"
+```
+
+Check available models in the project:
+
+
+```r
+list_model(project='GSClassifier')
+```
+
+```
+## Available models in GSClassifier:
+```
+
+```
+##   *Gibbs_PanCancerImmuneSubtype_v20190731
+##   *HWB_PAD_v20200110
+```
+Here, `HWB_PAD_v20200110` is a standard name of `PADi`. They are exactly the same. 
+
+Taking `PADi` as an example, we here show how to use an external model from `luckyModel`. First, load a model:
+
+
+```r
+model <- lucky_model(project = 'GSClassifier',
+                     developer='HWB',
+                     model = 'PAD',
+                     version = 'v20200110')
+```
+
+Then, check the gene id type:
+
+
+```r
+model$geneSet
+```
+
+```
+## $PIAM
+##  [1] "ENSG00000122122" "ENSG00000117091" "ENSG00000163219" "ENSG00000136167"
+##  [5] "ENSG00000005844" "ENSG00000123338" "ENSG00000102879" "ENSG00000010671"
+##  [9] "ENSG00000185862" "ENSG00000104814" "ENSG00000134516" "ENSG00000100055"
+## [13] "ENSG00000082074" "ENSG00000113263" "ENSG00000153283" "ENSG00000198821"
+## [17] "ENSG00000185811" "ENSG00000117090" "ENSG00000171608"
+## 
+## $PIDG
+##  [1] "ENSG00000116667" "ENSG00000107771" "ENSG00000196782" "ENSG00000271447"
+##  [5] "ENSG00000173517" "ENSG00000134686" "ENSG00000100614" "ENSG00000134247"
+##  [9] "ENSG00000109686" "ENSG00000197321" "ENSG00000179981" "ENSG00000187189"
+## [13] "ENSG00000140836"
+```
+
+The model should use `ensembl` as the value of `geneid` parameter in `callEnsemble` serise.
+
+Next, you can use the model like:
+
+
+```r
+res_padi <- callEnsemble(
+  X = X,
+  ens = model$ens$Model,
+  geneAnnotation = model$geneAnnotation,
+  geneSet = model$geneSet,
+  scaller = model$scaller$Model,
+  geneid = "ensembl",
+  subtype = NULL,
+  verbose = F
+)
+```
+
+```
+##  Use self-defined classifier...
+```
+
+```
+##  Percent missing genes: 0%.
+```
+
+```
+##  All done!
+```
+
+Or just:
+
+
+```r
+res_padi <- callEnsemble(
+  X,
+  ens = NULL,
+  geneAnnotation = NULL,
+  geneSet = NULL,
+  scaller = NULL,
+  geneid = "ensembl",
+  subtype = model, 
+  verbose = F
+)
+```
+
+```
+##  Use self-defined classifier...
+```
+
+```
+##  Percent missing genes: 0%.
+```
+
+```
+##  All done!
+```
+
+They are exactly the same.
+
+Finally, check the result:
+
+
+```r
+head(res_padi)
+```
+
+```
+##   SampleIDs BestCall BestCall_Max           1          2          3         4
+## 1 PB-16-002        4            4 0.023372779 0.02631794 0.04864784 0.3336484
+## 2 PB-16-003        4            4 0.007271698 0.08650742 0.01974812 0.9530730
+## 3 PB-16-004        4            4 0.011559768 0.02922151 0.09018894 0.8649045
+```
+
+
+### 7. Of note
 
 + In the results of `PADi`, two types of subtypes (`BestCall` and `BestCall_Max`) were integrated. `BestCall` was predicted based on a xgboost-trained model based on prior knowlege of `PAD` subtypes and the possibility matrix (columns 4 to 7 of four-subtype calling, for example), while `BestCall_Max` was predicted via maximum strategy. You should use THE SAME ONE in a specific practice no matter which one you use.
 
@@ -452,13 +609,13 @@ head(res_pis)
 
 ```
 ##   SampleIDs BestCall BestCall_Max            1           2            3
-## 1 PB-16-002        2            2 7.391901e-04 0.561300665 3.835818e-06
-## 2 PB-16-003        4            4 4.578220e-07 0.018167170 2.198595e-04
-## 3 PB-16-004        3            3 5.297856e-06 0.001126488 4.303251e-01
+## 1 PB-16-002        2            2 1.044190e-03 0.561300665 4.382889e-06
+## 2 PB-16-003        4            4 4.607827e-07 0.018167170 1.640046e-04
+## 3 PB-16-004        3            3 4.097620e-06 0.001126488 2.595437e-01
 ##              4           5           6
-## 1 0.2238451689 0.009215117 0.006063377
-## 2 0.4242937714 0.002128245 0.001741658
-## 3 0.0001693637 0.006606377 0.005112499
+## 1 0.3008170202 0.006611313 0.007155943
+## 2 0.5144595504 0.002709578 0.001578907
+## 3 0.0001454771 0.007044669 0.007886410
 ```
 
 

@@ -222,7 +222,90 @@ head(res_padi)
 ```
 
 
-### 6. Of note
+### 6. Use external models from luckyModel package
+
+In the future, there might be lots of models available as a resource of `GSClassifier`, such as [luckyModel](https://github.com/huangwb8/luckyModel). Here we show how `luckyModel` support `GSClassifier`.
+
+First, intall and load `luckyModel`:
+
+```{r}
+# Install luckyModel
+if (!requireNamespace("luckyModel", quietly = TRUE))
+    devtools::install_github("huangwb8/luckyModel")
+library(luckyModel)
+```
+
+Check projects supported in current `luckyModel`:
+
+```{r}
+list_project()
+```
+
+Check available models in the project:
+
+```{r}
+list_model(project='GSClassifier')
+```
+Here, `HWB_PAD_v20200110` is a standard name of `PADi`. They are exactly the same. 
+
+Taking `PADi` as an example, we here show how to use an external model from `luckyModel`. First, load a model:
+
+```{R}
+model <- lucky_model(project = 'GSClassifier',
+                     developer='HWB',
+                     model = 'PAD',
+                     version = 'v20200110')
+```
+
+Then, check the gene id type:
+
+```{r}
+model$geneSet
+```
+
+The model should use `ensembl` as the value of `geneid` parameter in `callEnsemble` serise.
+
+Next, you can use the model like:
+
+```{r, warning=FALSE}
+res_padi <- callEnsemble(
+  X = X,
+  ens = model$ens$Model,
+  geneAnnotation = model$geneAnnotation,
+  geneSet = model$geneSet,
+  scaller = model$scaller$Model,
+  geneid = "ensembl",
+  subtype = NULL,
+  verbose = F
+)
+```
+
+Or just:
+
+```{r, warning=FALSE}
+res_padi <- callEnsemble(
+  X,
+  ens = NULL,
+  geneAnnotation = NULL,
+  geneSet = NULL,
+  scaller = NULL,
+  geneid = "ensembl",
+  subtype = model, 
+  verbose = F
+)
+
+```
+
+They are exactly the same.
+
+Finally, check the result:
+
+```{r}
+head(res_padi)
+```
+
+
+### 7. Of note
 
 + In the results of `PADi`, two types of subtypes (`BestCall` and `BestCall_Max`) were integrated. `BestCall` was predicted based on a xgboost-trained model based on prior knowlege of `PAD` subtypes and the possibility matrix (columns 4 to 7 of four-subtype calling, for example), while `BestCall_Max` was predicted via maximum strategy. You should use THE SAME ONE in a specific practice no matter which one you use.
 
