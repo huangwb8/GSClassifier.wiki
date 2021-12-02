@@ -12,6 +12,8 @@
 
 + [PADi](https://github.com/huangwb8/GSClassifier/wiki/Quick-start#PADi)
 
++ [Use external models from luckyModel package](https://github.com/huangwb8/GSClassifier/wiki/Quick-start#Use-external-models-from-luckyModel-package)
+
 + [PanCancer immune subtypes](https://github.com/huangwb8/GSClassifier/wiki/Quick-start#PanCancer-immune-subtypes)
 
 

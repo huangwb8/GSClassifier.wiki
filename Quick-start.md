@@ -365,7 +365,14 @@ head(res_padi)
 ```
 
 
-### 6. Use external models from luckyModel package
+### 6. Of note
+
++ In the results of `PADi`, two types of subtypes (`BestCall` and `BestCall_Max`) were integrated. `BestCall` was predicted based on a xgboost-trained model based on prior knowlege of `PAD` subtypes and the possibility matrix (columns 4 to 7 of four-subtype calling, for example), while `BestCall_Max` was predicted via maximum strategy. You should use THE SAME ONE in a specific practice no matter which one you use.
+
++ `PADi` is individual-dependent and personalized, which means that the result of subtype calling would not be influenced by the data of others.
+
+
+## Use external models from luckyModel package
 
 In the future, there might be lots of models available as a resource of `GSClassifier`, such as [luckyModel](https://github.com/huangwb8/luckyModel). Here we show how `luckyModel` support `GSClassifier`.
 
@@ -439,7 +446,7 @@ model$geneSet
 ## [13] "ENSG00000140836"
 ```
 
-The model should use `ensembl` as the value of `geneid` parameter in `callEnsemble` serise.
+The model should use `ensembl` as the value of `geneid` parameter in `callEnsemble` series.
 
 Next, you can use the model like:
 
@@ -514,11 +521,6 @@ head(res_padi)
 ```
 
 
-### 7. Of note
-
-+ In the results of `PADi`, two types of subtypes (`BestCall` and `BestCall_Max`) were integrated. `BestCall` was predicted based on a xgboost-trained model based on prior knowlege of `PAD` subtypes and the possibility matrix (columns 4 to 7 of four-subtype calling, for example), while `BestCall_Max` was predicted via maximum strategy. You should use THE SAME ONE in a specific practice no matter which one you use.
-
-+ `PADi` is individual-dependent and personalized, which means that the result of subtype calling would not be influenced by the data of others.
 
 
 ## PanCancer immune subtypes
@@ -609,13 +611,13 @@ head(res_pis)
 
 ```
 ##   SampleIDs BestCall BestCall_Max            1           2            3
-## 1 PB-16-002        2            2 1.044190e-03 0.561300665 4.382889e-06
-## 2 PB-16-003        4            4 4.607827e-07 0.018167170 1.640046e-04
-## 3 PB-16-004        3            3 4.097620e-06 0.001126488 2.595437e-01
+## 1 PB-16-002        2            2 6.474003e-04 0.561300665 7.447189e-06
+## 2 PB-16-003        4            4 5.369111e-07 0.018167170 1.124730e-04
+## 3 PB-16-004        3            3 6.936372e-06 0.001126488 2.743921e-01
 ##              4           5           6
-## 1 0.3008170202 0.006611313 0.007155943
-## 2 0.5144595504 0.002709578 0.001578907
-## 3 0.0001454771 0.007044669 0.007886410
+## 1 0.2598216683 0.007000939 0.004239609
+## 2 0.4754717648 0.002543283 0.001484934
+## 3 0.0002505819 0.005597749 0.009775365
 ```
 
 

@@ -11,7 +11,7 @@ output:
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE)
 ```
 
 
@@ -222,7 +222,14 @@ head(res_padi)
 ```
 
 
-### 6. Use external models from luckyModel package
+### 6. Of note
+
++ In the results of `PADi`, two types of subtypes (`BestCall` and `BestCall_Max`) were integrated. `BestCall` was predicted based on a xgboost-trained model based on prior knowlege of `PAD` subtypes and the possibility matrix (columns 4 to 7 of four-subtype calling, for example), while `BestCall_Max` was predicted via maximum strategy. You should use THE SAME ONE in a specific practice no matter which one you use.
+
++ `PADi` is individual-dependent and personalized, which means that the result of subtype calling would not be influenced by the data of others.
+
+
+## Use external models from luckyModel package
 
 In the future, there might be lots of models available as a resource of `GSClassifier`, such as [luckyModel](https://github.com/huangwb8/luckyModel). Here we show how `luckyModel` support `GSClassifier`.
 
@@ -263,7 +270,7 @@ Then, check the gene id type:
 model$geneSet
 ```
 
-The model should use `ensembl` as the value of `geneid` parameter in `callEnsemble` serise.
+The model should use `ensembl` as the value of `geneid` parameter in `callEnsemble` series.
 
 Next, you can use the model like:
 
@@ -305,11 +312,6 @@ head(res_padi)
 ```
 
 
-### 7. Of note
-
-+ In the results of `PADi`, two types of subtypes (`BestCall` and `BestCall_Max`) were integrated. `BestCall` was predicted based on a xgboost-trained model based on prior knowlege of `PAD` subtypes and the possibility matrix (columns 4 to 7 of four-subtype calling, for example), while `BestCall_Max` was predicted via maximum strategy. You should use THE SAME ONE in a specific practice no matter which one you use.
-
-+ `PADi` is individual-dependent and personalized, which means that the result of subtype calling would not be influenced by the data of others.
 
 
 ## PanCancer immune subtypes
