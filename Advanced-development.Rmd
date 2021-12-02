@@ -130,7 +130,7 @@ For repeatablility, you had better submit a `.zip` or `.tar.gz` file that contai
 
 :cupid: Welcome your contributions!
 
-# Bonus: Gene Annotation
+# Gene Annotation
 
 For convenience, we provided a general gene annotation dataset for different genomics:
 

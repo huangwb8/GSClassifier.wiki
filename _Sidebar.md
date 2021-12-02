@@ -37,7 +37,7 @@
 
 + [Repeatablility of models ](https://github.com/huangwb8/GSClassifier/wiki/Advanced-development#Repeatablility-of-models)
 
-+ [Bonus: Gene Annotation](https://github.com/huangwb8/GSClassifier/wiki/Advanced-development#Bonus:-Gene-Annotation)
++ [Bonus: Gene Annotation](https://github.com/huangwb8/GSClassifier/wiki/Advanced-development#Gene-Annotation)
 
 ### [Plans in the future](https://github.com/huangwb8/GSClassifier/wiki/Plans-in-the-future)
 
