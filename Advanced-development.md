@@ -15,7 +15,7 @@ library(GSClassifier)
 ## Loading required package: luckyBase
 ```
 
-# `GSClassifier_Data()` function
+# Available models
 
 With `GSClassifier_Data()`, all models supported in the current `GSClassifier` package would showed.
 
@@ -77,7 +77,7 @@ GSClassifier_Data(model = F)
 
 
 
-# Check a GSClassifier model
+# Components of a GSClassifier model
 
 Currently, a GSClassifier model and related product environments is designed as a `list` object. Let's take `PAD.train_20210110`(also called `PADi`) as an example.
 
@@ -125,7 +125,7 @@ saveRDS(model, 'your-model.rds')
 
 More tutorials for model establishment, please go to [markdown tutorial](https://github.com/huangwb8/GSClassifier/wiki/Model-establishment) or [html tutorial](http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/huangwb8/GSClassifier/Model-establishment.html).
 
-# Submit your model to the `luckyModel` package 
+# Submit models to luckyModel package 
 
 Considering most users of `GSClassifier` might have no need for lots of models, We divided the model storage feature into an new ensembl package called [**luckyModel**](https://github.com/huangwb8/luckyModel). Don't worry, the usage is very easy!
 
@@ -138,7 +138,7 @@ The recommended names of your model is like:
 HWB_PAD_v20211201.rds
 ```
 
-## Repeatablility of your model
+# Repeatablility of models
 
 For repeatablility, you had better submit a `.zip` or `.tar.gz` file that containing the information of your model. Here are some suggestions:  
 

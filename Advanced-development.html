@@ -166,8 +166,8 @@ a.sourceLine {
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(GSClassifier)</span></code></pre></div>
 <pre><code>## Loading required package: luckyBase</code></pre>
 </div>
-<div id="gsclassifier_data-function" class="section level1">
-<h1><code>GSClassifier_Data()</code> function</h1>
+<div id="available-models" class="section level1">
+<h1>Available models</h1>
 <p>With <code>GSClassifier_Data()</code>, all models supported in the current <code>GSClassifier</code> package would showed.</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">GSClassifier_Data</span>()</span></code></pre></div>
 <pre><code>## Available data:</code></pre>
@@ -189,8 +189,8 @@ a.sourceLine {
 <pre><code>##   PAD &lt;- readRDS(system.file(&quot;extdata&quot;, &quot;PAD.train_20200110.rds&quot;, package = &quot;GSClassifier&quot;)) 
 ##   ImmuneSubtype &lt;- readRDS(system.file(&quot;extdata&quot;, &quot;ImmuneSubtype.rds&quot;, package = &quot;GSClassifier&quot;))</code></pre>
 </div>
-<div id="check-a-gsclassifier-model" class="section level1">
-<h1>Check a GSClassifier model</h1>
+<div id="components-of-a-gsclassifier-model" class="section level1">
+<h1>Components of a GSClassifier model</h1>
 <p>Currently, a GSClassifier model and related product environments is designed as a <code>list</code> object. Let’s take <code>PAD.train_20210110</code>(also called <code>PADi</code>) as an example.</p>
 <div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>PADi <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="fu">system.file</span>(<span class="st">&quot;extdata&quot;</span>, <span class="st">&quot;PAD.train_20200110.rds&quot;</span>, <span class="at">package =</span> <span class="st">&quot;GSClassifier&quot;</span>)) </span></code></pre></div>
 <p>This picture shows the components of <code>PADi</code>:</p>
@@ -229,15 +229,16 @@ saveRDS(model, &#39;your-model.rds&#39;)
 </code></pre>
 <p>More tutorials for model establishment, please go to <a href="https://github.com/huangwb8/GSClassifier/wiki/Model-establishment">markdown tutorial</a> or <a href="http://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/huangwb8/GSClassifier/Model-establishment.html">html tutorial</a>.</p>
 </div>
-<div id="submit-your-model-to-the-luckymodel-package" class="section level1">
-<h1>Submit your model to the <code>luckyModel</code> package</h1>
+<div id="submit-models-to-luckymodel-package" class="section level1">
+<h1>Submit models to luckyModel package</h1>
 <p>Considering most users of <code>GSClassifier</code> might have no need for lots of models, We divided the model storage feature into an new ensembl package called <a href="https://github.com/huangwb8/luckyModel"><strong>luckyModel</strong></a>. Don’t worry, the usage is very easy!</p>
 <p>If you want to summit your model, you should apply for a contributor of <code>luckyModel</code> first. Then, just send the model (<code>.rds</code>) into the <code>inst/extdata/&lt;project&gt;</code> path of <code>luckyModel</code>. After audit, your branch would be accepted and available for the users.</p>
 <p>The recommended names of your model is like:</p>
 <pre><code># &lt;creator&gt;_&lt;project&gt;_v&lt;yyyymmdd&gt;:
 HWB_PAD_v20211201.rds</code></pre>
-<div id="repeatablility-of-your-model" class="section level2">
-<h2>Repeatablility of your model</h2>
+</div>
+<div id="repeatablility-of-models" class="section level1">
+<h1>Repeatablility of models</h1>
 <p>For repeatablility, you had better submit a <code>.zip</code> or <code>.tar.gz</code> file that containing the information of your model. Here are some suggestions:</p>
 <ul>
 <li><p><code>&lt;creator&gt;_&lt;project&gt;_v&lt;yyyymmdd&gt;.md</code></p>
@@ -252,7 +253,6 @@ HWB_PAD_v20211201.rds</code></pre>
 <li><p><code>Data-of-&lt;creator&gt;_&lt;project&gt;_v&lt;yyyymmdd&gt;.rds</code> (Optional): Due to huge size of omics data, it’s OK for you not to submit the raw data.</p></li>
 </ul>
 <p>:cupid: Welcome your contributions!</p>
-</div>
 </div>
 <div id="bonus-gene-annotation" class="section level1">
 <h1>Bonus: Gene Annotation</h1>

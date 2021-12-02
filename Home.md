@@ -30,6 +30,18 @@
 
 ### [Advanced development](https://github.com/huangwb8/GSClassifier/wiki/Advanced-development)
 
++ [About](https://github.com/huangwb8/GSClassifier/wiki/Advanced-development#About)
+
++ [Available models](https://github.com/huangwb8/GSClassifier/wiki/Advanced-development#Available-models)
+
++ [Components of a GSClassifier model](https://github.com/huangwb8/GSClassifier/wiki/Advanced-development#Components-of-a-GSClassifier-model)
+
++ [Submit models to luckyModel package ](https://github.com/huangwb8/GSClassifier/wiki/Advanced-development#Submit-models-to-luckyModel-package )
+
++ [Repeatablility of models ](https://github.com/huangwb8/GSClassifier/wiki/Advanced-development#Repeatablility-of-models)
+
++ [Bonus: Gene Annotation](https://github.com/huangwb8/GSClassifier/wiki/Advanced-development#Bonus:-Gene-Annotation)
+
 ### [Plans in the future](https://github.com/huangwb8/GSClassifier/wiki/Plans-in-the-future)
 
 ### [Backers & Sponsors](https://github.com/huangwb8/GSClassifier/wiki/Backers-&-Sponsors)
