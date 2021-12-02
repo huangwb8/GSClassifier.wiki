@@ -481,19 +481,37 @@ res_padi &lt;- parCallEnsemble(
 <p>Check the result:</p>
 <div class="sourceCode" id="cb73"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(res_pis)</span></code></pre></div>
 <pre><code>##   SampleIDs BestCall BestCall_Max            1           2            3
-## 1 PB-16-002        2            2 6.474003e-04 0.561300665 7.447189e-06
-## 2 PB-16-003        4            4 5.369111e-07 0.018167170 1.124730e-04
-## 3 PB-16-004        3            3 6.936372e-06 0.001126488 2.743921e-01
+## 1 PB-16-002        2            2 1.454816e-03 0.561300665 9.733395e-06
+## 2 PB-16-003        4            4 3.078522e-07 0.018167170 1.756855e-04
+## 3 PB-16-004        3            3 9.904243e-06 0.001126488 3.502398e-01
 ##              4           5           6
-## 1 0.2598216683 0.007000939 0.004239609
-## 2 0.4754717648 0.002543283 0.001484934
-## 3 0.0002505819 0.005597749 0.009775365</code></pre>
-<p>Also, we can take a look at the <code>PanCancer immune subtypes</code> model:</p>
-<div class="sourceCode" id="cb75"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a>ImmuneSubtype <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="fu">system.file</span>(<span class="st">&quot;extdata&quot;</span>, <span class="st">&quot;ImmuneSubtype.rds&quot;</span>, <span class="at">package =</span> <span class="st">&quot;GSClassifier&quot;</span>))</span>
-<span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(ImmuneSubtype)</span></code></pre></div>
+## 1 0.2034006640 0.011658502 0.005000670
+## 2 0.2939415351 0.001982530 0.003096245
+## 3 0.0002501763 0.007858477 0.005959461</code></pre>
+<p>Also, you can try to use <code>luckyModel</code>:</p>
+<div class="sourceCode" id="cb75"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a>pci <span class="ot">&lt;-</span> <span class="fu">lucky_model</span>(</span>
+<span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">project =</span> <span class="st">&quot;GSClassifier&quot;</span>,</span>
+<span id="cb75-3"><a href="#cb75-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">model =</span> <span class="st">&quot;PanCancerImmuneSubtype&quot;</span>,</span>
+<span id="cb75-4"><a href="#cb75-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">developer =</span> <span class="st">&quot;Gibbs&quot;</span>,</span>
+<span id="cb75-5"><a href="#cb75-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">version =</span> <span class="st">&quot;v20190731&quot;</span></span>
+<span id="cb75-6"><a href="#cb75-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+<p>PanCan Immune Subtype callings:</p>
+<pre><code>res_pis &lt;- callEnsemble(
+    X = X,
+    ens = NULL,
+    geneAnnotation = NULL,
+    geneSet = NULL,
+    scaller = NULL,
+    geneid = &quot;symbol&quot;,
+    subtype = pci,
+    verbose = F
+  )</code></pre>
+<p>Finally, we take a look at the <code>PanCancer immune subtypes</code> model:</p>
+<div class="sourceCode" id="cb77"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a>ImmuneSubtype <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="fu">system.file</span>(<span class="st">&quot;extdata&quot;</span>, <span class="st">&quot;ImmuneSubtype.rds&quot;</span>, <span class="at">package =</span> <span class="st">&quot;GSClassifier&quot;</span>))</span>
+<span id="cb77-2"><a href="#cb77-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(ImmuneSubtype)</span></code></pre></div>
 <pre><code>## [1] &quot;ens&quot;            &quot;scaller&quot;        &quot;geneAnnotation&quot; &quot;geneSet&quot;</code></pre>
 <p>Its gene annotation:</p>
-<div class="sourceCode" id="cb77"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(ImmuneSubtype<span class="sc">$</span>geneAnnotation)</span></code></pre></div>
+<div class="sourceCode" id="cb79"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(ImmuneSubtype<span class="sc">$</span>geneAnnotation)</span></code></pre></div>
 <pre><code>##      SYMBOL ENTREZID         ENSEMBL
 ## 235  ACTL6A       86 ENSG00000136518
 ## 294   ADAM9     8754 ENSG00000168615
@@ -502,7 +520,7 @@ res_padi &lt;- parCallEnsemble(
 ## 340   ADCY7      113 ENSG00000121281
 ## 479   AIMP2     7965 ENSG00000106305</code></pre>
 <p>Its gene sets:</p>
-<div class="sourceCode" id="cb79"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a>ImmuneSubtype<span class="sc">$</span>geneSet</span></code></pre></div>
+<div class="sourceCode" id="cb81"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a>ImmuneSubtype<span class="sc">$</span>geneSet</span></code></pre></div>
 <pre><code>## $LIexpression_score
 ##  [1] &quot;CCL5&quot;  &quot;CD19&quot;  &quot;CD37&quot;  &quot;CD3D&quot;  &quot;CD3E&quot;  &quot;CD3G&quot;  &quot;CD3Z&quot;  &quot;CD79A&quot; &quot;CD79B&quot;
 ## [10] &quot;CD8A&quot;  &quot;CD8B1&quot; &quot;IGHG3&quot; &quot;IGJ&quot;   &quot;IGLC1&quot; &quot;CD14&quot;  &quot;LCK&quot;   &quot;LTB&quot;   &quot;MS4A1&quot;

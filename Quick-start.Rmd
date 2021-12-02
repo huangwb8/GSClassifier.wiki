@@ -358,7 +358,8 @@ res_pis <- callEnsemble(
   )
 ```
 
-```{R, echo=TRUE, include=FALSE, results = 'hide'}
+
+```{r, include=FALSE}
 res_pis <- callEnsemble(
     X = X,
     ens = NULL,
@@ -378,7 +379,49 @@ head(res_pis)
 ```
 
 
-Also, we can take a look at the `PanCancer immune subtypes` model:
+Also, you can try to use `luckyModel`:
+
+```{r}
+pci <- lucky_model(
+  project = "GSClassifier",
+  model = "PanCancerImmuneSubtype",
+  developer = "Gibbs",
+  version = "v20190731"
+)
+
+```
+
+
+PanCan Immune Subtype callings: 
+
+```
+res_pis <- callEnsemble(
+    X = X,
+    ens = NULL,
+    geneAnnotation = NULL,
+    geneSet = NULL,
+    scaller = NULL,
+    geneid = "symbol",
+    subtype = pci,
+    verbose = F
+  )
+```
+
+```{r, include=FALSE}
+res_pis <- callEnsemble(
+    X = X,
+    ens = NULL,
+    geneAnnotation = NULL,
+    geneSet = NULL,
+    scaller = NULL,
+    geneid = "symbol",
+    subtype = pci,
+    verbose = F
+  )
+```
+
+
+Finally, we take a look at the `PanCancer immune subtypes` model:
 
 ```{r}
 ImmuneSubtype <- readRDS(system.file("extdata", "ImmuneSubtype.rds", package = "GSClassifier"))

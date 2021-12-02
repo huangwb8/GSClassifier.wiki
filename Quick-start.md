@@ -602,6 +602,7 @@ res_pis <- callEnsemble(
 
 
 
+
 Check the result:
 
 
@@ -611,17 +612,48 @@ head(res_pis)
 
 ```
 ##   SampleIDs BestCall BestCall_Max            1           2            3
-## 1 PB-16-002        2            2 6.474003e-04 0.561300665 7.447189e-06
-## 2 PB-16-003        4            4 5.369111e-07 0.018167170 1.124730e-04
-## 3 PB-16-004        3            3 6.936372e-06 0.001126488 2.743921e-01
+## 1 PB-16-002        2            2 1.454816e-03 0.561300665 9.733395e-06
+## 2 PB-16-003        4            4 3.078522e-07 0.018167170 1.756855e-04
+## 3 PB-16-004        3            3 9.904243e-06 0.001126488 3.502398e-01
 ##              4           5           6
-## 1 0.2598216683 0.007000939 0.004239609
-## 2 0.4754717648 0.002543283 0.001484934
-## 3 0.0002505819 0.005597749 0.009775365
+## 1 0.2034006640 0.011658502 0.005000670
+## 2 0.2939415351 0.001982530 0.003096245
+## 3 0.0002501763 0.007858477 0.005959461
 ```
 
 
-Also, we can take a look at the `PanCancer immune subtypes` model:
+Also, you can try to use `luckyModel`:
+
+
+```r
+pci <- lucky_model(
+  project = "GSClassifier",
+  model = "PanCancerImmuneSubtype",
+  developer = "Gibbs",
+  version = "v20190731"
+)
+```
+
+
+PanCan Immune Subtype callings: 
+
+```
+res_pis <- callEnsemble(
+    X = X,
+    ens = NULL,
+    geneAnnotation = NULL,
+    geneSet = NULL,
+    scaller = NULL,
+    geneid = "symbol",
+    subtype = pci,
+    verbose = F
+  )
+```
+
+
+
+
+Finally, we take a look at the `PanCancer immune subtypes` model:
 
 
 ```r
