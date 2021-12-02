@@ -127,7 +127,7 @@ More tutorials for model establishment, please go to [markdown tutorial](https:/
 
 # Submit your model to the `luckyModel` package 
 
-Considering most users of `GSClassifier` might have no need for lots of models, We divided the model storage feature into an new ensembl package called [`luckyModel`](https://github.com/huangwb8/luckyModel). Don't worry, the usage is very easy!
+Considering most users of `GSClassifier` might have no need for lots of models, We divided the model storage feature into an new ensembl package called [**luckyModel**](https://github.com/huangwb8/luckyModel). Don't worry, the usage is very easy!
 
 If you want to summit your model, you should apply for a contributor of `luckyModel` first. Then, just send the model (`.rds`) into the `inst/extdata/<project>` path of `luckyModel`. After audit, your branch would be accepted and available for the users. 
 
