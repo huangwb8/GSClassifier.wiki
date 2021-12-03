@@ -227,7 +227,7 @@ Although a `auto-parameter strategy` was provided in`GSClassifier`, it's unknown
 
 ### 2. Scaller for the best call
 
-Next, The Scaller for the training cohort (for `BestCall` based on the `probability matrix`). Here, `scaller=NULL` would cause an `NA` value of `BestCall` col. It's not a big deal, because the `probability matrix` is the information we need.
+Next, we model the `scaller` for the training cohort, which would be used for `BestCall` based on the `probability matrix` in `callEnsemble` series. Here, `scaller=NULL` would cause an `NA` value of `BestCall` col. It's not a big deal, because the `probability matrix` is the information we need.
 
 ```
 # Time-consuming modeling
@@ -242,7 +242,7 @@ resTrain <- parCallEnsemble(X = Xs,
 
 # xgboost via best interation
 library(xgboost)
-xgb.DMatrix(as.matrix(resTrain[4:(3 + nSubtype)]), label = Ys-1)
+dtrain <- xgb.DMatrix(as.matrix(resTrain[4:(3 + nSubtype)]), label = Ys-1)
 
 cvRes <- xgb.cv(data = dtrain,
                 nrounds=100,

@@ -345,7 +345,7 @@ mymusic() # Remind me with a music when the process completed
 </div>
 <div id="scaller-for-the-best-call" class="section level3">
 <h3>2. Scaller for the best call</h3>
-<p>Next, The Scaller for the training cohort (for <code>BestCall</code> based on the <code>probability matrix</code>). Here, <code>scaller=NULL</code> would cause an <code>NA</code> value of <code>BestCall</code> col. It’s not a big deal, because the <code>probability matrix</code> is the information we need.</p>
+<p>Next, we model the <code>scaller</code> for the training cohort, which would be used for <code>BestCall</code> based on the <code>probability matrix</code> in <code>callEnsemble</code> series. Here, <code>scaller=NULL</code> would cause an <code>NA</code> value of <code>BestCall</code> col. It’s not a big deal, because the <code>probability matrix</code> is the information we need.</p>
 <pre><code># Time-consuming modeling
 resTrain &lt;- parCallEnsemble(X = Xs,
                             ens = res$Model,
@@ -358,7 +358,7 @@ resTrain &lt;- parCallEnsemble(X = Xs,
 
 # xgboost via best interation
 library(xgboost)
-xgb.DMatrix(as.matrix(resTrain[4:(3 + nSubtype)]), label = Ys-1)
+dtrain &lt;- xgb.DMatrix(as.matrix(resTrain[4:(3 + nSubtype)]), label = Ys-1)
 
 cvRes &lt;- xgb.cv(data = dtrain,
                 nrounds=100,
