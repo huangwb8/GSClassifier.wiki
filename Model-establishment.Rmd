@@ -83,7 +83,7 @@ print(nSubtype)
 
 ```
 
-Also, you can take a look at the validation data
+Also, you can take a look at the validation data:
 
 ```{r}
 # Validating data
@@ -152,24 +152,34 @@ if(!auto){
       numCores = 4 
     }
 
+
+
 ```
 
+
+Finaly, you have to provide your gene sets as a `list` object:
+
+```
+# Model Xs
+geneSet = <Your gene sets>
+
+```
+
+Let's take `PAD` as an example:
+
+```{r}
+PAD <- readRDS(system.file("extdata", "PAD.train_20200110.rds", package = "GSClassifier")) 
+print(PAD$geneSet)
+
+```
 
 ## Fitting models
 
 
 ### 1. GSClassifier model training
 
-First, select expression data based on \<Your gene sets\>: 
 
-```
-# Model Xs
-geneSet = <Your gene sets>
-tGene = as.character(unlist(geneSet))
-Xs = Xs[tGene,]
-
-```
-Then, fit the model:
+Just fit the model like: 
 
 ```
 

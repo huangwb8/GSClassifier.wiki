@@ -109,7 +109,7 @@ print(nSubtype)
 ## [1] 4
 ```
 
-Also, you can take a look at the validation data
+Also, you can take a look at the validation data:
 
 
 ```r
@@ -187,21 +187,44 @@ if(!auto){
 ```
 
 
+Finaly, you have to provide your gene sets as a `list` object:
+
+```
+# Model Xs
+geneSet = <Your gene sets>
+
+```
+
+Let's take `PAD` as an example:
+
+
+```r
+PAD <- readRDS(system.file("extdata", "PAD.train_20200110.rds", package = "GSClassifier")) 
+print(PAD$geneSet)
+```
+
+```
+## $PIAM
+##  [1] "ENSG00000122122" "ENSG00000117091" "ENSG00000163219" "ENSG00000136167"
+##  [5] "ENSG00000005844" "ENSG00000123338" "ENSG00000102879" "ENSG00000010671"
+##  [9] "ENSG00000185862" "ENSG00000104814" "ENSG00000134516" "ENSG00000100055"
+## [13] "ENSG00000082074" "ENSG00000113263" "ENSG00000153283" "ENSG00000198821"
+## [17] "ENSG00000185811" "ENSG00000117090" "ENSG00000171608"
+## 
+## $PIDG
+##  [1] "ENSG00000116667" "ENSG00000107771" "ENSG00000196782" "ENSG00000271447"
+##  [5] "ENSG00000173517" "ENSG00000134686" "ENSG00000100614" "ENSG00000134247"
+##  [9] "ENSG00000109686" "ENSG00000197321" "ENSG00000179981" "ENSG00000187189"
+## [13] "ENSG00000140836"
+```
+
 ## Fitting models
 
 
 ### 1. GSClassifier model training
 
-First, select expression data based on \<Your gene sets\>: 
 
-```
-# Model Xs
-geneSet = <Your gene sets>
-tGene = as.character(unlist(geneSet))
-Xs = Xs[tGene,]
-
-```
-Then, fit the model:
+Just fit the model like: 
 
 ```
 
