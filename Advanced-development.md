@@ -131,7 +131,7 @@ Considering most users of `GSClassifier` might have no need for lots of models, 
 
 If you want to summit your model, you should apply for a contributor of `luckyModel` first. Then, just send the model (`.rds`) into the `inst/extdata/<project>` path of `luckyModel`. After audit, your branch would be accepted and available for the users. 
 
-The recommended names of your model is like:
+The name of your model must be the format as following:
 
 ```
 # <creator>_<project>_v<yyyymmdd>:

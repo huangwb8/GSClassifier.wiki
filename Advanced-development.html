@@ -12,7 +12,7 @@
 
 <meta name="author" content="Weibin Huang" />
 
-<meta name="date" content="2021-12-02" />
+<meta name="date" content="2021-12-03" />
 
 <title>Suggestions for GSClassifier model developers</title>
 
@@ -147,7 +147,7 @@ a.sourceLine {
 <div class="inner">
 <h1 class="title toc-ignore">Suggestions for GSClassifier model developers</h1>
 <h3 class="author">Weibin Huang</h3>
-<h3 class="date">2021-12-02</h3>
+<h3 class="date">2021-12-03</h3>
 </div>
 </header>
 
@@ -233,7 +233,7 @@ saveRDS(model, &#39;your-model.rds&#39;)
 <h1>Submit models to luckyModel package</h1>
 <p>Considering most users of <code>GSClassifier</code> might have no need for lots of models, We divided the model storage feature into an new ensembl package called <a href="https://github.com/huangwb8/luckyModel"><strong>luckyModel</strong></a>. Don’t worry, the usage is very easy!</p>
 <p>If you want to summit your model, you should apply for a contributor of <code>luckyModel</code> first. Then, just send the model (<code>.rds</code>) into the <code>inst/extdata/&lt;project&gt;</code> path of <code>luckyModel</code>. After audit, your branch would be accepted and available for the users.</p>
-<p>The recommended names of your model is like:</p>
+<p>The name of your model must be the format as following:</p>
 <pre><code># &lt;creator&gt;_&lt;project&gt;_v&lt;yyyymmdd&gt;:
 HWB_PAD_v20211201.rds</code></pre>
 </div>
