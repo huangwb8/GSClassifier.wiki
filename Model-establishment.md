@@ -362,7 +362,7 @@ l.train[['scaller']] <- scaller.train
 l.train[['geneAnnotation']] <- <Your gene annotation>
 
 # Your gene sets
-l.train[['geneSet']] <- <Your gene sets>
+l.train[['geneSet']] <- geneSet
 
 ```
 
