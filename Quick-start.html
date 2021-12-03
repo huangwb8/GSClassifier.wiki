@@ -12,7 +12,7 @@
 
 <meta name="author" content="Weibin Huang" />
 
-<meta name="date" content="2021-12-02" />
+<meta name="date" content="2021-12-03" />
 
 <title>Subtype calling via GSClassifier</title>
 
@@ -147,7 +147,7 @@ a.sourceLine {
 <div class="inner">
 <h1 class="title toc-ignore">Subtype calling via GSClassifier</h1>
 <h3 class="author">Weibin Huang</h3>
-<h3 class="date">2021-12-02</h3>
+<h3 class="date">2021-12-03</h3>
 </div>
 </header>
 
@@ -481,13 +481,13 @@ res_padi &lt;- parCallEnsemble(
 <p>Check the result:</p>
 <div class="sourceCode" id="cb73"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(res_pis)</span></code></pre></div>
 <pre><code>##   SampleIDs BestCall BestCall_Max            1           2            3
-## 1 PB-16-002        2            2 1.454816e-03 0.561300665 9.733395e-06
-## 2 PB-16-003        4            4 3.078522e-07 0.018167170 1.756855e-04
-## 3 PB-16-004        3            3 9.904243e-06 0.001126488 3.502398e-01
+## 1 PB-16-002        2            2 8.497241e-04 0.561300665 7.042686e-06
+## 2 PB-16-003        4            4 5.346683e-07 0.018167170 1.877802e-04
+## 3 PB-16-004        3            3 3.389659e-06 0.001126488 2.767576e-01
 ##              4           5           6
-## 1 0.2034006640 0.011658502 0.005000670
-## 2 0.2939415351 0.001982530 0.003096245
-## 3 0.0002501763 0.007858477 0.005959461</code></pre>
+## 1 0.2158490494 0.006574071 0.005137485
+## 2 0.4582020789 0.002095707 0.003452450
+## 3 0.0002197202 0.006241082 0.008590461</code></pre>
 <p>Also, you can try to use <code>luckyModel</code>:</p>
 <div class="sourceCode" id="cb75"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a>pci <span class="ot">&lt;-</span> <span class="fu">lucky_model</span>(</span>
 <span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">project =</span> <span class="st">&quot;GSClassifier&quot;</span>,</span>
