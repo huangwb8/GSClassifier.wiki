@@ -222,7 +222,7 @@ You should save it for convenience:
 saveRDS(res,'<your path>/train_ens.rds')
 ```
 
-Although a `auto-parameter strategy` was provided in`GSClassifier`, it's unknown for this method to improve your model performance to what extent. You can just try. It's not a prior recommendation. In generall, setting `auto=F` could be more cost-effective.
+Although a `auto-parameter strategy` was provided in`GSClassifier`, it's unknown for this method to improve your model performance to what extent. You can just try. It's not a prior recommendation. In generall, setting `auto=F` in this script could be more cost-effective. Empirically, the speed of `caret::train` depends on single-core performance of the CPU instead of the core number.
 
 
 ### 2. Scaller for the best call

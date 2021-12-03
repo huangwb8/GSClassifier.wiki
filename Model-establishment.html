@@ -12,7 +12,7 @@
 
 <meta name="author" content="Weibin Huang" />
 
-<meta name="date" content="2021-12-02" />
+<meta name="date" content="2021-12-03" />
 
 <title>Model establishment via GSClassifier</title>
 
@@ -147,7 +147,7 @@ a.sourceLine {
 <div class="inner">
 <h1 class="title toc-ignore">Model establishment via GSClassifier</h1>
 <h3 class="author">Weibin Huang</h3>
-<h3 class="date">2021-12-02</h3>
+<h3 class="date">2021-12-03</h3>
 </div>
 </header>
 
@@ -341,7 +341,7 @@ mymusic() # Remind me with a music when the process completed
 </code></pre>
 <p>You should save it for convenience:</p>
 <pre><code>saveRDS(res,&#39;&lt;your path&gt;/train_ens.rds&#39;)</code></pre>
-<p>Although a <code>auto-parameter strategy</code> was provided in<code>GSClassifier</code>, it’s unknown for this method to improve your model performance to what extent. You can just try. It’s not a prior recommendation. In generall, setting <code>auto=F</code> could be more cost-effective.</p>
+<p>Although a <code>auto-parameter strategy</code> was provided in<code>GSClassifier</code>, it’s unknown for this method to improve your model performance to what extent. You can just try. It’s not a prior recommendation. In generall, setting <code>auto=F</code> in this script could be more cost-effective. Empirically, the speed of <code>caret::train</code> depends on single-core performance of the CPU instead of the core number.</p>
 </div>
 <div id="scaller-for-the-best-call" class="section level3">
 <h3>2. Scaller for the best call</h3>
