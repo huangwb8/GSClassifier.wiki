@@ -326,7 +326,7 @@ scaller.train <- list(
 
 ### 3. Assemble your model
 
-> For more information of `geneAnnotation`, you could see [Advanced development_Gene ID convertion](https://github.com/huangwb8/GSClassifier/wiki/Advanced-development#Gene-ID-convertion) section for assistance.
+> For more information of `geneAnnotation`, you could see [Advanced development_Gene ID convertion](https://github.com/huangwb8/GSClassifier/wiki/Advanced-development#Gene-Annotation) section for assistance.
 
 Here we give an example: 
 
