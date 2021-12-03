@@ -38,7 +38,6 @@ Load data:
 testData <- readRDS(system.file("extdata", "testData.rds", package = "GSClassifier"))
 expr <- testData$PanSTAD_expr_part
 design <- testData$PanSTAD_phenotype_part
-design$platform[is.na(design$platform)] <- 'RNA-Seq' # For TCGA-STAD
 ```
 
 Select training and testing cohorts across different platforms and `PAD subtypes` from `PAD` function:
