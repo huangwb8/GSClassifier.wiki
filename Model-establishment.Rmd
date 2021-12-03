@@ -83,6 +83,8 @@ Get training data `Xs` and `Ys`:
   Ys_valid <- ifelse(y$PAD_subtype == 'PAD-I',1,ifelse(y$PAD_subtype == 'PAD-II',2,ifelse(y$PAD_subtype == 'PAD-III',3,ifelse(y$PAD_subtype == 'PAD-IV',4,NA)))); table(Ys_valid)/length(Ys_valid)
 ```
 
+Note: When you convert your phenotype into numeric, **You CANNOT USE A ZERO VALUE**, which is not supported by the xGboost.
+
 Have a check:
 
 ```{r}

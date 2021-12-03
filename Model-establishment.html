@@ -221,6 +221,7 @@ a.sourceLine {
 <pre><code>## Ys_valid
 ##          1          2          3          4 
 ## 0.09609121 0.24592834 0.16612378 0.49185668</code></pre>
+<p>Note: When you convert your phenotype into numeric, <strong>You CANNOT USE A ZERO VALUE</strong>, which is not supported by the xGboost.</p>
 <p>Have a check:</p>
 <div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a> <span class="fu">table</span>(Ys)<span class="sc">/</span><span class="fu">length</span>(Ys)</span></code></pre></div>
 <pre><code>## Ys

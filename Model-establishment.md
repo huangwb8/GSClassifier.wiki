@@ -119,6 +119,8 @@ Get training data `Xs` and `Ys`:
 ## 0.09609121 0.24592834 0.16612378 0.49185668
 ```
 
+Note: When you convert your phenotype into numeric, **You CANNOT USE A ZERO VALUE**, which is not supported by the xGboost.
+
 Have a check:
 
 
