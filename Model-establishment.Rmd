@@ -71,25 +71,30 @@ Get training data `Xs` and `Ys`:
   y <- modelInfo$Data$Train
   y <- y[colnames(Xs),]
   Ys <- ifelse(y$PAD_subtype == 'PAD-I',1,ifelse(y$PAD_subtype == 'PAD-II',2,ifelse(y$PAD_subtype == 'PAD-III',3,ifelse(y$PAD_subtype == 'PAD-IV',4,NA)))); table(Ys)/length(Ys)
-  
-  # No. of subtypes
-  nSubtype <- length(unique(Ys))
-  print(nSubtype)
-  
-  # Validating data
-  Xs_valid <- expr[,modelInfo$Data$Valid$ID]
-  y <- modelInfo$Data$Valid
-  y <- y[colnames(Xs_valid),]
-  Ys_valid <- ifelse(y$PAD_subtype == 'PAD-I',1,ifelse(y$PAD_subtype == 'PAD-II',2,ifelse(y$PAD_subtype == 'PAD-III',3,ifelse(y$PAD_subtype == 'PAD-IV',4,NA)))); table(Ys_valid)/length(Ys_valid)
+```
+
+
+Get the number of subtype:
+
+```{r}
+# No. of subtypes
+nSubtype <- length(unique(Ys))
+print(nSubtype)
+
+```
+
+Also, you can take a look at the validation data
+
+```{r}
+# Validating data
+Xs_valid <- expr[,modelInfo$Data$Valid$ID]
+y <- modelInfo$Data$Valid
+y <- y[colnames(Xs_valid),]
+Ys_valid <- ifelse(y$PAD_subtype == 'PAD-I',1,ifelse(y$PAD_subtype == 'PAD-II',2,ifelse(y$PAD_subtype == 'PAD-III',3,ifelse(y$PAD_subtype == 'PAD-IV',4,NA))))
+table(Ys_valid)/length(Ys_valid)
 ```
 
 Note: When you convert your phenotype into numeric, **You CANNOT USE A ZERO VALUE**, which is not supported by the xGboost.
-
-Have a check:
-
-```{r}
- table(Ys)/length(Ys)
-```
 
 Other parameteres for modeling:
 

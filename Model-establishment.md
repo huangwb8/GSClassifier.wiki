@@ -95,22 +95,30 @@ Get training data `Xs` and `Ys`:
 ## 0.1010169 0.2474576 0.1694915 0.4820339
 ```
 
+
+Get the number of subtype:
+
+
 ```r
-  # No. of subtypes
-  nSubtype <- length(unique(Ys))
-  print(nSubtype)
+# No. of subtypes
+nSubtype <- length(unique(Ys))
+print(nSubtype)
 ```
 
 ```
 ## [1] 4
 ```
 
+Also, you can take a look at the validation data
+
+
 ```r
-  # Validating data
-  Xs_valid <- expr[,modelInfo$Data$Valid$ID]
-  y <- modelInfo$Data$Valid
-  y <- y[colnames(Xs_valid),]
-  Ys_valid <- ifelse(y$PAD_subtype == 'PAD-I',1,ifelse(y$PAD_subtype == 'PAD-II',2,ifelse(y$PAD_subtype == 'PAD-III',3,ifelse(y$PAD_subtype == 'PAD-IV',4,NA)))); table(Ys_valid)/length(Ys_valid)
+# Validating data
+Xs_valid <- expr[,modelInfo$Data$Valid$ID]
+y <- modelInfo$Data$Valid
+y <- y[colnames(Xs_valid),]
+Ys_valid <- ifelse(y$PAD_subtype == 'PAD-I',1,ifelse(y$PAD_subtype == 'PAD-II',2,ifelse(y$PAD_subtype == 'PAD-III',3,ifelse(y$PAD_subtype == 'PAD-IV',4,NA))))
+table(Ys_valid)/length(Ys_valid)
 ```
 
 ```
@@ -120,19 +128,6 @@ Get training data `Xs` and `Ys`:
 ```
 
 Note: When you convert your phenotype into numeric, **You CANNOT USE A ZERO VALUE**, which is not supported by the xGboost.
-
-Have a check:
-
-
-```r
- table(Ys)/length(Ys)
-```
-
-```
-## Ys
-##         1         2         3         4 
-## 0.1010169 0.2474576 0.1694915 0.4820339
-```
 
 Other parameteres for modeling:
 
@@ -147,7 +142,7 @@ sampSize=0.7
 # Seed for sampling
 sampSeed = 2020
 
-# A vector for gene rank estimation
+# A vector for approximate gene rank estimation
 breakVec=c(0, 0.25, 0.5, 0.75, 1.0)
   
 # Use 80% most variable gene & gene-pairs for modeling
