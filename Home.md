@@ -1,6 +1,6 @@
 <img src="https://github.com/huangwb8/test_file/blob/master/GSClassifier/logo%20for%20GSClassifier.jpg?raw=true" height="150"/>
 
-**A comprehensive  classification tool  based on pure transcriptomics for precision medicine**
+**A  comprehensive and expandable classification tool  based on pure transcriptomics for precision medicine**
 
 ### [Introduction](https://github.com/huangwb8/GSClassifier/wiki/Introduction)
 
