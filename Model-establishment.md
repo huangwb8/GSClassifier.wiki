@@ -190,7 +190,6 @@ if(!auto){
 Finaly, you have to provide your gene sets as a `list` object:
 
 ```
-# Model Xs
 geneSet = <Your gene sets>
 
 ```
