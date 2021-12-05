@@ -12,7 +12,7 @@
 
 <meta name="author" content="Weibin Huang" />
 
-<meta name="date" content="2021-12-03" />
+<meta name="date" content="2021-12-05" />
 
 <title>Suggestions for GSClassifier model developers</title>
 
@@ -147,7 +147,7 @@ a.sourceLine {
 <div class="inner">
 <h1 class="title toc-ignore">Suggestions for GSClassifier model developers</h1>
 <h3 class="author">Weibin Huang</h3>
-<h3 class="date">2021-12-03</h3>
+<h3 class="date">2021-12-05</h3>
 </div>
 </header>
 
@@ -234,14 +234,17 @@ saveRDS(model, &#39;your-model.rds&#39;)
 <p>Considering most users of <code>GSClassifier</code> might have no need for lots of models, We divided the model storage feature into an new ensembl package called <a href="https://github.com/huangwb8/luckyModel"><strong>luckyModel</strong></a>. Don’t worry, the usage is very easy!</p>
 <p>If you want to summit your model, you should apply for a contributor of <code>luckyModel</code> first. Then, just send the model (<code>.rds</code>) into the <code>inst/extdata/&lt;project&gt;</code> path of <code>luckyModel</code>. After audit, your branch would be accepted and available for the users.</p>
 <p>The name of your model must be the format as following:</p>
-<pre><code># &lt;creator&gt;_&lt;project&gt;_v&lt;yyyymmdd&gt;:
+<pre><code># &lt;project&gt;
+GSClassifier
+
+# &lt;creator&gt;_&lt;model&gt;_v&lt;yyyymmdd&gt;:
 HWB_PAD_v20211201.rds</code></pre>
 </div>
 <div id="repeatablility-of-models" class="section level1">
 <h1>Repeatablility of models</h1>
 <p>For repeatablility, you had better submit a <code>.zip</code> or <code>.tar.gz</code> file that containing the information of your model. Here are some suggestions:</p>
 <ul>
-<li><p><code>&lt;creator&gt;_&lt;project&gt;_v&lt;yyyymmdd&gt;.md</code></p>
+<li><p><code>&lt;creator&gt;_&lt;model&gt;_v&lt;yyyymmdd&gt;.md</code></p>
 <ul>
 <li><p><strong>Destinations</strong>: Why you develop the model</p></li>
 <li><p><strong>Design</strong>: The evidence for gene sigatures, et al</p></li>
@@ -249,8 +252,8 @@ HWB_PAD_v20211201.rds</code></pre>
 <li><p><strong>Applications</strong>: Where to use your model</p></li>
 <li><p><strong>Limintations</strong>: Limitation or improvement direction of your model</p></li>
 </ul></li>
-<li><p><code>&lt;creator&gt;_&lt;project&gt;_v&lt;yyyymmdd&gt;.R</code>: The code you used for model training and validating.</p></li>
-<li><p><code>Data-of-&lt;creator&gt;_&lt;project&gt;_v&lt;yyyymmdd&gt;.rds</code> (Optional): Due to huge size of omics data, it’s OK for you not to submit the raw data.</p></li>
+<li><p><code>&lt;creator&gt;_&lt;model&gt;_v&lt;yyyymmdd&gt;.R</code>: The code you used for model training and validating.</p></li>
+<li><p><code>Data-of-&lt;creator&gt;_&lt;model&gt;_v&lt;yyyymmdd&gt;.rds</code> (Optional): Due to huge size of omics data, it’s OK for you not to submit the raw data.</p></li>
 </ul>
 <p>:cupid: Welcome your contributions!</p>
 </div>

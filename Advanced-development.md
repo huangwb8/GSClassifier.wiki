@@ -134,7 +134,10 @@ If you want to summit your model, you should apply for a contributor of `luckyMo
 The name of your model must be the format as following:
 
 ```
-# <creator>_<project>_v<yyyymmdd>:
+# <project>
+GSClassifier
+
+# <creator>_<model>_v<yyyymmdd>:
 HWB_PAD_v20211201.rds
 ```
 
@@ -142,7 +145,7 @@ HWB_PAD_v20211201.rds
 
 For repeatablility, you had better submit a `.zip` or `.tar.gz` file that containing the information of your model. Here are some suggestions:  
 
-+ `<creator>_<project>_v<yyyymmdd>.md`
++ `<creator>_<model>_v<yyyymmdd>.md`
 
   + **Destinations**: Why you develop the model
 
@@ -154,9 +157,9 @@ For repeatablility, you had better submit a `.zip` or `.tar.gz` file that contai
 
   + **Limintations**: Limitation or improvement direction of your model
 
-+ `<creator>_<project>_v<yyyymmdd>.R`: The code you used for model training and validating. 
++ `<creator>_<model>_v<yyyymmdd>.R`: The code you used for model training and validating. 
 
-+ `Data-of-<creator>_<project>_v<yyyymmdd>.rds` (Optional): Due to huge size of omics data, it's OK for you not to submit the raw data.
++ `Data-of-<creator>_<model>_v<yyyymmdd>.rds` (Optional): Due to huge size of omics data, it's OK for you not to submit the raw data.
 
 :cupid: Welcome your contributions!
 
