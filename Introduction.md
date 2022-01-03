@@ -3,11 +3,11 @@
 + [**GSClassifier**](https://github.com/huangwb8/GSClassifier) is an R-based comprehensive classification tool for subtypes modeling and personalized calling based on pure transcriptomics. It could be used for precision medicine, such as cancer diagnosis.
 + The inspiration of **GSClassifier** come from [ImmuneSubtypeClassifier](https://github.com/CRI-iAtlas/ImmuneSubtypeClassifier), an R package for classification of PanCancer immune subtypes based on the work of Gibbs et al. [1,2]
 + Lots of surprising features in **GSClassifier** as follows: 
+  + Optimized for just `one sample`
   + Available for modeling and calling of brand-new `GEPs-based subtypes` in any diseases (cancers)
   + No limitation of the amount of `gene signatures(≥1)` or `subtypes(≥2)`
   + `Normalization insensitive` due to the use of  the individual `gene rank matrix`
   + More ensemble and repeatable modeling process
-  + More compatibilities in input formats (optimized for one sample)
   + More optimizations in the parallel computing
   + New useful functions as supplements
 + **ATTENTION!** In the future, there might be third-party contributors in `GSClassifier` platform, with some useful models for specific usages. If you use models provided by these people, **you had better know more details as possible**, including **designs, data sources, destinations, training scripts and limitations** of models, expecially those from studies under peer-review.
