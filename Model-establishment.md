@@ -1,4 +1,3 @@
-
 ## About
 
 Sometimes, researchers might have their own gene signatures and know how many subtypes they want to call before (based on some knowledges). Gratifyingly, comprehensive functions were also provided in `GSClassifier`. In this section, we would show how to build a `GSClassifier` model like `PADi`.
@@ -293,7 +292,7 @@ Next, we model the `scaller` for the training cohort, which would be used for `B
 # Time-consuming modeling
 resTrain <- parCallEnsemble(X = Xs,
                             ens = res$Model,
-                            geneAnnotation = l$geneAnnotation,
+                            geneAnnotation = res$geneAnnotation,
                             geneSet = geneSet,
                             scaller = NULL,
                             geneids = "ensembl",
