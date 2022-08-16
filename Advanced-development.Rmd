@@ -59,7 +59,7 @@ PADi <- readRDS(system.file("extdata", "PAD.train_20200110.rds", package = "GSCl
 
 This picture shows the components of `PADi`:
 
-![](http://chevereto2.hwb0307.top:8711/images/2021/12/02/GSClassifier-model.jpg)
+![](https://chevereto.hwb0307.com/images/2021/12/02/GSClassifier-model.jpg)
 
 As shown, a typical `GSClassifier` model is consist of four parts (with different colors in the picture):
 

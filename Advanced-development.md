@@ -1,3 +1,17 @@
+---
+title: "Suggestions for GSClassifier model developers"
+author: "Weibin Huang"
+date: "2022-08-16"
+output:
+  prettydoc::html_pretty:
+    theme: architect
+    highlight: github
+    math: katex
+    keep_md: true
+---
+
+
+
 # About
 
 + The book `R packages` is a straightaway and useful reference book for R developers. The free-access website of `R packages` is [https://r-pkgs.org/](https://r-pkgs.org/). As a developer of R, if you haven't hear about it, it's strongly recommanded to just read it. Hadley Wickham, the main author of the book, is an active R developer and have led some master works like `ggplot2` and `plyr`.
@@ -89,7 +103,7 @@ PADi <- readRDS(system.file("extdata", "PAD.train_20200110.rds", package = "GSCl
 
 This picture shows the components of `PADi`:
 
-![](http://chevereto2.hwb0307.top:8711/images/2021/12/02/GSClassifier-model.jpg)
+![](https://chevereto.hwb0307.com/images/2021/12/02/GSClassifier-model.jpg)
 
 As shown, a typical `GSClassifier` model is consist of four parts (with different colors in the picture):
 
