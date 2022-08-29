@@ -1,3 +1,20 @@
+---
+title: "Model establishment via GSClassifier"
+author: "Weibin Huang"
+date: "2022-08-30"
+output:
+  prettydoc::html_pretty:
+    theme: architect
+    toc: TRUE
+    toc_depth: 3
+    highlight: github
+    math: katex
+    keep_md: true
+---
+
+
+
+
 ## About
 
 Sometimes, researchers might have their own gene signatures and know how many subtypes they want to call before (based on some knowledges). Gratifyingly, comprehensive functions were also provided in `GSClassifier`. In this section, we would show how to build a `GSClassifier` model like `PADi`.
@@ -415,4 +432,5 @@ res_i = callEnsemble(
 ```
 
 The usage of `parCallEnsemble` (for huge amount of samples) is similar.
+
 

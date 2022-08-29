@@ -1,10 +1,12 @@
 ---
 title: "Suggestions for GSClassifier model developers"
 author: "Weibin Huang"
-date: "2022-08-16"
+date: "2022-08-30"
 output:
   prettydoc::html_pretty:
     theme: architect
+    toc: TRUE
+    toc_depth: 3
     highlight: github
     math: katex
     keep_md: true
