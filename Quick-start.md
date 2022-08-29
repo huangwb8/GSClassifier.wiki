@@ -1,19 +1,3 @@
----
-title: "Subtype calling via GSClassifier"
-author: "Weibin Huang"
-date: "2022-08-30"
-output:
-  prettydoc::html_pretty:
-    theme: architect
-    toc: TRUE
-    toc_depth: 3
-    highlight: github
-    math: katex
-    keep_md: true
----
-
-
-
 
 ## About
 
@@ -406,16 +390,48 @@ if (!requireNamespace("luckyModel", quietly = TRUE))
 ```
 
 ```
-##          checking for file 'C:\Users\Administrator\AppData\Local\Temp\RtmpSir9Ly\remotes4508510f14f1\huangwb8-luckyModel-c39c2de/DESCRIPTION' ...  √  checking for file 'C:\Users\Administrator\AppData\Local\Temp\RtmpSir9Ly\remotes4508510f14f1\huangwb8-luckyModel-c39c2de/DESCRIPTION'
-##       -  preparing 'luckyModel':
-##    checking DESCRIPTION meta-information ...     checking DESCRIPTION meta-information ...   √  checking DESCRIPTION meta-information
-##       -  checking for LF line-endings in source and make files and shell scripts
-##       -  checking for empty or unneeded directories
-##      NB: this package now depends on R (>=        NB: this package now depends on R (>= 3.5.0)
-##        WARNING: Added dependency on R >= 3.5.0 because serialized objects in  serialize/load version 3 cannot be read in older versions of R.  File(s) containing such objects:  'luckyModel/inst/extdata/GSClassifier/Gibbs_PanCancerImmuneSubtype_v20190731.rds'  WARNING: Added dependency on R >= 3.5.0 because serialized objects in  serialize/load version 3 cannot be read in older versions of R.  File(s) containing such objects:  'luckyModel/inst/extdata/GSClassifier/HWB_PAD_v20200110.rds'
-##   -  building 'luckyModel_0.1.0.tar.gz'
-##      
-## 
+##   
+  
+  
+   checking for file 'C:\Users\Administrator\AppData\Local\Temp\RtmpSir9Ly\remotes4508510f14f1\huangwb8-luckyModel-c39c2de/DESCRIPTION' ...
+  
+√  checking for file 'C:\Users\Administrator\AppData\Local\Temp\RtmpSir9Ly\remotes4508510f14f1\huangwb8-luckyModel-c39c2de/DESCRIPTION'
+## 
+  
+  
+  
+-  preparing 'luckyModel':
+##    checking DESCRIPTION meta-information ...
+  
+   checking DESCRIPTION meta-information ... 
+  
+√  checking DESCRIPTION meta-information
+## 
+  
+  
+  
+-  checking for LF line-endings in source and make files and shell scripts
+## 
+  
+  
+  
+-  checking for empty or unneeded directories
+## 
+  
+   NB: this package now depends on R (>= 
+  
+     NB: this package now depends on R (>= 3.5.0)
+## 
+  
+     WARNING: Added dependency on R >= 3.5.0 because serialized objects in  serialize/load version 3 cannot be read in older versions of R.  File(s) containing such objects:  'luckyModel/inst/extdata/GSClassifier/Gibbs_PanCancerImmuneSubtype_v20190731.rds'  WARNING: Added dependency on R >= 3.5.0 because serialized objects in  serialize/load version 3 cannot be read in older versions of R.  File(s) containing such objects:  'luckyModel/inst/extdata/GSClassifier/HWB_PAD_v20200110.rds'
+## 
+  
+-  building 'luckyModel_0.1.0.tar.gz'
+## 
+  
+   
+## 
+
 ```
 
 ```r

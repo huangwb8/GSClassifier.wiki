@@ -1,19 +1,3 @@
----
-title: "Model establishment via GSClassifier"
-author: "Weibin Huang"
-date: "2022-08-30"
-output:
-  prettydoc::html_pretty:
-    theme: architect
-    toc: TRUE
-    toc_depth: 3
-    highlight: github
-    math: katex
-    keep_md: true
----
-
-
-
 
 ## About
 
@@ -432,5 +416,4 @@ res_i = callEnsemble(
 ```
 
 The usage of `parCallEnsemble` (for huge amount of samples) is similar.
-
 
