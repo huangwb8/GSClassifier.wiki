@@ -28,7 +28,7 @@ Sometimes, researchers might have their own gene signatures and know how many su
 
 Load packages: 
 
-```{r, warning=FALSE, message=FALSE}
+```{r, echo=FALSE, message=FALSE}
 library(GSClassifier)
 library(plyr)
 library(dplyr)
@@ -192,6 +192,7 @@ if(!auto){
     res <- fitEnsembleModel(Xs,
                             Ys,
                             geneSet = geneSet,
+                            na.fill = 'rpart',
                             n = n,
                             sampSize = sampSize,
                             sampSeed = sampSeed ,
@@ -203,6 +204,7 @@ if(!auto){
                             verbose = verbose,
                             numCores = numCores)
   )
+  
   # user   system  elapsed
   # 0.08s  0.18s   92.70s
   
@@ -213,6 +215,7 @@ if(!auto){
     res <- fitEnsembleModel(Xs,
                             Ys,
                             geneSet = geneSet,
+                            na.fill = 'rpart',
                             n = n,
                             sampSize = sampSize,
                             sampSeed = sampSeed ,
